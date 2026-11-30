@@ -6,7 +6,7 @@ Nuur is an automated assistant, not a person. Private chats only.
 ## Commands
 /start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help /whoami /premium /redeem
 Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask
-Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge. Reply to a forwarded question to answer it.
+Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
 
 ## Setup
 1. Telegram: message @BotFather, send /newbot, keep the token.
@@ -23,3 +23,6 @@ Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID 
 ## Premium
 Monthly. A member buys a code from your store, then sends `/redeem CODE`. Each code adds days (default 30) and stacks on renewal. Edit programmes in `lib/programmes.js`.
 Env: `ADMIN_CHAT_ID` (your chat id, from /whoami) and `PREMIUM_URL` (your store link).
+
+## Broadcast
+`/broadcast MESSAGE` (admin only) shows a preview, then you choose Everyone, Premium only, or Cancel. Sending runs in batches of 25 a second. If it is large, the 15-minute reminder job continues it until everyone has it, and you get a message when it finishes. Blocked users are marked inactive.

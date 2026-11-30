@@ -2,12 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleUpdate, runReminders, computeStreak, parseTime, dueForReminder, localParts, addDays, validDate, daysBetween } from '../lib/logic.js';
 import { PROMPTS, promptFor } from '../lib/prompts.js';
+import { runBroadcasts } from '../lib/broadcast.js';
 import webhook from '../api/webhook.js';
 
 function mem() {
-  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = []; let gid = 1, hid = 1, cid = 1;
+  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = [], bcs = []; let gid = 1, hid = 1, cid = 1, bid = 1;
   return {
-    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members,
+    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members, bcs,
     async getUser(c) { return users.get(c) ? { ...users.get(c) } : null; },
     async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, plan_until: null, partner_id: null, pair_token: null, last_nudge: null, last_notice: null, last_report: null, last_ask: null, ...(users.get(c) || {}), ...p }); },
     async getCheckin(c, d) { return checkins.find((x) => x.chat_id === c && x.day === d) || null; },
@@ -16,6 +17,12 @@ function mem() {
     async getPrevCheckin(c, b) { return checkins.filter((x) => x.chat_id === c && x.day < b).sort((a, z) => z.day.localeCompare(a.day))[0] || null; },
     async listCheckins(c) { return checkins.filter((x) => x.chat_id === c).sort((a, z) => a.day.localeCompare(z.day)); },
     async deleteAll(c) { users.delete(c); for (let i = checkins.length - 1; i >= 0; i--) if (checkins[i].chat_id === c) checkins.splice(i, 1); },
+    async addBroadcast(text, audience, total) { const b = { id: bid++, text, audience, total, cursor: 0, sent: 0, failed: 0, done: false, lock_until: null }; bcs.push(b); return b; },
+    async getOpenBroadcast() { const b = bcs.find((x) => !x.done); return b ? { ...b } : null; },
+    async latestBroadcast() { const b = bcs[bcs.length - 1]; return b ? { ...b } : null; },
+    async lockBroadcast(id, nowIso, untilIso) { const b = bcs.find((x) => x.id === id && !x.done); if (!b || (b.lock_until && b.lock_until >= nowIso)) return null; b.lock_until = untilIso; return { ...b }; },
+    async saveBroadcast(id, p) { Object.assign(bcs.find((x) => x.id === id), p); },
+    async listRecipients(aud, cur, lim, nowIso) { return [...users.values()].filter((u) => u.active && u.onboarded && u.chat_id > cur && (aud !== 'premium' || (u.plan_until && u.plan_until > nowIso))).sort((a, z) => a.chat_id - z.chat_id).slice(0, lim).map((u) => ({ chat_id: u.chat_id })); },
     async listAllUsers() { return [...users.values()]; },
     async getUserByToken(t) { return [...users.values()].find((u) => u.pair_token === t) || null; },
     async getCode(c) { return codes.get(c) || null; },
@@ -443,4 +450,79 @@ test('expiry notice goes out once, and /whoami works', async () => {
   assert.equal((await runReminders({ db, tg, now: NOW })).premium, 0);
   await handleUpdate(msg(120, '/whoami'), d);
   assert.match(last(tg).t, /chat id is 120/);
+});
+
+test('broadcast: preview, audience choice, cancel, non-admin refused', async () => {
+  const db = mem(), tg = bot(), d = { ...adm(db, tg), sleep: async () => {} };
+  await db.saveUser(ADMIN, { name: 'Boss', onboarded: true });
+  await db.saveUser(201, { name: 'a', onboarded: true });
+  await db.saveUser(202, { name: 'b', onboarded: true, plan_until: PREM });
+  await db.saveUser(203, { name: 'c', onboarded: true, active: false });
+  await db.saveUser(204, { name: 'd' });
+  await handleUpdate(msg(201, '/broadcast hello'), d);
+  assert.match(last(tg).t, /do not know that command/);
+  await handleUpdate(msg(ADMIN, '/broadcast'), d);
+  assert.match(last(tg).t, /Usage: \/broadcast/);
+  await handleUpdate(msg(ADMIN, '/broadcast Challenge starts tomorrow.'), d);
+  const pv = last(tg);
+  assert.match(pv.t, /Preview:\n\nChallenge starts tomorrow\./);
+  assert.equal(pv.r[0][0][0], 'Everyone (3)');
+  assert.equal(pv.r[0][1][0], 'Premium only (1)');
+  const n = tg.out.length;
+  await handleUpdate(cb(ADMIN, 'bc:no'), d);
+  assert.match(last(tg).t, /Nothing was sent/);
+  assert.equal(tg.out.length, n + 1);
+  await handleUpdate(cb(201, 'bc:all'), d);
+  assert.equal(tg.out.length, n + 1);
+  await handleUpdate(cb(ADMIN, 'bc:all'), d);
+  assert.match(last(tg).t, /no longer pending/);
+});
+
+test('broadcast: sends once to the right people and reports', async () => {
+  const db = mem(), tg = bot(), d = { ...adm(db, tg), sleep: async () => {} };
+  await db.saveUser(ADMIN, { name: 'Boss', onboarded: true });
+  await db.saveUser(201, { name: 'a', onboarded: true });
+  await db.saveUser(202, { name: 'b', onboarded: true, plan_until: PREM });
+  await db.saveUser(203, { name: 'c', onboarded: true, active: false });
+  await db.saveUser(204, { name: 'd' });
+  await handleUpdate(msg(ADMIN, '/broadcast Big news'), d);
+  await handleUpdate(cb(ADMIN, 'bc:all'), d);
+  const got = tg.out.filter((m) => m.t === 'Big news').map((m) => m.c).sort();
+  assert.deepEqual(got, [201, 202, ADMIN].sort());
+  assert.match(last(tg).t, /Broadcast finished\. Sent 3 of 3, failed 0\./);
+  await handleUpdate(msg(ADMIN, '/broadcaststatus'), d);
+  assert.match(last(tg).t, /Sent 3 of 3.*Finished/s);
+  await handleUpdate(msg(ADMIN, '/broadcast Members only'), d);
+  await handleUpdate(cb(ADMIN, 'bc:prem'), d);
+  assert.deepEqual(tg.out.filter((m) => m.t === 'Members only').map((m) => m.c), [202]);
+});
+
+test('broadcast: batches, resumes, handles blocked users, stops, and does not double-send', async () => {
+  const db = mem(), tg = bot(), d = { ...adm(db, tg), sleep: async () => {} };
+  await db.saveUser(ADMIN, { name: 'Boss', onboarded: true });
+  for (let i = 1; i <= 60; i++) await db.saveUser(1000 + i, { name: 'u' + i, onboarded: true });
+  const blocked = 1007;
+  const real = tg.send;
+  tg.send = async (c, t, r) => { if (c === blocked) { const e = new Error('blocked'); e.code = 403; throw e; } return real(c, t, r); };
+  await handleUpdate(msg(ADMIN, '/broadcast Hello all'), d);
+  const b = await db.addBroadcast('Hello all', 'all', 61);
+  const first = await runBroadcasts(d, 0);
+  assert.equal(first, 24); // 25 attempted, one blocked
+  assert.equal(db.bcs[0].cursor, 1024);
+  assert.equal(db.bcs[0].lock_until, null);
+  await db.saveBroadcast(b.id, { lock_until: new Date(Date.now() + 60000).toISOString() });
+  assert.equal(await runBroadcasts(d, 0), 0);
+  await db.saveBroadcast(b.id, { lock_until: null });
+  await runBroadcasts(d, 100000);
+  const recips = tg.out.filter((m) => m.t === 'Hello all').map((m) => m.c);
+  assert.equal(new Set(recips).size, recips.length);
+  assert.equal(recips.length, 60);
+  assert.equal(db.users.get(blocked).active, false);
+  assert.equal(db.bcs[0].failed, 1);
+  assert.equal(db.bcs[0].done, true);
+  assert.match(last(tg).t, /Broadcast finished\. Sent 60 of 61, failed 1\./);
+  const c2 = await db.addBroadcast('Second', 'all', 5);
+  await handleUpdate(msg(ADMIN, '/stopbroadcast'), d);
+  assert.match(last(tg).t, /Stopped/);
+  assert.equal(db.bcs.find((x) => x.id === c2.id).done, true);
 });
