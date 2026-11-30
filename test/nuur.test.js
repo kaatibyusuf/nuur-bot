@@ -631,3 +631,16 @@ test('trial: cannot be repeated by deleting the account; needs the check-ins fir
   assert.match(last(tg).t, /You have done 0 so far/);
   assert.equal(db.users.get(411).plan_until, null);
 });
+
+test('every programme is complete and has a unique id', async () => {
+  const { PROGRAMMES } = await import('../lib/programmes.js');
+  const ids = new Set();
+  for (const p of PROGRAMMES) {
+    assert.ok(/^[a-z]+$/.test(p.id) && !ids.has(p.id));
+    ids.add(p.id);
+    assert.ok(p.title && p.blurb);
+    assert.equal(p.days.length, 30, p.id);
+    for (const d of p.days) assert.ok(d.t && d.l && d.k, p.id);
+  }
+  assert.ok(PROGRAMMES.length >= 7);
+});
