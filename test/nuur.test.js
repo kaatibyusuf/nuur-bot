@@ -6,17 +6,19 @@ import { runBroadcasts } from '../lib/broadcast.js';
 import webhook from '../api/webhook.js';
 
 function mem() {
-  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = [], bcs = []; let gid = 1, hid = 1, cid = 1, bid = 1;
+  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = [], bcs = [], trials = new Map(); let gid = 1, hid = 1, cid = 1, bid = 1;
   return {
-    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members, bcs,
+    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members, bcs, trials,
     async getUser(c) { return users.get(c) ? { ...users.get(c) } : null; },
-    async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, plan_until: null, partner_id: null, pair_token: null, last_nudge: null, last_notice: null, last_report: null, last_ask: null, ...(users.get(c) || {}), ...p }); },
+    async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, plan_until: null, partner_id: null, pair_token: null, last_nudge: null, last_notice: null, last_report: null, last_ask: null, trial_used: false, last_upsell: null, ...(users.get(c) || {}), ...p }); },
     async getCheckin(c, d) { return checkins.find((x) => x.chat_id === c && x.day === d) || null; },
     async saveCheckin(c, d, v) { const i = checkins.findIndex((x) => x.chat_id === c && x.day === d); const row = { chat_id: c, day: d, ...v }; if (i < 0) checkins.push(row); else checkins[i] = row; },
     async listDays(c) { return checkins.filter((x) => x.chat_id === c).map((x) => x.day).sort().reverse(); },
     async getPrevCheckin(c, b) { return checkins.filter((x) => x.chat_id === c && x.day < b).sort((a, z) => z.day.localeCompare(a.day))[0] || null; },
     async listCheckins(c) { return checkins.filter((x) => x.chat_id === c).sort((a, z) => a.day.localeCompare(z.day)); },
     async deleteAll(c) { users.delete(c); for (let i = checkins.length - 1; i >= 0; i--) if (checkins[i].chat_id === c) checkins.splice(i, 1); },
+    async hasTrial(c) { return trials.has(c); },
+    async addTrial(c, hash) { if (trials.has(c) || (hash && [...trials.values()].some((v) => v.hash === hash))) return false; trials.set(c, { hash }); return true; },
     async addBroadcast(text, audience, total) { const b = { id: bid++, text, audience, total, cursor: 0, sent: 0, failed: 0, done: false, lock_until: null }; bcs.push(b); return b; },
     async getOpenBroadcast() { const b = bcs.find((x) => !x.done); return b ? { ...b } : null; },
     async latestBroadcast() { const b = bcs[bcs.length - 1]; return b ? { ...b } : null; },
@@ -53,7 +55,7 @@ function mem() {
     async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded); }
   };
 }
-function bot() { const out = []; return { out, send: async (c, t, r) => { out.push({ c, t, r }); }, answer: async () => {} }; }
+function bot() { const out = []; return { out, send: async (c, t, r, mk) => { out.push({ c, t, r, mk }); }, answer: async () => {} }; }
 const NOW = new Date('2026-12-01T07:00:00Z'); // 08:00 in Lagos
 const msg = (id, text, type = 'private') => ({ message: { chat: { id, type }, from: { id }, text } });
 const cb = (id, data) => ({ callback_query: { id: 'q', from: { id }, message: { chat: { id, type: 'private' } }, data } });
@@ -525,4 +527,107 @@ test('broadcast: batches, resumes, handles blocked users, stops, and does not do
   await handleUpdate(msg(ADMIN, '/stopbroadcast'), d);
   assert.match(last(tg).t, /Stopped/);
   assert.equal(db.bcs.find((x) => x.id === c2.id).done, true);
+});
+
+test('trial: one free 7-day trial for new members only', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(300, { name: 'N', onboarded: true });
+  await handleUpdate(msg(300, '/trial'), d);
+  assert.match(last(tg).t, /first 3 check-ins.*You have done 0 so far/);
+  for (const dd of ['2026-11-28', '2026-11-29', '2026-11-30']) await db.saveCheckin(300, dd, { priority: 'x', mood: 3 });
+  await handleUpdate(msg(300, '/premium'), d);
+  assert.match(last(tg).t, /Try it free for 7 days: send \/trial/);
+  await handleUpdate(msg(300, '/trial'), d);
+  assert.match(last(tg).t, /7-day free trial is active until 2026-12-08/);
+  assert.equal(db.users.get(300).trial_used, true);
+  await handleUpdate(msg(300, '/habits'), d);
+  assert.doesNotMatch(last(tg).t, /premium feature/);
+  await handleUpdate(msg(300, '/trial'), d);
+  assert.match(last(tg).t, /already active/);
+  const later = { ...d, now: new Date('2026-12-20T07:00:00Z') };
+  await handleUpdate(msg(300, '/trial'), later);
+  assert.match(last(tg).t, /already been used/);
+  await handleUpdate(msg(300, '/habits'), later);
+  assert.match(last(tg).t, /premium feature/);
+  await db.saveUser(301, { name: 'Paid', onboarded: true, plan_until: '2026-11-01T00:00:00Z' });
+  await handleUpdate(msg(301, '/trial'), d);
+  assert.match(last(tg).t, /for new members/);
+  await handleUpdate(msg(301, '/premium'), d);
+  assert.doesNotMatch(last(tg).t, /send \/trial/);
+});
+
+test('upsell: 7-day streak nudge for free users, once a week, never for premium', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(310, { name: 'S', onboarded: true });
+  await db.saveUser(311, { name: 'P', onboarded: true, plan_until: PREM });
+  for (const id of [310, 311]) for (let i = 1; i <= 6; i++) await db.saveCheckin(id, addDays('2026-12-01', -i), { priority: 'x', mood: 3 });
+  for (const id of [310, 311]) {
+    await handleUpdate(msg(id, '/checkin'), d);
+    await handleUpdate(cb(id, 'yd:yes'), d);
+    await handleUpdate(cb(id, 'mood:3'), d);
+    await handleUpdate(msg(id, 'Seventh day'), d);
+  }
+  const nudges = tg.out.filter((m) => /Seven days in a row/.test(m.t));
+  assert.equal(nudges.length, 1);
+  assert.equal(nudges[0].c, 310);
+  assert.match(nudges[0].t, /send \/trial/);
+  assert.equal(db.users.get(310).last_upsell, '2026-12-01');
+});
+
+test('upsell: weekly review adds one premium line for free users at most weekly', async () => {
+  const db = mem(), tg = bot();
+  const FRI = new Date('2026-12-04T17:30:00Z');
+  await db.saveUser(320, { name: 'F', onboarded: true, remind_time: '23:00' });
+  await db.saveUser(321, { name: 'G', onboarded: true, remind_time: '23:00', plan_until: PREM });
+  await db.saveUser(322, { name: 'H', onboarded: true, remind_time: '23:00', last_upsell: '2026-12-01' });
+  for (const id of [320, 321, 322]) await db.saveCheckin(id, '2026-12-03', { priority: 'x', mood: 3 });
+  await runReminders({ db, tg, now: FRI });
+  const text = (id) => tg.out.find((m) => m.c === id).t;
+  assert.match(text(320), /Premium also gives you a monthly growth report/);
+  assert.match(text(320), /send \/trial/);
+  assert.doesNotMatch(text(321), /Premium also gives you/);
+  assert.doesNotMatch(text(322), /Premium also gives you/);
+  assert.equal(db.users.get(320).last_upsell, '2026-12-04');
+});
+
+const mkCard = (id, phone, uid) => ({ message: { chat: { id, type: 'private' }, from: { id }, contact: { phone_number: phone, user_id: uid === undefined ? id : uid, first_name: 'x' } } });
+const seed3 = async (db, id, name) => { await db.saveUser(id, { name, onboarded: true }); for (const dd of ['2026-11-28', '2026-11-29', '2026-11-30']) await db.saveCheckin(id, dd, { priority: 'x', mood: 3 }); };
+
+test('trial with phone check: asks for the number, rejects a forwarded card, one trial per number', async () => {
+  const db = mem(), tg = bot(), d = { ...adm(db, tg), trialSalt: 'pepper' };
+  await seed3(db, 400, 'A'); await seed3(db, 401, 'B');
+  await handleUpdate(msg(400, '/trial'), d);
+  assert.equal(last(tg).mk.keyboard[0][0].request_contact, true);
+  assert.match(last(tg).t, /never the number itself/);
+  assert.equal(db.users.get(400).plan_until, null);
+  await handleUpdate(mkCard(400, '+2348012345678', 555), d);
+  assert.match(last(tg).t, /your own number/);
+  assert.equal(db.users.get(400).plan_until, null);
+  await handleUpdate(mkCard(400, '+234 801 234 5678'), d);
+  assert.match(last(tg).t, /7-day free trial is active/);
+  assert.deepEqual(last(tg).mk, { remove_keyboard: true });
+  assert.ok(new Date(db.users.get(400).plan_until) > NOW);
+  await handleUpdate(mkCard(401, '2348012345678'), d);
+  assert.match(last(tg).t, /already been used with this account or number/);
+  assert.equal(db.users.get(401).plan_until, null);
+  const stored = JSON.stringify([...db.trials.values()]);
+  assert.equal(/2348012345678|8012345678/.test(stored), false);
+});
+
+test('trial: cannot be repeated by deleting the account; needs the check-ins first', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await seed3(db, 410, 'C');
+  await handleUpdate(msg(410, '/trial'), d);
+  assert.match(last(tg).t, /free trial is active/);
+  await handleUpdate(msg(410, '/delete'), d);
+  await handleUpdate(cb(410, 'del:yes'), d);
+  assert.equal(db.users.has(410), false);
+  await seed3(db, 410, 'C again');
+  await handleUpdate(msg(410, '/trial'), d);
+  assert.match(last(tg).t, /already been used/);
+  assert.equal(db.users.get(410).plan_until, null);
+  await db.saveUser(411, { name: 'New', onboarded: true });
+  await handleUpdate(msg(411, '/trial'), d);
+  assert.match(last(tg).t, /You have done 0 so far/);
+  assert.equal(db.users.get(411).plan_until, null);
 });

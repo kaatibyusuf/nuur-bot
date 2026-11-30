@@ -111,3 +111,12 @@ create table if not exists broadcasts (
   created_at timestamptz not null default now()
 );
 alter table broadcasts enable row level security;
+alter table users add column if not exists trial_used boolean not null default false;
+alter table users add column if not exists last_upsell date;
+-- One row per account that has taken a trial. It survives /delete on purpose.
+create table if not exists trials (
+  chat_id bigint primary key,
+  phone_hash text unique,
+  created_at timestamptz not null default now()
+);
+alter table trials enable row level security;
