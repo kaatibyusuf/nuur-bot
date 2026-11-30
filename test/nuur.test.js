@@ -644,3 +644,16 @@ test('every programme is complete and has a unique id', async () => {
   }
   assert.ok(PROGRAMMES.length >= 7);
 });
+
+test('members can change their name, with or without the name in the command', async () => {
+  const db = mem(), tg = bot(), d = { db, tg, now: NOW };
+  await db.saveUser(7, { name: 'Amna', onboarded: true, tz: 'Africa/Lagos', state: 'idle', ctx: {} });
+  await handleUpdate(msg(7, '/name'), d);
+  assert.match(last(tg).t, /What should I call you/);
+  await handleUpdate(msg(7, 'Aminah'), d);
+  assert.equal(db.users.get(7).name, 'Aminah');
+  assert.equal(db.users.get(7).state, 'idle');
+  await handleUpdate(msg(7, '/name Aminat   Yusuf'), d);
+  assert.equal(db.users.get(7).name, 'Aminat Yusuf');
+  assert.match(last(tg).t, /Aminat Yusuf/);
+});
