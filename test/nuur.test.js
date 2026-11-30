@@ -5,17 +5,38 @@ import { PROMPTS, promptFor } from '../lib/prompts.js';
 import webhook from '../api/webhook.js';
 
 function mem() {
-  const users = new Map(), checkins = [], goals = []; let gid = 1;
+  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = []; let gid = 1, hid = 1, cid = 1;
   return {
-    users, checkins, goals,
+    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members,
     async getUser(c) { return users.get(c) ? { ...users.get(c) } : null; },
-    async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, ...(users.get(c) || {}), ...p }); },
+    async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, plan_until: null, partner_id: null, pair_token: null, last_nudge: null, last_notice: null, last_report: null, last_ask: null, ...(users.get(c) || {}), ...p }); },
     async getCheckin(c, d) { return checkins.find((x) => x.chat_id === c && x.day === d) || null; },
     async saveCheckin(c, d, v) { const i = checkins.findIndex((x) => x.chat_id === c && x.day === d); const row = { chat_id: c, day: d, ...v }; if (i < 0) checkins.push(row); else checkins[i] = row; },
     async listDays(c) { return checkins.filter((x) => x.chat_id === c).map((x) => x.day).sort().reverse(); },
     async getPrevCheckin(c, b) { return checkins.filter((x) => x.chat_id === c && x.day < b).sort((a, z) => z.day.localeCompare(a.day))[0] || null; },
     async listCheckins(c) { return checkins.filter((x) => x.chat_id === c).sort((a, z) => a.day.localeCompare(z.day)); },
     async deleteAll(c) { users.delete(c); for (let i = checkins.length - 1; i >= 0; i--) if (checkins[i].chat_id === c) checkins.splice(i, 1); },
+    async listAllUsers() { return [...users.values()]; },
+    async getUserByToken(t) { return [...users.values()].find((u) => u.pair_token === t) || null; },
+    async getCode(c) { return codes.get(c) || null; },
+    async claimCode(c, by, at) { const x = codes.get(c); if (!x || x.used_by) return false; x.used_by = by; x.used_at = at; return true; },
+    async addCodes(rows) { for (const r of rows) codes.set(r.code, { ...r, used_by: null }); },
+    async listHabits(c) { return habits.filter((h) => h.chat_id === c); },
+    async addHabit(c, title) { habits.push({ id: hid++, chat_id: c, title }); },
+    async getHabit(c, id) { return habits.find((h) => h.id === id && h.chat_id === c) || null; },
+    async deleteHabit(c, id) { const i = habits.findIndex((h) => h.id === id && h.chat_id === c); if (i >= 0) habits.splice(i, 1); },
+    async listHabitDays(id) { return hlogs.filter((l) => l.habit_id === id).map((l) => l.day); },
+    async hasHabitLog(id, day) { return hlogs.some((l) => l.habit_id === id && l.day === day); },
+    async addHabitLog(c, id, day) { hlogs.push({ habit_id: id, chat_id: c, day }); },
+    async deleteHabitLog(id, day) { const i = hlogs.findIndex((l) => l.habit_id === id && l.day === day); if (i >= 0) hlogs.splice(i, 1); },
+    async getEnrol(c) { return enrols.get(c) ? { ...enrols.get(c) } : null; },
+    async saveEnrol(c, p) { enrols.set(c, { chat_id: c, ...(enrols.get(c) || {}), ...p }); },
+    async deleteEnrol(c) { enrols.delete(c); },
+    async getActiveChallenge() { return challenges.filter((x) => x.active).slice(-1)[0] || null; },
+    async addChallenge(c) { challenges.forEach((x) => { x.active = false; }); const r = { id: cid++, active: true, ...c }; challenges.push(r); return r; },
+    async endChallenges() { challenges.forEach((x) => { x.active = false; }); },
+    async joinChallenge(id, c) { if (!members.some((m) => m.id === id && m.c === c)) members.push({ id, c }); },
+    async listChallengeMembers(id) { return members.filter((m) => m.id === id).map((m) => m.c); },
     async listGoals(c, st) { return goals.filter((g) => g.chat_id === c && (!st || g.status === st)).map((g) => ({ ...g })); },
     async addGoal(c, title, deadline) { goals.push({ id: gid++, chat_id: c, title, deadline: deadline || null, status: 'active', done_at: null }); },
     async getGoal(c, id) { const g = goals.find((x) => x.id === id && x.chat_id === c); return g ? { ...g } : null; },
@@ -233,4 +254,193 @@ test('/weekly toggles', async () => {
   assert.equal(db.users.get(50).weekly, false);
   await handleUpdate(msg(50, '/weekly'), d);
   assert.equal(db.users.get(50).weekly, true);
+});
+
+const ADMIN = 999;
+const PREM = '2027-01-15T00:00:00Z';
+const adm = (db, tg) => ({ db, tg, now: NOW, admin: ADMIN, premiumUrl: 'https://store.example/nuur' });
+
+test('premium gate, codes, redeem and stacking', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(60, { name: 'P', onboarded: true });
+  await handleUpdate(msg(60, '/habits'), d);
+  assert.match(last(tg).t, /premium feature/);
+  await handleUpdate(msg(60, '/premium'), d);
+  assert.match(last(tg).t, /Nuur Premium \(monthly\)/);
+  assert.match(last(tg).t, /store\.example/);
+  await handleUpdate(msg(ADMIN, '/newcode 30 2'), d);
+  const codes = last(tg).t.split('\n').slice(1);
+  assert.equal(codes.length, 2);
+  await handleUpdate(msg(60, '/redeem nonsense'), d);
+  assert.match(last(tg).t, /not valid/);
+  await handleUpdate(msg(60, '/redeem ' + codes[0]), d);
+  assert.match(last(tg).t, /Premium is active until 2026-12-31/);
+  await handleUpdate(msg(60, '/redeem ' + codes[0]), d);
+  assert.match(last(tg).t, /not valid or has already been used/);
+  await handleUpdate(msg(60, '/redeem ' + codes[1]), d);
+  assert.match(last(tg).t, /until 2027-01-30/);
+  await handleUpdate(msg(60, '/newcode'), d);
+  assert.equal(db.codes.size, 2); // non-admin cannot mint codes
+});
+
+test('admin: grant, revoke, members; non-admin refused', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(61, { name: 'Q', onboarded: true });
+  await handleUpdate(msg(61, '/grant 61 30'), d);
+  assert.equal(db.users.get(61).plan_until, null);
+  await handleUpdate(msg(ADMIN, '/grant 61 10'), d);
+  assert.ok(new Date(db.users.get(61).plan_until) > NOW);
+  await handleUpdate(msg(ADMIN, '/members'), d);
+  assert.match(last(tg).t, /Premium: 1/);
+  await handleUpdate(msg(ADMIN, '/revoke 61'), d);
+  assert.equal(db.users.get(61).plan_until, null);
+});
+
+test('programme: start, lesson, mark done, next day, finish', async () => {
+  const db = mem(), tg = bot();
+  const d = adm(db, tg);
+  await db.saveUser(70, { name: 'Pr', onboarded: true, plan_until: PREM });
+  await handleUpdate(msg(70, '/programmes'), d);
+  assert.match(last(tg).t, /Consistency Starter \(30 days\)/);
+  await handleUpdate(cb(70, 'pp:consistency'), d);
+  assert.match(last(tg).t, /day 1 of 30/);
+  await handleUpdate(cb(70, 'pm:1'), d);
+  assert.match(last(tg).t, /1 of 30 days completed/);
+  await handleUpdate(cb(70, 'pm:5'), d);
+  assert.match(last(tg).t, /step has ended/);
+  await handleUpdate(msg(70, '/programmes'), d);
+  await handleUpdate(cb(70, 'pp:consistency'), d);
+  assert.match(last(tg).t, /already on Consistency Starter/);
+  const d2 = { ...d, now: new Date('2026-12-03T07:00:00Z') };
+  await handleUpdate(msg(70, '/programme'), d2);
+  assert.match(last(tg).t, /day 3 of 30/);
+  await runReminders({ db, tg, now: new Date('2026-12-03T05:30:00Z') });
+  assert.match(tg.out.find((m) => /Programme day 3/.test(m.t)).t, /Programme day 3: /);
+  const d3 = { ...d, now: new Date('2027-01-05T07:00:00Z') };
+  await handleUpdate(msg(70, '/programme'), d3);
+  assert.match(last(tg).t, /You finished Consistency Starter/);
+  assert.equal(db.enrols.has(70), false);
+});
+
+test('habits: add, toggle, streak, limit, remove', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(71, { name: 'H', onboarded: true, plan_until: PREM });
+  await handleUpdate(msg(71, '/addhabit Read 10 pages'), d);
+  await handleUpdate(msg(71, '/addhabit'), d);
+  await handleUpdate(msg(71, 'Walk'), d);
+  assert.equal(db.habits.length, 2);
+  await db.addHabitLog(71, 1, '2026-11-30');
+  await handleUpdate(msg(71, '/habits'), d);
+  assert.match(last(tg).t, /\[ \] Read 10 pages \(streak 1 day\)/);
+  await handleUpdate(cb(71, 'ht:1'), d);
+  assert.match(last(tg).t, /\[x\] Read 10 pages \(streak 2 days\)/);
+  await handleUpdate(cb(71, 'ht:1'), d);
+  assert.match(last(tg).t, /\[ \] Read 10 pages/);
+  for (const t of ['a', 'b', 'c']) await handleUpdate(msg(71, '/addhabit ' + t), d);
+  await handleUpdate(msg(71, '/addhabit six'), d);
+  assert.match(last(tg).t, /5 habits/);
+  await handleUpdate(cb(71, 'hx:2'), d);
+  assert.equal(db.habits.length, 4);
+  await handleUpdate(cb(72, 'ht:1'), d);
+  assert.match(last(tg).t, /Send \/start/);
+});
+
+test('partner: pair, status, notify on check-in, evening nudge, unpair', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(80, { name: 'Ann', onboarded: true, plan_until: PREM });
+  await db.saveUser(81, { name: 'Ben', onboarded: true, plan_until: PREM });
+  await db.saveUser(82, { name: 'Free', onboarded: true });
+  await handleUpdate(msg(80, '/partner'), d);
+  const token = db.users.get(80).pair_token;
+  assert.match(last(tg).t, new RegExp(token));
+  await handleUpdate(msg(82, '/pair ' + token), d);
+  assert.match(last(tg).t, /premium feature/);
+  await handleUpdate(msg(81, '/pair ' + token), d);
+  assert.equal(db.users.get(80).partner_id, 81);
+  assert.equal(db.users.get(81).partner_id, 80);
+  await handleUpdate(msg(81, '/partner'), d);
+  assert.match(last(tg).t, /Ann/);
+  assert.match(last(tg).t, /Today: not yet/);
+  await handleUpdate(msg(80, '/checkin'), d);
+  await handleUpdate(cb(80, 'mood:4'), d);
+  const before = tg.out.length;
+  await handleUpdate(msg(80, 'Write'), d);
+  assert.ok(tg.out.slice(before).some((m) => m.c === 81 && /Ann checked in today/.test(m.t)));
+  const EVE = new Date('2026-12-01T18:30:00Z'); // 19:30 Lagos
+  await db.saveUser(81, { remind_time: '23:00' });
+  const r = await runReminders({ db, tg, now: EVE, premiumUrl: '' });
+  assert.ok(r.premium >= 1);
+  assert.ok(tg.out.some((m) => m.c === 81 && /Ann has checked in today. Your turn/.test(m.t)));
+  await handleUpdate(cb(81, 'pu'), d);
+  assert.equal(db.users.get(80).partner_id, null);
+});
+
+test('challenge: admin starts, members join, leaderboard ranks', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(90, { name: 'Zed', onboarded: true, plan_until: PREM });
+  await db.saveUser(91, { name: 'Amy', onboarded: true, plan_until: PREM });
+  await handleUpdate(msg(90, '/join'), d);
+  assert.match(last(tg).t, /No challenge is running/);
+  await handleUpdate(msg(ADMIN, '/newchallenge 21 21-day consistency'), d);
+  assert.match(last(tg).t, /Challenge started: 21-day consistency/);
+  await handleUpdate(msg(90, '/board'), d);
+  assert.match(last(tg).t, /Join the challenge first/);
+  await handleUpdate(msg(90, '/join'), d);
+  await handleUpdate(msg(91, '/join'), d);
+  await handleUpdate(msg(91, '/join'), d);
+  assert.match(last(tg).t, /already in/);
+  await db.saveCheckin(91, '2026-12-01', { priority: 'x', mood: 3 });
+  await db.saveCheckin(90, '2026-12-01', { priority: 'y', mood: 3 });
+  await db.saveCheckin(91, '2026-11-30', { priority: 'z', mood: 3 }); // before the start, not counted
+  await handleUpdate(msg(91, '/board'), d);
+  assert.match(last(tg).t, /1\. Amy: 1 check-in \(you\)\n2\. Zed: 1 check-in/);
+  await handleUpdate(msg(ADMIN, '/endchallenge'), d);
+  await handleUpdate(msg(90, '/board'), d);
+  assert.match(last(tg).t, /No challenge is running/);
+});
+
+test('monthly report: on the 1st for last month, and /report', async () => {
+  const db = mem(), tg = bot();
+  await db.saveUser(100, { name: 'M', onboarded: true, plan_until: '2027-06-01T00:00:00Z', remind_time: '23:00' });
+  for (const [day, mood, pd] of [['2026-11-02', 4, 'yes'], ['2026-11-03', 2, 'partly'], ['2026-11-20', 5, 'yes']]) await db.saveCheckin(100, day, { priority: 'p', mood, prev_done: pd });
+  await db.addGoal(100, 'Finish book', null);
+  const first = new Date('2026-12-01T09:30:00Z'); // 10:30 Lagos on 1 Dec
+  const r = await runReminders({ db, tg, now: first });
+  const txt = tg.out.find((m) => /Your month: 2026-11/.test(m.t)).t;
+  assert.match(txt, /Check-ins: 3 of 30 \(10%\)/);
+  assert.match(txt, /Longest streak: 2 days/);
+  assert.match(txt, /Average mood: 3\.7 out of 5/);
+  assert.match(txt, /first half then second half: 3\.0 then 5\.0/);
+  assert.match(txt, /Priorities done: 2 yes, 1 partly, 0 no/);
+  assert.equal(r.premium, 1);
+  assert.equal((await runReminders({ db, tg, now: first })).premium, 0);
+  await db.saveCheckin(100, '2026-12-01', { priority: 'q', mood: 3 });
+  await handleUpdate(msg(100, '/report'), { db, tg, now: first, admin: null, premiumUrl: '' });
+  assert.match(last(tg).t, /Your month: 2026-12\nCheck-ins: 1 of 1/);
+});
+
+test('mentor: ask reaches admin, reply routes back, one question a day', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(110, { name: 'Ask', onboarded: true, plan_until: PREM });
+  await handleUpdate(msg(110, '/ask'), d);
+  await handleUpdate(msg(110, 'How do I stay consistent?'), d);
+  const q = tg.out.find((m) => m.c === ADMIN);
+  assert.match(q.t, /Chat: 110/);
+  assert.match(q.t, /How do I stay consistent\?/);
+  await handleUpdate(msg(110, '/ask another'), d);
+  assert.match(last(tg).t, /already asked today/);
+  await handleUpdate({ message: { chat: { id: ADMIN, type: 'private' }, from: { id: ADMIN }, text: 'Start with one small habit.', reply_to_message: { text: q.t } } }, d);
+  assert.ok(tg.out.some((m) => m.c === 110 && /Mentor reply:\n\nStart with one small habit\./.test(m.t)));
+  await handleUpdate({ message: { chat: { id: 111, type: 'private' }, from: { id: 111 }, text: 'hi', reply_to_message: { text: 'Chat: 110' } } }, d);
+  assert.equal(tg.out.filter((m) => m.c === 110 && /Mentor reply/.test(m.t)).length, 1);
+});
+
+test('expiry notice goes out once, and /whoami works', async () => {
+  const db = mem(), tg = bot(), d = adm(db, tg);
+  await db.saveUser(120, { name: 'E', onboarded: true, plan_until: '2026-12-03T12:00:00Z', remind_time: '23:00' });
+  assert.equal((await runReminders({ db, tg, now: NOW, premiumUrl: 'https://x.test' })).premium, 1);
+  assert.match(tg.out[0].t, /premium ends on 2026-12-03/);
+  assert.equal((await runReminders({ db, tg, now: NOW })).premium, 0);
+  await handleUpdate(msg(120, '/whoami'), d);
+  assert.match(last(tg).t, /chat id is 120/);
 });

@@ -1,10 +1,12 @@
 # Nuur
 
-A Telegram companion for growth seekers (One Growth). Stage 1: onboarding, daily check-in, streaks, reminders. Stage 2: goals, Friday weekly review, daily prompts (edit `lib/prompts.js`).
+A Telegram companion for growth seekers (One Growth). Stage 1: onboarding, daily check-in, streaks, reminders. Stage 2: goals, Friday weekly review, daily prompts (edit `lib/prompts.js`). Stage 3: monthly premium (programmes, partner, challenges, habits, monthly report, mentor line).
 Nuur is an automated assistant, not a person. Private chats only.
 
 ## Commands
-/start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help
+/start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help /whoami /premium /redeem
+Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask
+Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge. Reply to a forwarded question to answer it.
 
 ## Setup
 1. Telegram: message @BotFather, send /newbot, keep the token.
@@ -17,3 +19,7 @@ Nuur is an automated assistant, not a person. Private chats only.
 
 ## Test
 `npm test` (Node 20+, no dependencies).
+
+## Premium
+Monthly. A member buys a code from your store, then sends `/redeem CODE`. Each code adds days (default 30) and stacks on renewal. Edit programmes in `lib/programmes.js`.
+Env: `ADMIN_CHAT_ID` (your chat id, from /whoami) and `PREMIUM_URL` (your store link).
