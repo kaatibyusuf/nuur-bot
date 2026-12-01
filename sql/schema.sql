@@ -120,3 +120,8 @@ create table if not exists trials (
   created_at timestamptz not null default now()
 );
 alter table trials enable row level security;
+
+-- Stage 7: sale codes
+alter table codes add column if not exists ref text;
+alter table codes add column if not exists note text;
+create unique index if not exists codes_ref_key on codes (ref) where ref is not null;

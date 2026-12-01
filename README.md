@@ -6,7 +6,7 @@ Nuur is an automated assistant, not a person. Private chats only.
 ## Commands
 /start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help /whoami /premium /redeem /trial
 Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask
-Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
+Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
 
 ## Setup
 1. Telegram: message @BotFather, send /newbot, keep the token.
@@ -32,3 +32,16 @@ Env: `ADMIN_CHAT_ID` (your chat id, from /whoami) and `PREMIUM_URL` (your store 
 
 ## Stricter trial
 The trial needs 3 check-ins first, and one trial per account for good (the record survives /delete). If `TRIAL_SALT` is set in Vercel, the member must also share their own phone number once with Telegram's button; only a keyed hash is stored, never the number, and one number gets one trial. Keep `TRIAL_SALT` safe and never change it, or old hashes stop matching.
+
+## Stats
+`/stats` (admin only) shows members, new this week and month, check-ins today, members who checked in during the last 7 days, premium members, trials, codes issued and redeemed, and how many people use programmes, habits and goals. Dates use Lagos time.
+
+## Selar sale codes (optional)
+Selar sends a "New Sale" event to Zapier, and Zapier calls Nuur to get a code, then emails it to the buyer.
+1. Run `sql/stage7.sql` in Supabase.
+2. In Vercel add `SELAR_SECRET` (a long random string), `SELAR_PRODUCT_MATCH` (part of your Nuur premium product name, for example `nuur premium`; other products such as books are ignored) and optionally `SELAR_DAYS` (default 30) and `BOT_LINK`.
+3. In Zapier: trigger Selar > New Sale. Action Webhooks by Zapier > POST to `https://YOUR-VERCEL-URL/api/selar`, payload type json, data `product`, `email`, `sale_id` (map the matching Selar fields), header `x-nuur-secret` with your secret. Then an email step that sends the buyer the `message` field from the response.
+The code is created once per `sale_id`, so a Zapier retry returns the same code. You also get a Telegram message for each sale. The buyer's email is stored with the code so you can answer a dispute. Zapier may need a paid plan for the Webhooks action.
+
+## Row limit
+Supabase returns at most 1,000 rows per request unless the API setting is raised. Member lists page through every row, so reminders reach everyone.

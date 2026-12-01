@@ -28,6 +28,18 @@ function mem() {
     async listAllUsers() { return [...users.values()]; },
     async getUserByToken(t) { return [...users.values()].find((u) => u.pair_token === t) || null; },
     async getCode(c) { return codes.get(c) || null; },
+    async getCodeByRef(ref) { return [...codes.values()].find((x) => x.ref === ref) || null; },
+    async stats({ nowIso, today, weekAgo }) {
+      const all = [...users.values()].filter((u) => u.onboarded);
+      return {
+        members: all.length, active: all.filter((u) => u.active).length, joined7: all.length, joined30: all.length,
+        checkinsToday: checkins.filter((x) => x.day === today).length,
+        checkinUsers7: new Set(checkins.filter((x) => x.day >= weekAgo).map((x) => x.chat_id)).size,
+        premium: [...users.values()].filter((u) => u.plan_until && u.plan_until > nowIso).length,
+        trials: trials.size, codesIssued: codes.size, codesUsed: [...codes.values()].filter((x) => x.used_by).length,
+        programmes: enrols.size, habits: habits.length, goals: goals.filter((g) => g.status === 'active').length
+      };
+    },
     async claimCode(c, by, at) { const x = codes.get(c); if (!x || x.used_by) return false; x.used_by = by; x.used_at = at; return true; },
     async addCodes(rows) { for (const r of rows) codes.set(r.code, { ...r, used_by: null }); },
     async listHabits(c) { return habits.filter((h) => h.chat_id === c); },
@@ -656,4 +668,69 @@ test('members can change their name, with or without the name in the command', a
   await handleUpdate(msg(7, '/name Aminat   Yusuf'), d);
   assert.equal(db.users.get(7).name, 'Aminat Yusuf');
   assert.match(last(tg).t, /Aminat Yusuf/);
+});
+
+
+test('/stats is admin only and reports the numbers', async () => {
+  const db = mem(), tg = bot(), d = { db, tg, now: NOW, admin: 1 };
+  await db.saveUser(1, { onboarded: true, name: 'Admin' });
+  await db.saveUser(2, { onboarded: true, name: 'A', plan_until: '2026-12-20T00:00:00.000Z' });
+  await db.saveUser(3, { onboarded: true, name: 'B', active: false });
+  await db.saveCheckin(2, '2026-12-01', { priority: 'x' });
+  await db.addCodes([{ code: 'AAAAABBBBB', days: 30 }, { code: 'CCCCCDDDDD', days: 30 }]);
+  await handleUpdate(msg(2, '/stats'), d);
+  assert.doesNotMatch(last(tg).t, /Nuur stats/);
+  await handleUpdate(msg(1, '/stats'), d);
+  const t = last(tg).t;
+  assert.match(t, /Members: 3 \(2 active, 1 stopped or blocked\)/);
+  assert.match(t, /Check-ins today: 1/);
+  assert.match(t, /Premium now: 1/);
+  assert.match(t, /Codes: 2 issued, 0 redeemed, 2 unused/);
+});
+
+test('a Selar sale issues one redeemable code, once per sale', async () => {
+  const { issueSaleCode, secretOk } = await import('../lib/selar.js');
+  const db = mem(), tg = bot();
+  const d = { db, tg, admin: 1, productMatch: 'nuur premium', days: 30, botLink: 'https://t.me/NuurGrowthBot' };
+  assert.equal((await issueSaleCode({ product: 'Nuur Premium (monthly)' }, { ...d, productMatch: '' })).status, 503);
+  const book = await issueSaleCode({ product: 'Facing The Dreams You Let Die', email: 'x@y.com' }, d);
+  assert.equal(book.json.ignored, true);
+  assert.equal(db.codes.size, 0);
+  const sale = { product: 'Nuur Premium (monthly)', email: 'amina@example.com', sale_id: 'S-1001' };
+  const a = await issueSaleCode(sale, d);
+  assert.equal(a.status, 200);
+  assert.match(a.json.code, /^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
+  assert.match(a.json.message, /\/redeem /);
+  assert.equal(db.codes.size, 1);
+  assert.match(last(tg).t, /amina@example.com/);
+  const again = await issueSaleCode(sale, d);
+  assert.equal(again.json.code, a.json.code);
+  assert.equal(again.json.duplicate, true);
+  assert.equal(db.codes.size, 1);
+  await db.saveUser(9, { onboarded: true, name: 'Amina' });
+  await handleUpdate(msg(9, '/redeem ' + a.json.code), { db, tg, now: NOW });
+  assert.ok(db.users.get(9).plan_until > NOW.toISOString());
+  assert.equal(secretOk('abc', 'abc'), true);
+  assert.equal(secretOk('abd', 'abc'), false);
+  assert.equal(secretOk('abc', ''), false);
+  assert.equal(secretOk(undefined, 'abc'), false);
+});
+
+test('lists page past the 1000-row Supabase limit', async () => {
+  process.env.SUPABASE_URL = 'http://db.test'; process.env.SUPABASE_SERVICE_KEY = 'sb_secret_x';
+  const real = globalThis.fetch; const seen = [];
+  globalThis.fetch = async (url) => {
+    seen.push(String(url));
+    const off = Number(/offset=(\d+)/.exec(url)[1]);
+    const n = off === 0 ? 1000 : off === 1000 ? 1000 : 37;
+    const rows = Array.from({ length: n }, (_, i) => ({ chat_id: off + i }));
+    return { ok: true, text: async () => JSON.stringify(rows) };
+  };
+  try {
+    const { db: real_db } = await import('../lib/db.js');
+    const all = await real_db.listActiveUsers();
+    assert.equal(all.length, 2037);
+    assert.equal(seen.length, 3);
+    assert.ok(seen.every((u) => /order=chat_id\.asc/.test(u)));
+  } finally { globalThis.fetch = real; }
 });
