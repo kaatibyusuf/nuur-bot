@@ -5,69 +5,7 @@ import { PROMPTS, promptFor } from '../lib/prompts.js';
 import { runBroadcasts } from '../lib/broadcast.js';
 import webhook from '../api/webhook.js';
 
-function mem() {
-  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = [], bcs = [], trials = new Map(); let gid = 1, hid = 1, cid = 1, bid = 1;
-  return {
-    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members, bcs, trials,
-    async getUser(c) { return users.get(c) ? { ...users.get(c) } : null; },
-    async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, plan_until: null, partner_id: null, pair_token: null, last_nudge: null, last_notice: null, last_report: null, last_ask: null, trial_used: false, last_upsell: null, ...(users.get(c) || {}), ...p }); },
-    async getCheckin(c, d) { return checkins.find((x) => x.chat_id === c && x.day === d) || null; },
-    async saveCheckin(c, d, v) { const i = checkins.findIndex((x) => x.chat_id === c && x.day === d); const row = { chat_id: c, day: d, ...v }; if (i < 0) checkins.push(row); else checkins[i] = row; },
-    async listDays(c) { return checkins.filter((x) => x.chat_id === c).map((x) => x.day).sort().reverse(); },
-    async getPrevCheckin(c, b) { return checkins.filter((x) => x.chat_id === c && x.day < b).sort((a, z) => z.day.localeCompare(a.day))[0] || null; },
-    async listCheckins(c) { return checkins.filter((x) => x.chat_id === c).sort((a, z) => a.day.localeCompare(z.day)); },
-    async deleteAll(c) { users.delete(c); for (let i = checkins.length - 1; i >= 0; i--) if (checkins[i].chat_id === c) checkins.splice(i, 1); },
-    async hasTrial(c) { return trials.has(c); },
-    async addTrial(c, hash) { if (trials.has(c) || (hash && [...trials.values()].some((v) => v.hash === hash))) return false; trials.set(c, { hash }); return true; },
-    async addBroadcast(text, audience, total) { const b = { id: bid++, text, audience, total, cursor: 0, sent: 0, failed: 0, done: false, lock_until: null }; bcs.push(b); return b; },
-    async getOpenBroadcast() { const b = bcs.find((x) => !x.done); return b ? { ...b } : null; },
-    async latestBroadcast() { const b = bcs[bcs.length - 1]; return b ? { ...b } : null; },
-    async lockBroadcast(id, nowIso, untilIso) { const b = bcs.find((x) => x.id === id && !x.done); if (!b || (b.lock_until && b.lock_until >= nowIso)) return null; b.lock_until = untilIso; return { ...b }; },
-    async saveBroadcast(id, p) { Object.assign(bcs.find((x) => x.id === id), p); },
-    async listRecipients(aud, cur, lim, nowIso) { return [...users.values()].filter((u) => u.active && u.onboarded && u.chat_id > cur && (aud !== 'premium' || (u.plan_until && u.plan_until > nowIso))).sort((a, z) => a.chat_id - z.chat_id).slice(0, lim).map((u) => ({ chat_id: u.chat_id })); },
-    async listAllUsers() { return [...users.values()]; },
-    async getUserByToken(t) { return [...users.values()].find((u) => u.pair_token === t) || null; },
-    async getCode(c) { return codes.get(c) || null; },
-    async getCodeByRef(ref) { return [...codes.values()].find((x) => x.ref === ref) || null; },
-    async stats({ nowIso, today, weekAgo }) {
-      const all = [...users.values()].filter((u) => u.onboarded);
-      return {
-        members: all.length, active: all.filter((u) => u.active).length, joined7: all.length, joined30: all.length,
-        checkinsToday: checkins.filter((x) => x.day === today).length,
-        checkinUsers7: new Set(checkins.filter((x) => x.day >= weekAgo).map((x) => x.chat_id)).size,
-        premium: [...users.values()].filter((u) => u.plan_until && u.plan_until > nowIso).length,
-        trials: trials.size, codesIssued: codes.size, codesUsed: [...codes.values()].filter((x) => x.used_by).length,
-        programmes: enrols.size, habits: habits.length, goals: goals.filter((g) => g.status === 'active').length
-      };
-    },
-    async claimCode(c, by, at) { const x = codes.get(c); if (!x || x.used_by) return false; x.used_by = by; x.used_at = at; return true; },
-    async addCodes(rows) { for (const r of rows) codes.set(r.code, { ...r, used_by: null }); },
-    async listHabits(c) { return habits.filter((h) => h.chat_id === c); },
-    async addHabit(c, title) { habits.push({ id: hid++, chat_id: c, title }); },
-    async getHabit(c, id) { return habits.find((h) => h.id === id && h.chat_id === c) || null; },
-    async deleteHabit(c, id) { const i = habits.findIndex((h) => h.id === id && h.chat_id === c); if (i >= 0) habits.splice(i, 1); },
-    async listHabitDays(id) { return hlogs.filter((l) => l.habit_id === id).map((l) => l.day); },
-    async hasHabitLog(id, day) { return hlogs.some((l) => l.habit_id === id && l.day === day); },
-    async addHabitLog(c, id, day) { hlogs.push({ habit_id: id, chat_id: c, day }); },
-    async deleteHabitLog(id, day) { const i = hlogs.findIndex((l) => l.habit_id === id && l.day === day); if (i >= 0) hlogs.splice(i, 1); },
-    async getEnrol(c) { return enrols.get(c) ? { ...enrols.get(c) } : null; },
-    async saveEnrol(c, p) { enrols.set(c, { chat_id: c, ...(enrols.get(c) || {}), ...p }); },
-    async deleteEnrol(c) { enrols.delete(c); },
-    async getActiveChallenge() { return challenges.filter((x) => x.active).slice(-1)[0] || null; },
-    async addChallenge(c) { challenges.forEach((x) => { x.active = false; }); const r = { id: cid++, active: true, ...c }; challenges.push(r); return r; },
-    async endChallenges() { challenges.forEach((x) => { x.active = false; }); },
-    async joinChallenge(id, c) { if (!members.some((m) => m.id === id && m.c === c)) members.push({ id, c }); },
-    async listChallengeMembers(id) { return members.filter((m) => m.id === id).map((m) => m.c); },
-    async listGoals(c, st) { return goals.filter((g) => g.chat_id === c && (!st || g.status === st)).map((g) => ({ ...g })); },
-    async addGoal(c, title, deadline) { goals.push({ id: gid++, chat_id: c, title, deadline: deadline || null, status: 'active', done_at: null }); },
-    async getGoal(c, id) { const g = goals.find((x) => x.id === id && x.chat_id === c); return g ? { ...g } : null; },
-    async setGoalDone(c, id, at) { const g = goals.find((x) => x.id === id && x.chat_id === c); if (g) { g.status = 'done'; g.done_at = at; } },
-    async deleteGoal(c, id) { const i = goals.findIndex((x) => x.id === id && x.chat_id === c); if (i >= 0) goals.splice(i, 1); },
-    async listCheckinsBetween(c, from, to) { return checkins.filter((x) => x.chat_id === c && x.day >= from && x.day <= to).sort((a, z) => a.day.localeCompare(z.day)); },
-    async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded); }
-  };
-}
-function bot() { const out = []; return { out, send: async (c, t, r, mk) => { out.push({ c, t, r, mk }); }, answer: async () => {} }; }
+import { mem, bot } from './memdb.js';
 const NOW = new Date('2026-12-01T07:00:00Z'); // 08:00 in Lagos
 const msg = (id, text, type = 'private') => ({ message: { chat: { id, type }, from: { id }, text } });
 const cb = (id, data) => ({ callback_query: { id: 'q', from: { id }, message: { chat: { id, type: 'private' } }, data } });
@@ -444,6 +382,7 @@ test('mentor: ask reaches admin, reply routes back, one question a day', async (
   const db = mem(), tg = bot(), d = adm(db, tg);
   await db.saveUser(110, { name: 'Ask', onboarded: true, plan_until: PREM });
   await handleUpdate(msg(110, '/ask'), d);
+  await handleUpdate(cb(110, 'at:faith'), d);
   await handleUpdate(msg(110, 'How do I stay consistent?'), d);
   const q = tg.out.find((m) => m.c === ADMIN);
   assert.match(q.t, /Chat: 110/);

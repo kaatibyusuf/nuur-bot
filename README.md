@@ -6,8 +6,9 @@ Nuur is an automated assistant, not a person. Private chats only.
 ## Commands
 /start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help /whoami /premium /redeem /trial
 Free: /prayer /invite
-Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask /circle /joincircle /leavecircle /insights
-Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
+Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask /circle /joincircle /leavecircle /insights /session /contact
+Mentors (members who are mentors): /inbox /answer /accept /decline /done
+Admin (ADMIN_CHAT_ID only): /addmentor ID topics /removementor ID /mentors /mentorcap ID DAILY MONTHLY /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
 
 ## Setup
 1. Telegram: message @BotFather, send /newbot, keep the token.
@@ -52,7 +53,13 @@ Run `sql/stage8.sql` in Supabase BEFORE deploying.
 - **Invite links (`/invite`).** `BOT_LINK?start=ref_CHATID`. A person counts once they finish setup, and the inviter gets an anonymous message. `/stats` shows the total.
 - **Circles (premium).** `/circle` creates a circle of up to 5 and gives a code; others send `/joincircle CODE`. `/circle` shows each member's streak, today and the last 7 days. `/leavecircle` leaves.
 - **Weekly pattern note (premium).** Added to the Friday review for members with 3 or more check-ins that week. With `ANTHROPIC_API_KEY` set, Claude writes it from that week's moods and priorities (these lines are sent to Anthropic). Without the key, or on any failure, a plain note is computed locally. At most 5 Claude calls per cron run (the rest get the plain note); `INSIGHT_MODEL` defaults to `claude-haiku-5-5`. Members turn it off with `/insights`.
-- **Voice check-ins (premium).** When Nuur asks for the day's priority, a voice note of up to 60 seconds is transcribed, shown back with Save and Try again buttons, and saved only after the member confirms. Needs `STT_API_KEY` (any OpenAI-compatible transcription service; `STT_BASE_URL` and `STT_MODEL` optional, default OpenAI `whisper-1`). The audio goes to that provider and is not stored by Nuur. Without the key the feature says it is not switched on.
+
+## Mentors (stage 9)
+Run `sql/stage9.sql` in Supabase BEFORE deploying.
+- **Add mentors.** The mentor sends /start to Nuur once. You send `/addmentor CHAT_ID faith,study` (topics: faith, study, business, marriage, other, or `all`). `/mentors` lists them with today's and this month's load; `/mentorcap CHAT_ID 5 4` sets questions a day and sessions a month; `/removementor CHAT_ID` switches one off. With no mentors added, everything comes to you as before.
+- **Questions.** `/ask` (premium, one a day) asks for a topic, then the question. It goes to the mentor for that topic with the least load today who is under their daily limit; you are the fallback. The mentor replies to the message (or sends `/answer NUMBER reply`), and the member gets "Mentor reply". The member never sees the mentor's number. If a question has no answer after 48 hours the mentor is nudged and you are told; after 7 days it is closed, the member is told, and they can ask again.
+- **Sessions.** `/session` (premium) gives one 1:1 session request a month: topic, one line about what to discuss. It goes to a mentor with room that month. The mentor sends `/accept NUMBER` or `/decline NUMBER` (a decline goes to the next mentor). On accept, the member is asked for contact details (`/contact`), which are passed only to that mentor, who arranges the time directly and sends `/done NUMBER` afterwards. If every mentor is full the request waits and is placed automatically when a slot opens. A request unanswered for 5 days moves to another mentor. Your own limit as the fallback mentor is 10 sessions a month.
+- Mentors see member first names and what the member typed. Tell members that, and tell mentors not to share it.
 
 ## Row limit
 Supabase returns at most 1,000 rows per request unless the API setting is raised. Member lists page through every row, so reminders reach everyone.

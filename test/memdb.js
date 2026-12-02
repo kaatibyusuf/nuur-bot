@@ -1,0 +1,95 @@
+function baseMem() {
+  const users = new Map(), checkins = [], goals = [], codes = new Map(), habits = [], hlogs = [], enrols = new Map(), challenges = [], members = [], bcs = [], trials = new Map(); let gid = 1, hid = 1, cid = 1, bid = 1;
+  return {
+    users, checkins, goals, codes, habits, hlogs, enrols, challenges, members, bcs, trials,
+    async getUser(c) { return users.get(c) ? { ...users.get(c) } : null; },
+    async saveUser(c, p) { users.set(c, { chat_id: c, tz: 'Africa/Lagos', remind_time: '06:00', state: 'idle', ctx: {}, onboarded: false, active: true, last_reminded: null, weekly: true, last_review: null, plan_until: null, partner_id: null, pair_token: null, last_nudge: null, last_notice: null, last_report: null, last_ask: null, trial_used: false, last_upsell: null, ...(users.get(c) || {}), ...p }); },
+    async getCheckin(c, d) { return checkins.find((x) => x.chat_id === c && x.day === d) || null; },
+    async saveCheckin(c, d, v) { const i = checkins.findIndex((x) => x.chat_id === c && x.day === d); const row = { chat_id: c, day: d, ...v }; if (i < 0) checkins.push(row); else checkins[i] = row; },
+    async listDays(c) { return checkins.filter((x) => x.chat_id === c).map((x) => x.day).sort().reverse(); },
+    async getPrevCheckin(c, b) { return checkins.filter((x) => x.chat_id === c && x.day < b).sort((a, z) => z.day.localeCompare(a.day))[0] || null; },
+    async listCheckins(c) { return checkins.filter((x) => x.chat_id === c).sort((a, z) => a.day.localeCompare(z.day)); },
+    async deleteAll(c) { users.delete(c); for (let i = checkins.length - 1; i >= 0; i--) if (checkins[i].chat_id === c) checkins.splice(i, 1); },
+    async hasTrial(c) { return trials.has(c); },
+    async addTrial(c, hash) { if (trials.has(c) || (hash && [...trials.values()].some((v) => v.hash === hash))) return false; trials.set(c, { hash }); return true; },
+    async addBroadcast(text, audience, total) { const b = { id: bid++, text, audience, total, cursor: 0, sent: 0, failed: 0, done: false, lock_until: null }; bcs.push(b); return b; },
+    async getOpenBroadcast() { const b = bcs.find((x) => !x.done); return b ? { ...b } : null; },
+    async latestBroadcast() { const b = bcs[bcs.length - 1]; return b ? { ...b } : null; },
+    async lockBroadcast(id, nowIso, untilIso) { const b = bcs.find((x) => x.id === id && !x.done); if (!b || (b.lock_until && b.lock_until >= nowIso)) return null; b.lock_until = untilIso; return { ...b }; },
+    async saveBroadcast(id, p) { Object.assign(bcs.find((x) => x.id === id), p); },
+    async listRecipients(aud, cur, lim, nowIso) { return [...users.values()].filter((u) => u.active && u.onboarded && u.chat_id > cur && (aud !== 'premium' || (u.plan_until && u.plan_until > nowIso))).sort((a, z) => a.chat_id - z.chat_id).slice(0, lim).map((u) => ({ chat_id: u.chat_id })); },
+    async listAllUsers() { return [...users.values()]; },
+    async getUserByToken(t) { return [...users.values()].find((u) => u.pair_token === t) || null; },
+    async getCode(c) { return codes.get(c) || null; },
+    async getCodeByRef(ref) { return [...codes.values()].find((x) => x.ref === ref) || null; },
+    async stats({ nowIso, today, weekAgo }) {
+      const all = [...users.values()].filter((u) => u.onboarded);
+      return {
+        members: all.length, active: all.filter((u) => u.active).length, joined7: all.length, joined30: all.length,
+        checkinsToday: checkins.filter((x) => x.day === today).length,
+        checkinUsers7: new Set(checkins.filter((x) => x.day >= weekAgo).map((x) => x.chat_id)).size,
+        premium: [...users.values()].filter((u) => u.plan_until && u.plan_until > nowIso).length,
+        trials: trials.size, codesIssued: codes.size, codesUsed: [...codes.values()].filter((x) => x.used_by).length,
+        programmes: enrols.size, habits: habits.length, goals: goals.filter((g) => g.status === 'active').length
+      };
+    },
+    async claimCode(c, by, at) { const x = codes.get(c); if (!x || x.used_by) return false; x.used_by = by; x.used_at = at; return true; },
+    async addCodes(rows) { for (const r of rows) codes.set(r.code, { ...r, used_by: null }); },
+    async listHabits(c) { return habits.filter((h) => h.chat_id === c); },
+    async addHabit(c, title) { habits.push({ id: hid++, chat_id: c, title }); },
+    async getHabit(c, id) { return habits.find((h) => h.id === id && h.chat_id === c) || null; },
+    async deleteHabit(c, id) { const i = habits.findIndex((h) => h.id === id && h.chat_id === c); if (i >= 0) habits.splice(i, 1); },
+    async listHabitDays(id) { return hlogs.filter((l) => l.habit_id === id).map((l) => l.day); },
+    async hasHabitLog(id, day) { return hlogs.some((l) => l.habit_id === id && l.day === day); },
+    async addHabitLog(c, id, day) { hlogs.push({ habit_id: id, chat_id: c, day }); },
+    async deleteHabitLog(id, day) { const i = hlogs.findIndex((l) => l.habit_id === id && l.day === day); if (i >= 0) hlogs.splice(i, 1); },
+    async getEnrol(c) { return enrols.get(c) ? { ...enrols.get(c) } : null; },
+    async saveEnrol(c, p) { enrols.set(c, { chat_id: c, ...(enrols.get(c) || {}), ...p }); },
+    async deleteEnrol(c) { enrols.delete(c); },
+    async getActiveChallenge() { return challenges.filter((x) => x.active).slice(-1)[0] || null; },
+    async addChallenge(c) { challenges.forEach((x) => { x.active = false; }); const r = { id: cid++, active: true, ...c }; challenges.push(r); return r; },
+    async endChallenges() { challenges.forEach((x) => { x.active = false; }); },
+    async joinChallenge(id, c) { if (!members.some((m) => m.id === id && m.c === c)) members.push({ id, c }); },
+    async listChallengeMembers(id) { return members.filter((m) => m.id === id).map((m) => m.c); },
+    async listGoals(c, st) { return goals.filter((g) => g.chat_id === c && (!st || g.status === st)).map((g) => ({ ...g })); },
+    async addGoal(c, title, deadline) { goals.push({ id: gid++, chat_id: c, title, deadline: deadline || null, status: 'active', done_at: null }); },
+    async getGoal(c, id) { const g = goals.find((x) => x.id === id && x.chat_id === c); return g ? { ...g } : null; },
+    async setGoalDone(c, id, at) { const g = goals.find((x) => x.id === id && x.chat_id === c); if (g) { g.status = 'done'; g.done_at = at; } },
+    async deleteGoal(c, id) { const i = goals.findIndex((x) => x.id === id && x.chat_id === c); if (i >= 0) goals.splice(i, 1); },
+    async listCheckinsBetween(c, from, to) { return checkins.filter((x) => x.chat_id === c && x.day >= from && x.day <= to).sort((a, z) => a.day.localeCompare(z.day)); },
+    async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded); }
+  };
+}
+export function mem() {
+  const db = baseMem();
+  const mentors = new Map(), questions = [], sessions = []; let qid = 1, sid = 1;
+  db.mentors = mentors; db.questions = questions; db.sessions = sessions;
+  db.getMentor = async (c) => (mentors.get(c) ? { ...mentors.get(c) } : null);
+  db.listMentors = async () => [...mentors.values()].map((x) => ({ ...x }));
+  db.saveMentor = async (c, p) => { mentors.set(c, { chat_id: c, ...(mentors.get(c) || {}), ...p }); };
+  db.addQuestion = async (r) => { const row = { id: qid++, nudged: false, ...r }; questions.push(row); return { ...row }; };
+  db.getQuestion = async (id) => { const q = questions.find((x) => x.id === id); return q ? { ...q } : null; };
+  db.saveQuestion = async (id, p) => { Object.assign(questions.find((x) => x.id === id), p); };
+  db.listOpenQuestions = async () => questions.filter((q) => q.status === 'open').map((q) => ({ ...q }));
+  db.countQuestionsOn = async (m, day) => questions.filter((q) => q.mentor_id === m && q.asked_day === day && q.status !== 'expired').length;
+  db.addSession = async (r) => { const row = { id: sid++, ...r }; sessions.push(row); return { ...row }; };
+  db.getSession = async (id) => { const s = sessions.find((x) => x.id === id); return s ? { ...s } : null; };
+  db.saveSession = async (id, p) => { Object.assign(sessions.find((x) => x.id === id), p); };
+  db.listSessionsByStatus = async (st) => sessions.filter((s) => st.includes(s.status)).map((s) => ({ ...s }));
+  db.countSessions = async ({ mentor_id, member_id, ym }) => sessions.filter((s) => s.ym === ym && (mentor_id == null || (s.mentor_id === mentor_id && ['requested', 'accepted', 'done'].includes(s.status))) && (member_id == null || s.member_id === member_id)).length;
+  db.findSessionNeedingContact = async (m) => { const s = sessions.filter((x) => x.member_id === m && x.status === 'accepted' && !x.contact_shared).pop(); return s ? { ...s } : null; };
+  db.getLatestSession = async (m) => { const s = sessions.filter((x) => x.member_id === m).pop(); return s ? { ...s } : null; };
+  return db;
+}
+export function bot() { const out = []; return { out, send: async (c, t, r, mk) => { out.push({ c, t, r, mk }); }, answer: async () => {} }; }
+
+export function mem2() {
+  const db = mem();
+  const circles = [];
+  db.circles = circles;
+  db.countReferrals = async (c) => [...db.users.values()].filter((u) => u.referred_by === c && u.onboarded).length;
+  db.createCircle = async (token, owner) => { const c = { id: circles.length + 1, token, created_by: owner }; circles.push(c); return c; };
+  db.getCircleByToken = async (t) => circles.find((c) => c.token === t) || null;
+  db.listCircleMembers = async (id) => [...db.users.values()].filter((u) => u.circle_id === id).map((u) => ({ chat_id: u.chat_id, name: u.name, tz: u.tz, freezes: u.freezes }));
+  return db;
+}
