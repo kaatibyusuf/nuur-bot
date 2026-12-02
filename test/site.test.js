@@ -21,5 +21,20 @@ test('the landing page is accessible at the basics and its anchors all exist', (
 });
 
 test('the landing page only claims features the bot has', () => {
-  for (const cmd of ['/progress', '/weekly', '/books', '/trial', '/premium', '/prayer', '/insights', '/export', '/delete', '/guide', '/help']) assert.ok(html.includes(cmd), cmd);
+  for (const cmd of ['/progress', '/books', '/trial', '/premium', '/prayer', '/insights', '/export', '/delete', '/guide', '/help', '/circle', '/ask']) assert.ok(html.includes(cmd), cmd);
+});
+
+test('the logo files exist, are flat, and the page uses them', () => {
+  for (const f of ['logo.svg', 'favicon.svg']) {
+    const svg = readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
+    assert.match(svg, /<svg/);
+    assert.doesNotMatch(svg, /gradient/i);
+  }
+  for (const f of ['logo-512.png', 'apple-touch-icon.png']) assert.ok(readFileSync(new URL('../public/' + f, import.meta.url)).length > 500, f);
+  assert.match(html, /href="\/favicon\.svg"/);
+  assert.match(html, /<use href="#logo"\/>/);
+});
+
+test('every demo tab has a matching panel', () => {
+  for (const m of html.matchAll(/aria-controls="([\w-]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), m[1]);
 });
