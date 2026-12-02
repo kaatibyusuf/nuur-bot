@@ -2,21 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+const pub = (f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
+const html = pub('index.html');
+const css = pub('site.css');
+const pages = { 'index.html': html, 'faqs.html': pub('faqs.html'), 'features.html': pub('features.html') };
 
 test('the landing page links to the bot and the book club, uses flat colours and holds no secrets', () => {
   assert.match(html, /href="https:\/\/t\.me\/NuurGrowthBot"/);
   assert.match(html, /href="https:\/\/t\.me\/\+VasQth0oOow0NTY0"/);
-  assert.doesNotMatch(html, /gradient/i);
+  for (const t of [...Object.values(pages), css]) assert.doesNotMatch(t, /gradient/i);
   assert.doesNotMatch(html, /service_role|SUPABASE|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i);
   // the member's review is quoted word for word, so its dash is kept; everything else is ours
-  assert.doesNotMatch(html.replace(/<figure class="review"[^>]*>[\s\S]*?<\/figure>/, ''), /—/);
+  assert.doesNotMatch(html.replace(/<figure class="review[^"]*"[^>]*>[\s\S]*?<\/figure>/, ''), /—/);
 });
 
 test('the landing page is accessible at the basics and its anchors all exist', () => {
   assert.match(html, /<html lang="en">/);
   assert.match(html, /name="viewport"/);
-  assert.match(html, /prefers-reduced-motion/);
+  assert.match(css, /prefers-reduced-motion/);
   assert.match(html, /<main id="main">/);
   for (const m of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), 'missing #' + m[1]);
 });
@@ -45,6 +48,46 @@ test('the review is kept word for word and the FAQ reveals on scroll', () => {
   assert.match(html, /especially the premium package\./);
   assert.match(html, /It’s totally worth it\./);
   assert.ok((html.match(/<details class="rv"/g) || []).length >= 5);
-  assert.match(html, /IntersectionObserver/);
-  assert.match(html, /@media \(max-width: 600px\)/);
+  assert.match(pub('site.js'), /IntersectionObserver/);
+  assert.match(css, /@media \(max-width: 600px\)/);
+});
+
+test('the review is shown as the real screenshot, with its words in the alt text', () => {
+  assert.match(html, /<img src="\/review\.jpg"[^>]*alt="[^"]*I started using Nuur on Monday/);
+  assert.ok(readFileSync(new URL('../public/review.jpg', import.meta.url)).length > 5000);
+});
+
+test('the FAQ and features pages share the header and footer, and every internal page link resolves', () => {
+  for (const [name, t] of Object.entries(pages)) {
+    assert.match(t, /<html lang="en">/, name);
+    assert.match(t, /<main id="main">/, name);
+    assert.match(t, /<footer class="site-foot">/, name);
+    assert.match(t, /href="\/site\.css"/, name);
+    assert.match(t, /src="\/site\.js"/, name);
+    assert.match(t, /href="https:\/\/t\.me\/NuurGrowthBot"/, name);
+    assert.doesNotMatch(t, /service_role|SUPABASE|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i, name);
+    for (const m of t.matchAll(/href="\/([\w-]*)(?:#[\w-]*)?"/g)) {
+      const f = m[1] === '' ? 'index.html' : m[1] + '.html';
+      assert.ok(pages[f] || readFileSync(new URL('../public/' + f, import.meta.url)), name + ' links to /' + m[1]);
+    }
+  }
+});
+
+test('the FAQ page has a searchable list and only claims things the bot does', () => {
+  const f = pages['faqs.html'];
+  assert.ok((f.match(/<details class="rv"/g) || []).length >= 14);
+  assert.match(f, /id="q"/);
+  assert.match(f, /data-cat="privacy"/);
+  assert.doesNotMatch(f, /\u2014/);
+  for (const cmd of ['/trial', '/premium', '/partner', '/pair', '/circle', '/ask', '/export', '/delete', '/books', '/prayer', '/guide', '/help']) assert.ok(f.includes(cmd), cmd);
+});
+
+test('the features page reveals on scroll and keeps its words and chats true to the bot', () => {
+  const f = pages['features.html'];
+  assert.ok((f.match(/class="[^"]*rvx/g) || []).length >= 20);
+  assert.match(f, /autoplay/);
+  assert.match(f, /Time for today's check-in/);
+  assert.match(f, /It cannot be undone\. Continue\?/);
+  assert.doesNotMatch(f, /\u2014/);
+  assert.match(css, /prefers-reduced-motion/);
 });
