@@ -80,3 +80,7 @@ Optional, for cron reliability: GitHub Actions can run late. Add a second pinger
 ## Monthly book suggestions (stage 11)
 
 Run `sql/stage11.sql` in Supabase before deploying. Members send `/books`, pick a growth phase (Starting out, Building discipline, Faith and character, Leading and earning) and get that month's book at once. After that a new one arrives on the 1st of each month, between 09:00 and 21:00 their time. They can change phase or stop from the buttons. The lists live in `lib/books.js`: edit titles freely, each phase rotates through its books one per month.
+
+## Circles with names and invite links (stage 12)
+
+Run `sql/stage12.sql` in Supabase before deploying. A premium member sends `/circle Name` to start a named circle (up to 5 people, owner included) and gets a one-tap invite link (`t.me/<bot>?start=circle_CODE`) and the code. A friend who is already set up and premium joins by tapping the link. A free member is told circles need premium. A brand-new member is welcomed and reminded to send `/joincircle CODE` after setup. Only the owner sees the invite and can rename with `/circle New name`.

@@ -102,7 +102,9 @@ export function mem2() {
   const circles = [];
   db.circles = circles;
   db.countReferrals = async (c) => [...db.users.values()].filter((u) => u.referred_by === c && u.onboarded).length;
-  db.createCircle = async (token, owner) => { const c = { id: circles.length + 1, token, created_by: owner }; circles.push(c); return c; };
+  db.createCircle = async (token, owner, name = null) => { const c = { id: circles.length + 1, token, created_by: owner, name }; circles.push(c); return { ...c }; };
+  db.getCircle = async (id) => { const c = circles.find((x) => x.id === id); return c ? { ...c } : null; };
+  db.saveCircle = async (id, p) => { Object.assign(circles.find((x) => x.id === id), p); };
   db.getCircleByToken = async (t) => circles.find((c) => c.token === t) || null;
   db.listCircleMembers = async (id) => [...db.users.values()].filter((u) => u.circle_id === id).map((u) => ({ chat_id: u.chat_id, name: u.name, tz: u.tz, freezes: u.freezes }));
   return db;
