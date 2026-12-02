@@ -5,7 +5,8 @@ Nuur is an automated assistant, not a person. Private chats only.
 
 ## Commands
 /start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help /whoami /premium /redeem /trial
-Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask
+Free: /prayer /invite
+Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask /circle /joincircle /leavecircle /insights
 Admin (ADMIN_CHAT_ID only): /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
 
 ## Setup
@@ -42,6 +43,16 @@ Selar sends a "New Sale" event to Zapier, and Zapier calls Nuur to get a code, t
 2. In Vercel add `SELAR_SECRET` (a long random string), `SELAR_PRODUCT_MATCH` (part of your Nuur premium product name, for example `nuur premium`; other products such as books are ignored) and optionally `SELAR_DAYS` (default 30) and `BOT_LINK`.
 3. In Zapier: trigger Selar > New Sale. Action Webhooks by Zapier > POST to `https://YOUR-VERCEL-URL/api/selar`, payload type json, data `product`, `email`, `sale_id` (map the matching Selar fields), header `x-nuur-secret` with your secret. Then an email step that sends the buyer the `message` field from the response.
 The code is created once per `sale_id`, so a Zapier retry returns the same code. You also get a Telegram message for each sale. The buyer's email is stored with the code so you can answer a dispute. Zapier may need a paid plan for the Webhooks action.
+
+## Stage 8 features
+Run `sql/stage8.sql` in Supabase BEFORE deploying.
+- **Comeback.** If someone's last check-in was 3, 7, 14 or 30 days ago, their reminder that day is a gentle restart message with a "One small step" button, once per day.
+- **Streak freeze.** One missed day per calendar month is bridged automatically, only when a streak of 3 or more is at stake. `/progress` shows it as a half circle.
+- **Prayer reminders (`/prayer`).** The member shares their location once with Telegram's button, which is rounded to 0.1 degree (about 10 km) and used only for prayer times. They pick Fajr, Dhuhr, Asr, Maghrib or Isha, and the reminder arrives 10 minutes after that prayer. Muslim World League angles (Fajr 18, Isha 17), standard Asr. Where the sun never reaches the angle (high latitudes in summer) the fixed time is kept. These are calculated times, not an official timetable.
+- **Invite links (`/invite`).** `BOT_LINK?start=ref_CHATID`. A person counts once they finish setup, and the inviter gets an anonymous message. `/stats` shows the total.
+- **Circles (premium).** `/circle` creates a circle of up to 5 and gives a code; others send `/joincircle CODE`. `/circle` shows each member's streak, today and the last 7 days. `/leavecircle` leaves.
+- **Weekly pattern note (premium).** Added to the Friday review for members with 3 or more check-ins that week. With `ANTHROPIC_API_KEY` set, Claude writes it from that week's moods and priorities (these lines are sent to Anthropic). Without the key, or on any failure, a plain note is computed locally. At most 5 Claude calls per cron run (the rest get the plain note); `INSIGHT_MODEL` defaults to `claude-haiku-5-5`. Members turn it off with `/insights`.
+- **Voice check-ins (premium).** When Nuur asks for the day's priority, a voice note of up to 60 seconds is transcribed, shown back with Save and Try again buttons, and saved only after the member confirms. Needs `STT_API_KEY` (any OpenAI-compatible transcription service; `STT_BASE_URL` and `STT_MODEL` optional, default OpenAI `whisper-1`). The audio goes to that provider and is not stored by Nuur. Without the key the feature says it is not switched on.
 
 ## Row limit
 Supabase returns at most 1,000 rows per request unless the API setting is raised. Member lists page through every row, so reminders reach everyone.
