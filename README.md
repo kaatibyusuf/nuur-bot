@@ -88,3 +88,7 @@ Run `sql/stage12.sql` in Supabase before deploying. A premium member sends `/cir
 ## Book club channel
 
 Every book message carries a "Join the book club" button to https://t.me/+VasQth0oOow0NTY0. To have the bot post each month's four picks to the channel on the 1st (09:00 Lagos), add the bot as an administrator of the channel with permission to post, then set `BOOK_CHANNEL` in Vercel. The channel uses a private invite link, so it has no public @name: use its numeric id, which looks like `-1001234567890` (open the channel in Telegram Web, and the number in the address bar after the `#` is the id; put `-100` in front of it if it is not already there). Run `sql/stage12.sql` (it now also adds `last_channel_post`). The post is plain text with the title, author and a hashtag for each book, so members can search the channel by title. Leave `BOOK_CHANNEL` empty to turn posting off. The bot does not post book files.
+
+## In-bot guide
+
+`/guide` shows a five-page tour (Back and Next buttons) of everything Nuur does, and every member is pointed to it when they finish setup. The text is in `lib/guide.js`: edit it freely, keeping each page under about 3,800 characters.
