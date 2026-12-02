@@ -84,3 +84,7 @@ Run `sql/stage11.sql` in Supabase before deploying. Members send `/books`, pick 
 ## Circles with names and invite links (stage 12)
 
 Run `sql/stage12.sql` in Supabase before deploying. A premium member sends `/circle Name` to start a named circle (up to 5 people, owner included) and gets a one-tap invite link (`t.me/<bot>?start=circle_CODE`) and the code. A friend who is already set up and premium joins by tapping the link. A free member is told circles need premium. A brand-new member is welcomed and reminded to send `/joincircle CODE` after setup. Only the owner sees the invite and can rename with `/circle New name`.
+
+## Book club channel
+
+Every book message carries a "Join the book club" button to https://t.me/+VasQth0oOow0NTY0. To have the bot post each month's four picks to the channel on the 1st (09:00 Lagos), add the bot as an administrator of the channel with permission to post, then set `BOOK_CHANNEL` in Vercel. The channel uses a private invite link, so it has no public @name: use its numeric id, which looks like `-1001234567890` (open the channel in Telegram Web, and the number in the address bar after the `#` is the id; put `-100` in front of it if it is not already there). Run `sql/stage12.sql` (it now also adds `last_channel_post`). The post is plain text with the title, author and a hashtag for each book, so members can search the channel by title. Leave `BOOK_CHANNEL` empty to turn posting off. The bot does not post book files.

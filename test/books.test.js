@@ -57,3 +57,29 @@ test('a failed book send is retried on the next run; a member who stops gets not
   assert.equal(r2.books, 1);
   assert.deepEqual(out.filter((m) => /Your book/.test(m.t)).map((m) => m.c), [1]);
 });
+
+import { channelPostText } from '../lib/books.js';
+
+test('book messages carry the club link as a button, and the channel gets one searchable post a month', async () => {
+  const db = mem(), tg = bot(), d = { db, tg, now: FIRST };
+  await db.saveUser(1, { name: 'A', onboarded: true });
+  await handleUpdate(cb(1, 'bk:start'), d);
+  assert.match(last(tg).t, /t\.me\/\+VasQth0oOow0NTY0/);
+  assert.equal(last(tg).mk.inline_keyboard[0][0].url, 'https://t.me/+VasQth0oOow0NTY0');
+  const post = channelPostText('2026-12-01');
+  for (const k of PHASE_KEYS) { const b = bookFor(k, '2026-12-01'); assert.ok(post.includes(`${b.title} by ${b.author}`)); }
+  assert.match(post, /#[A-Za-z0-9]+ #(Startingout|Buildingdiscipline|Faithandcharacter|Leadingandearning)/);
+
+  await db.saveUser(99, { name: 'Boss', onboarded: true, remind_time: '23:00' });
+  const sent = [];
+  const tg2 = { out: sent, answer: async () => {}, send: async (c, t) => { sent.push({ c, t }); } };
+  const r1 = await runReminders({ db, tg: tg2, now: FIRST, admin: 99, bookChannel: '@kaatibbookclub' });
+  const r2 = await runReminders({ db, tg: tg2, now: new Date(FIRST.getTime() + 900000), admin: 99, bookChannel: '@kaatibbookclub' });
+  assert.equal(r1.channelPosts, 1);
+  assert.equal(r2.channelPosts, 0);
+  assert.equal(sent.filter((m) => m.c === '@kaatibbookclub').length, 1);
+  const r3 = await runReminders({ db, tg: tg2, now: new Date('2026-12-02T09:30:00Z'), admin: 99, bookChannel: '@kaatibbookclub' });
+  assert.equal(r3.channelPosts, 0);
+  const r4 = await runReminders({ db, tg: tg2, now: new Date('2027-01-01T09:30:00Z'), admin: 99, bookChannel: '' });
+  assert.equal(r4.channelPosts, 0);
+});
