@@ -76,3 +76,7 @@ Run `sql/stage8.sql`, `sql/stage9.sql`, then `sql/stage10.sql` in the Supabase S
 - `/stats` shows mentor capacity, and the admin gets one alert a day (after 09:00 Lagos) when mentors are nearly full or a request has waited three days.
 
 Optional, for cron reliability: GitHub Actions can run late. Add a second pinger from a free cron service (for example cron-job.org) that calls `GET https://<your-domain>/api/cron` every 15 minutes with the header `Authorization: Bearer <CRON_SECRET>`. Claims make double runs safe.
+
+## Monthly book suggestions (stage 11)
+
+Run `sql/stage11.sql` in Supabase before deploying. Members send `/books`, pick a growth phase (Starting out, Building discipline, Faith and character, Leading and earning) and get that month's book at once. After that a new one arrives on the 1st of each month, between 09:00 and 21:00 their time. They can change phase or stop from the buttons. The lists live in `lib/books.js`: edit titles freely, each phase rotates through its books one per month.
