@@ -92,3 +92,7 @@ Every book message carries a "Join the book club" button to https://t.me/+VasQth
 ## In-bot guide
 
 `/guide` shows a five-page tour (Back and Next buttons) of everything Nuur does, and every member is pointed to it when they finish setup. The text is in `lib/guide.js`: edit it freely, keeping each page under about 3,800 characters.
+
+## Website
+
+`public/index.html` is the Nuur landing page: one static file, flat colours, light and dark modes, no scripts and no external fonts. Vercel serves everything in `public/` at the root of your Nuur domain, next to the `/api` routes, so it goes live with the next push. Edit the text in the file directly. The bot and book club links are near the top and bottom.
