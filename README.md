@@ -63,3 +63,16 @@ Run `sql/stage9.sql` in Supabase BEFORE deploying.
 
 ## Row limit
 Supabase returns at most 1,000 rows per request unless the API setting is raised. Member lists page through every row, so reminders reach everyone.
+
+## Stage 10: scaling
+
+Run `sql/stage8.sql`, `sql/stage9.sql`, then `sql/stage10.sql` in the Supabase SQL editor BEFORE deploying.
+
+- Reminders run in parallel batches of 8, start at a rotating offset, and stop at a 45 second budget. Members due now are handled first; anyone skipped is picked up on the next 15-minute run.
+- Every reminder, weekly review, premium notice and mentor nudge is claimed in the database before it is sent (and given back if the send fails), so overlapping cron runs never send twice.
+- Updates are de-duplicated by `update_id`, and one member's updates are handled one at a time.
+- `/board` and `/stats` use SQL functions, so they stay fast with large challenges and many members.
+- Telegram 429 (rate limit) is retried once.
+- `/stats` shows mentor capacity, and the admin gets one alert a day (after 09:00 Lagos) when mentors are nearly full or a request has waited three days.
+
+Optional, for cron reliability: GitHub Actions can run late. Add a second pinger from a free cron service (for example cron-job.org) that calls `GET https://<your-domain>/api/cron` every 15 minutes with the header `Authorization: Bearer <CRON_SECRET>`. Claims make double runs safe.

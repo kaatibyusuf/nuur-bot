@@ -57,7 +57,7 @@ function baseMem() {
     async setGoalDone(c, id, at) { const g = goals.find((x) => x.id === id && x.chat_id === c); if (g) { g.status = 'done'; g.done_at = at; } },
     async deleteGoal(c, id) { const i = goals.findIndex((x) => x.id === id && x.chat_id === c); if (i >= 0) goals.splice(i, 1); },
     async listCheckinsBetween(c, from, to) { return checkins.filter((x) => x.chat_id === c && x.day >= from && x.day <= to).sort((a, z) => a.day.localeCompare(z.day)); },
-    async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded); }
+    async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded).map((u) => ({ ...u })); }
   };
 }
 export function mem() {
@@ -79,6 +79,20 @@ export function mem() {
   db.countSessions = async ({ mentor_id, member_id, ym }) => sessions.filter((s) => s.ym === ym && (mentor_id == null || (s.mentor_id === mentor_id && ['requested', 'accepted', 'done'].includes(s.status))) && (member_id == null || s.member_id === member_id)).length;
   db.findSessionNeedingContact = async (m) => { const s = sessions.filter((x) => x.member_id === m && x.status === 'accepted' && !x.contact_shared).pop(); return s ? { ...s } : null; };
   db.getLatestSession = async (m) => { const s = sessions.filter((x) => x.member_id === m).pop(); return s ? { ...s } : null; };
+  const seen = new Set();
+  db.seen = seen;
+  db.claim = async (c, field, value) => { const u = db.users.get(c); if (!u || u[field] === value) return false; u[field] = value; return true; };
+  db.lockUser = async (c, nowIso, untilIso) => { const u = db.users.get(c); if (!u) return true; if (u.lock_until && u.lock_until >= nowIso) return false; u.lock_until = untilIso; return true; };
+  db.unlockUser = async (c) => { const u = db.users.get(c); if (u) u.lock_until = null; };
+  db.markUpdate = async (id) => { if (seen.has(id)) return false; seen.add(id); return true; };
+  db.purgeSeen = async () => {};
+  db.isChallengeMember = async (id, c) => db.members.some((x) => x.id === id && x.c === c);
+  db.challengeBoard = async ({ challenge_id, start, end, chat }) => {
+    const rows = db.members.filter((x) => x.id === challenge_id).map((x) => ({ chat_id: x.c, name: (db.users.get(x.c) || {}).name || 'Member', n: db.checkins.filter((k) => k.chat_id === x.c && k.day >= start && k.day <= end).length }));
+    rows.sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+    rows.forEach((r, i) => { r.rk = i + 1; });
+    return rows.filter((r) => r.rk <= 10 || r.chat_id === chat);
+  };
   return db;
 }
 export function bot() { const out = []; return { out, send: async (c, t, r, mk) => { out.push({ c, t, r, mk }); }, answer: async () => {} }; }
