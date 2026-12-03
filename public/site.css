@@ -366,11 +366,11 @@ header.bar { position: relative; }
 
 /* member reviews slider */
 .slider { margin-top: 40px; }
-.slider .track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; justify-content: safe center; scrollbar-width: none; outline-offset: 4px; }
+.slider .track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; justify-content: safe center; align-items: center; scrollbar-width: none; outline-offset: 4px; }
 .slider .track::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: no-preference) { .slider .track { scroll-behavior: smooth; } }
 .rslide { flex: 0 0 min(86%, 420px); scroll-snap-align: center; display: flex; flex-direction: column; }
-.rslide .panel { position: relative; flex: 1; background: var(--tealbg); border-radius: 28px; padding: 36px 18px; overflow: hidden; display: grid; place-items: center; }
+.rslide .panel { position: relative; background: var(--tealbg); border-radius: 28px; padding: 36px 18px; overflow: hidden; display: grid; place-items: center; }
 .rslide .sunbg { width: 240px; height: 240px; top: -100px; left: auto; right: -60px; transform: none; }
 .rslide img { position: relative; display: block; width: 100%; max-width: 360px; height: auto; border-radius: 20px; border: 1px solid var(--line); }
 .rslide figcaption { text-align: center; color: var(--muted); margin-top: 14px; font-size: .95rem; }
