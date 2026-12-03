@@ -116,3 +116,9 @@ test('the about page, Everything Nuur is, covers the bot and is linked from ever
   for (const [name, t] of Object.entries(pages)) assert.match(t, /href="\/about"/, name);
   assert.doesNotMatch(a, /TELEGRAM_|SUPABASE|CRON_SECRET|TRIAL_SALT/);
 });
+
+test('one large Nuur logo sits behind every page in both themes, in flat colours', () => {
+  assert.match(css, /--pat: url\("data:image\/svg\+xml/);
+  assert.ok((css.match(/--pat:/g) || []).length >= 3);
+  assert.match(css, /body::before \{[^}]*var\(--pat\)[^}]*no-repeat/);
+});
