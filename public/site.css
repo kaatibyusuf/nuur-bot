@@ -447,3 +447,6 @@ header.bar { position: relative; }
   .cmp td { padding: 8px 4px; }
   .cmp tbody th span { font-size: .86rem; }
 }
+
+@media (min-width: 900px) { .rslide { flex: 0 0 470px; } .slider .track { justify-content: flex-start; cursor: grab; } .slider .track.drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; } .slider .track.drag img { pointer-events: none; } }
+.rslide img { -webkit-user-drag: none; user-select: none; }

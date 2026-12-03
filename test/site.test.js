@@ -135,3 +135,16 @@ test('a third member review is shown with its words in the alt text', () => {
   assert.match(html, /<img src="\/review3\.jpg"[^>]*alt="[^"]*without feeling any need to perform/);
   assert.ok(readFileSync(new URL('../public/review3.jpg', import.meta.url)).length > 5000);
 });
+
+test('the reviews slider scrolls on desktop: wide slides, grab-to-drag and arrows', () => {
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
+  const js = readFileSync(new URL('../public/site.js', import.meta.url), 'utf8');
+  assert.match(css, /min-width: 900px\) \{ \.rslide \{ flex: 0 0 470px/);
+  assert.match(js, /mousedown/);
+  assert.match(js, /mouseup/);
+});
+
+test('every review slide is its own figure inside the track, none nested', () => {
+  assert.equal((html.match(/<figure/g) || []).length, (html.match(/<\/figure>/g) || []).length);
+  assert.doesNotMatch(html, /<figure[^>]*>(?:(?!<\/figure>)[\s\S])*<figure/);
+});
