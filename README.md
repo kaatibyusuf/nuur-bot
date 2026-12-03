@@ -4,7 +4,7 @@ A Telegram companion for growth seekers (One Growth). Stage 1: onboarding, daily
 Nuur is an automated assistant, not a person. Private chats only.
 
 ## Commands
-/start /checkin /progress /goals /addgoal /prompt /weekly /time /timezone /export /delete /help /whoami /premium /redeem /trial
+/start /checkin /progress /goals /addgoal /prompt /weekly /niyyah /time /timezone /export /delete /help /whoami /premium /redeem /trial
 Free: /prayer /invite
 Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask /circle /joincircle /leavecircle /insights /session /contact
 Mentors (members who are mentors): /inbox /answer /accept /decline /done
@@ -100,3 +100,6 @@ Every book message carries a "Join the book club" button to https://t.me/+VasQth
 ## Website pages (stage 19)
 
 `public/` holds `index.html`, `features.html` and `faqs.html`, which share `site.css` and `site.js` (theme toggle and scroll reveal). `vercel.json` sets `cleanUrls` so `/features` and `/faqs` work without `.html`. `review.jpg` is the member's real screenshot. Test locally with any static server that maps `/faqs` to `faqs.html`.
+
+## Niyyah (stage 24)
+/niyyah turns on a short intention reminder after each check-in (off by default, free for everyone). Run sql/stage13.sql first. Lines are in lib/niyyah.js.

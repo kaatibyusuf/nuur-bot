@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 const pub = (f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
 const html = pub('index.html');
 const css = pub('site.css');
+const js = pub('site.js');
 const pages = { 'index.html': html, 'faqs.html': pub('faqs.html'), 'features.html': pub('features.html') };
 
 test('the landing page links to the bot and the book club, uses flat colours and holds no secrets', () => {
@@ -13,7 +14,7 @@ test('the landing page links to the bot and the book club, uses flat colours and
   for (const t of [...Object.values(pages), css]) assert.doesNotMatch(t, /gradient/i);
   assert.doesNotMatch(html, /service_role|SUPABASE|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i);
   // the member's review is quoted word for word, so its dash is kept; everything else is ours
-  assert.doesNotMatch(html.replace(/<figure class="review[^"]*"[^>]*>[\s\S]*?<\/figure>/, ''), /—/);
+  assert.doesNotMatch(html.replace(/<figure class="review[^"]*"[^>]*>[\s\S]*?<\/figure>/g, ''), /—/);
 });
 
 test('the landing page is accessible at the basics and its anchors all exist', () => {
@@ -50,6 +51,18 @@ test('the review is kept word for word and the FAQ reveals on scroll', () => {
   assert.ok((html.match(/<details class="rv"/g) || []).length >= 5);
   assert.match(pub('site.js'), /IntersectionObserver/);
   assert.match(css, /@media \(max-width: 600px\)/);
+});
+
+test('reviews sit in a scroll-snap slider with controls', () => {
+  assert.match(html, /id="reviews"[^>]*aria-roledescription="carousel"/);
+  assert.equal((html.match(/class="review rslide"/g) || []).length, 2);
+  assert.match(css, /scroll-snap-type:\s*x mandatory/);
+  assert.match(js, /getElementById\('reviews'\)/);
+});
+
+test('a second member review is shown with its words in the alt text', () => {
+  assert.match(html, /<img src="\/review2\.jpg"[^>]*alt="[^"]*keeping me accountable personally/);
+  assert.ok(readFileSync(new URL('../public/review2.jpg', import.meta.url)).length > 3000);
 });
 
 test('the review is shown as the real screenshot, with its words in the alt text', () => {
