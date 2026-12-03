@@ -6,7 +6,7 @@ const pub = (f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf
 const html = pub('index.html');
 const css = pub('site.css');
 const js = pub('site.js');
-const pages = { 'index.html': html, 'faqs.html': pub('faqs.html'), 'features.html': pub('features.html') };
+const pages = { 'index.html': html, 'faqs.html': pub('faqs.html'), 'features.html': pub('features.html'), 'about.html': pub('about.html') };
 
 test('the landing page links to the bot and the book club, uses flat colours and holds no secrets', () => {
   assert.match(html, /href="https:\/\/t\.me\/NuurGrowthBot"/);
@@ -105,4 +105,14 @@ test('the features page reveals on scroll and keeps its words and chats true to 
   assert.match(f, /It cannot be undone\. Continue\?/);
   assert.doesNotMatch(f, /\u2014/);
   assert.match(css, /prefers-reduced-motion/);
+});
+
+test('the about page, Everything Nuur is, covers the bot and is linked from every page', () => {
+  const a = pages['about.html'];
+  assert.match(a, /<title>Everything Nuur is<\/title>/);
+  assert.match(a, /<h1>Everything Nuur is\.<\/h1>/);
+  for (const w of ['/checkin', '/wird', '/fasting', '/partner', '/circle', '/ask', '/insights', '/delete', '/trial']) assert.ok(a.includes(w), w);
+  for (const id of ['what', 'day', 'free', 'extras', 'premium', 'privacy']) assert.ok(a.includes('id="' + id + '"'), id);
+  for (const [name, t] of Object.entries(pages)) assert.match(t, /href="\/about"/, name);
+  assert.doesNotMatch(a, /TELEGRAM_|SUPABASE|CRON_SECRET|TRIAL_SALT/);
 });

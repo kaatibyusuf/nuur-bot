@@ -382,3 +382,29 @@ header.bar { position: relative; }
 .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
 .dots button[aria-selected="true"] { background: var(--teal); width: 26px; border-radius: 999px; }
 @media (max-width: 600px) { .rslide .panel { padding: 26px 14px; border-radius: 24px; } .slider { margin-top: 28px; } }
+
+/* about page */
+.about { display: grid; grid-template-columns: 200px 1fr; gap: 56px; padding-bottom: 72px; }
+.toc { position: sticky; top: 28px; align-self: start; display: grid; gap: 2px; padding-top: 12px; }
+.toc a { color: var(--muted); text-decoration: none; padding: 8px 0 8px 14px; border-left: 2px solid var(--line); font-weight: 500; }
+.toc a:hover { color: var(--teal); border-left-color: var(--teal); }
+.asec { padding: 48px 0 12px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.asec:first-child { border-top: 0; padding-top: 24px; }
+.asec h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); max-width: 22ch; }
+.asec > p { color: var(--muted); margin-top: 16px; max-width: 62ch; font-size: 1.05rem; }
+.asec .cards { grid-template-columns: repeat(2, 1fr); margin-top: 28px; }
+.asec .cards .c code { display: inline-block; margin-top: 12px; font-size: .82rem; color: var(--teal); background: var(--tealbg); border-radius: 8px; padding: 3px 9px; }
+.asec .cards .c em { margin-left: 8px; }
+.asec .more { margin-top: 22px; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin-top: 26px; display: grid; gap: 12px; }
+.steps li { counter-increment: s; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px 18px 66px; color: var(--muted); }
+.steps li b { color: var(--ink); }
+.steps li::before { content: counter(s); position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: var(--sun-ink); font-weight: 700; display: grid; place-items: center; }
+.plain { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 12px; }
+.plain li { border-left: 3px solid var(--teal); padding: 4px 0 4px 18px; color: var(--muted); max-width: 66ch; }
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 8px; }
+  .toc { position: static; display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+  .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+}
+@media (max-width: 600px) { .asec .cards { grid-template-columns: 1fr; } .asec { padding-top: 36px; } .steps li { padding-left: 62px; } }
