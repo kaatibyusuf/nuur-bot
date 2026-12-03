@@ -410,3 +410,40 @@ header.bar { position: relative; }
   .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
 }
 @media (max-width: 600px) { .asec .cards { grid-template-columns: 1fr; } .asec { padding-top: 36px; } .steps li { padding-left: 62px; } }
+
+/* plans page */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ptag { margin-top: 18px; font-weight: 600; }
+.plan .pill { align-self: flex-start; }
+.cmpwrap, .join, .pq { padding-top: 72px; }
+.cmpscroll { margin-top: 28px; overflow-x: auto; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); }
+.cmp { width: 100%; border-collapse: collapse; min-width: 520px; }
+.cmp thead th { text-align: center; padding: 18px 16px; font-size: 1.05rem; border-bottom: 1px solid var(--line); width: 18%; }
+.cmp tbody th { text-align: left; padding: 16px 20px; font-weight: 400; }
+.cmp tbody th b { display: block; font-weight: 600; }
+.cmp tbody th span { display: block; color: var(--muted); font-size: .92rem; margin-top: 2px; }
+.cmp td { text-align: center; padding: 12px; }
+.cmp tbody tr + tr > * { border-top: 1px solid var(--line); }
+.cmp tr.grp th { background: var(--tealbg); color: var(--teal); font-size: .95rem; font-weight: 700; padding: 12px 20px; }
+.cmp td:last-child { background: color-mix(in srgb, var(--sun) 10%, transparent); }
+.cmp .yes svg { width: 24px; height: 24px; vertical-align: middle; }
+.cmp .yes circle { fill: var(--tealbg); }
+.cmp .yes path { fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cmp .no { color: var(--muted); }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.way { border: 1px solid var(--line); border-radius: 28px; padding: 32px; background: var(--panel); }
+.way h3 { font-size: 1.5rem; }
+.way .steps { margin-top: 18px; }
+.way code, .join .note code { color: var(--teal); background: var(--tealbg); border-radius: 8px; padding: 2px 8px; font-size: .9rem; }
+.join .note { margin-top: 24px; text-align: center; }
+.pq details:first-of-type { margin-top: 24px; }
+.endcta { margin: 72px 0 24px; }
+@media (max-width: 860px) { .ways { grid-template-columns: 1fr; } .cmpwrap, .join, .pq { padding-top: 56px; } }
+@media (max-width: 600px) {
+  .cmp { min-width: 0; }
+  .cmp thead th { width: 24%; padding: 14px 6px; font-size: .95rem; }
+  .cmp tbody th { padding: 14px 12px; }
+  .cmp tr.grp th { padding: 10px 12px; }
+  .cmp td { padding: 8px 4px; }
+  .cmp tbody th span { font-size: .86rem; }
+}
