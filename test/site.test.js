@@ -55,7 +55,7 @@ test('the review is kept word for word and the FAQ reveals on scroll', () => {
 
 test('reviews sit in a scroll-snap slider with controls', () => {
   assert.match(html, /id="reviews"[^>]*aria-roledescription="carousel"/);
-  assert.equal((html.match(/class="review rslide"/g) || []).length, 2);
+  assert.equal((html.match(/class="review rslide"/g) || []).length, 3);
   assert.match(css, /scroll-snap-type:\s*x mandatory/);
   assert.match(js, /getElementById\('reviews'\)/);
 });
@@ -129,4 +129,9 @@ test('the plans page compares free and premium, explains joining, and is linked 
   assert.doesNotMatch(p, /gradient/i);
   assert.doesNotMatch(p, /[\u2014]/);
   for (const [name, t] of Object.entries(pages)) assert.match(t, /href="\/plans"/, name);
+});
+
+test('a third member review is shown with its words in the alt text', () => {
+  assert.match(html, /<img src="\/review3\.jpg"[^>]*alt="[^"]*without feeling any need to perform/);
+  assert.ok(readFileSync(new URL('../public/review3.jpg', import.meta.url)).length > 5000);
 });
