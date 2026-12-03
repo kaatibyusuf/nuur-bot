@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Nuur card</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #EAF0F3; --ink: #0E1A2B; --teal: #1B6B67; --sun: #F0A92A; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0B1626; --ink: #EAF0F3; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+  main { width: min(100%, 420px); text-align: center; }
+  canvas { width: 100%; height: auto; border-radius: 22px; display: block; }
+  h1 { font-size: 1.2rem; margin: 0 0 14px; }
+  .row { display: flex; gap: 10px; margin-top: 16px; }
+  button, a.btn { flex: 1; padding: 14px 16px; border-radius: 999px; border: 0; font: 600 1rem/1 inherit; cursor: pointer; text-decoration: none; text-align: center; background: var(--sun); color: #0E1A2B; }
+  a.btn { background: transparent; border: 1px solid currentColor; color: var(--ink); }
+  p { margin-top: 12px; font-size: .92rem; opacity: .75; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Your Nuur card</h1>
+  <canvas id="c" width="1080" height="1350" role="img" aria-label="Your Nuur milestone card"></canvas>
+  <div class="row"><button id="dl" type="button">Save image</button><button id="sh" type="button" hidden>Share</button></div>
+  <div class="row"><a class="btn" href="https://t.me/NuurGrowthBot">Try Nuur</a></div>
+  <p>Press and hold the card to save it on some phones.</p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var d = parseInt(q.get('d'), 10);
+  if (!(d > 0 && d < 10000)) d = 7;
+  var name = (q.get('n') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 24);
+  var c = document.getElementById('c'), x = c.getContext('2d');
+  var F = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+  function draw() {
+    x.fillStyle = '#1B6B67'; x.fillRect(0, 0, 1080, 1350);
+    x.fillStyle = '#175C59';
+    [[60, -20, 150], [360, -40, 150], [660, -40, 150], [960, -30, 150], [-30, 330, 110], [1110, 330, 110], [-30, 700, 110], [1110, 740, 110], [-30, 1060, 110], [1110, 1080, 110]].forEach(function (a) { x.beginPath(); x.arc(a[0], a[1], a[2], 0, 7); x.fill(); });
+    x.fillStyle = '#0F4744'; x.beginPath(); x.moveTo(0, 1350); x.lineTo(0, 1250); x.lineTo(180, 1190); x.lineTo(360, 1260); x.lineTo(560, 1170); x.lineTo(780, 1255); x.lineTo(940, 1185); x.lineTo(1080, 1250); x.lineTo(1080, 1350); x.fill();
+    x.fillStyle = '#0B3836'; x.beginPath(); x.moveTo(0, 1350); x.lineTo(0, 1295); x.lineTo(240, 1250); x.lineTo(460, 1300); x.lineTo(680, 1255); x.lineTo(900, 1300); x.lineTo(1080, 1270); x.lineTo(1080, 1350); x.fill();
+    x.fillStyle = '#F0A92A'; x.beginPath(); x.arc(870, 330, 80, 0, 7); x.fill();
+    x.fillStyle = '#D9951C'; x.beginPath(); x.arc(870, 330, 42, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    x.font = '700 48px ' + F; x.fillStyle = '#0E1A2B'; x.fillText('Nuur, daily:', 92, 150);
+    x.fillStyle = '#fff'; x.font = '800 300px ' + F; x.fillText(String(d), 80, 560);
+    x.font = '800 110px ' + F; x.fillText(d === 1 ? 'day in a row' : 'days in a row', 92, 700);
+    if (name) { x.font = '600 64px ' + F; x.fillStyle = '#F0A92A'; x.fillText(name, 92, 820); }
+    x.fillStyle = '#fff'; x.font = '500 44px ' + F; x.fillText('One minute a day. One priority at a time.', 92, 920, 900);
+    x.fillStyle = '#0E1A2B'; x.beginPath(); x.roundRect ? x.roundRect(92, 1130, 84, 84, 20) : x.rect(92, 1130, 84, 84); x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(114, 1190); x.lineTo(114, 1170); x.arc(134, 1170, 20, Math.PI, 0); x.lineTo(154, 1190); x.stroke();
+    x.fillStyle = '#F0A92A'; x.beginPath(); x.arc(134, 1174, 6, 0, 7); x.fill();
+    x.fillStyle = '#fff'; x.font = '800 54px ' + F; x.fillText('Nuur', 198, 1190);
+    x.font = '600 34px ' + F; x.textAlign = 'right'; x.fillText('t.me/NuurGrowthBot', 988, 1190);
+    x.textAlign = 'left';
+    x.lineWidth = 1.2;
+    for (var i = -1350; i < 1080; i += 12) {
+      x.strokeStyle = 'rgba(255,255,255,.09)'; x.beginPath(); x.moveTo(i, 1350); x.lineTo(i + 1350, 0); x.stroke();
+      x.strokeStyle = 'rgba(0,0,0,.13)'; x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 1350, 1350); x.stroke();
+    }
+  }
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  function blob(cb) { c.toBlob(cb, 'image/png'); }
+  document.getElementById('dl').addEventListener('click', function () {
+    blob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'nuur-day-' + d + '.png'; document.body.appendChild(a); a.click(); a.remove(); });
+  });
+  var sh = document.getElementById('sh');
+  if (navigator.canShare && window.File) {
+    try { if (navigator.canShare({ files: [new File([], 'x.png', { type: 'image/png' })] })) sh.hidden = false; } catch (e) { /* no sharing */ }
+  }
+  sh.addEventListener('click', function () {
+    blob(function (b) { navigator.share({ files: [new File([b], 'nuur-day-' + d + '.png', { type: 'image/png' })], text: d + ' days with Nuur. t.me/NuurGrowthBot' }).catch(function () {}); });
+  });
+})();
+</script>
+</body>
+</html>
