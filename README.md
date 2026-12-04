@@ -110,3 +110,9 @@ Run sql/stage14.sql first (it includes the stage 13 niyyah column). All are off 
 
 ## About page (stage 27)
 /about ("Everything Nuur is") is a public page built from the Nuur overview doc. It is linked from the header, the mobile menu and the footer on every page.
+
+## Check-in nudges and prompts
+
+- Unfinished check-in: if a member starts a check-in (yesterday question, mood or priority) and does not type their priority, Nuur sends one nudge between 1 and 6 hours later, with a "Finish my check-in" button. State lives in the user's `ctx` (`started`, `nudged`), so no new SQL is needed. Logic is in `lib/nudges.js`.
+- Third check-in: members who are not premium and have never used a trial are offered the free 7-day trial (`/trial`).
+- Fifth check-in: the member gets their personal invite link.

@@ -114,12 +114,13 @@ test('streak freeze is not spent on a short streak or twice in a month', async (
   await db.saveCheckin(6, '2026-11-28', { priority: 'x', mood: 3 });
   await db.saveCheckin(6, '2026-11-29', { priority: 'x', mood: 3 });
   await checkinAs(db, tg, NOW, 6);
-  assert.doesNotMatch(last(tg).t, /freeze/);
-  assert.match(last(tg).t, /Streak: 1 day\./);
+  const recent = tg.out.slice(-3).map((m) => m.t).join('\n');
+  assert.doesNotMatch(recent, /freeze/);
+  assert.match(recent, /Streak: 1 day\./);
   await db.saveUser(7, { name: 'Fay', onboarded: true, freeze_month: '2026-12' });
   for (const day of ['2026-11-27', '2026-11-28', '2026-11-29']) await db.saveCheckin(7, day, { priority: 'x', mood: 3 });
   await checkinAs(db, tg, NOW, 7);
-  assert.doesNotMatch(last(tg).t, /used your streak freeze/);
+  assert.doesNotMatch(tg.out.slice(-3).map((m) => m.t).join('\n'), /used your streak freeze/);
 });
 
 test('invite links: referral is recorded, inviter is told, count shows in /invite', async () => {
