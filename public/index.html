@@ -1,405 +1,198 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className += ' js';</script>
+<script>document.documentElement.className+=' js';try{var t=localStorage.getItem('nuur-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuur: a minute a day to grow</title>
 <meta name="description" content="Nuur is a daily growth companion on Telegram. Name one priority, rate your mood and keep a streak, with prayer-time reminders, a monthly book, partners, circles and real mentors.">
 <meta property="og:title" content="Nuur: a minute a day to grow">
-<meta property="og:description" content="Nuur is a daily growth companion on Telegram. Name one priority, rate your mood and keep a streak, with prayer-time reminders, a monthly book, partners, circles and real mentors.">
+<meta property="og:description" content="Name one priority, rate your mood and keep a streak, right inside Telegram.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#EAF0F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A1322" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0A1322">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="logo" viewBox="0 0 512 512">
-    <rect width="512" height="512" rx="112" fill="var(--logo-bg)"/>
-    <path d="M172 372 V252 a84 84 0 0 1 168 0 V372" fill="none" stroke="var(--logo-fg)" stroke-width="46"/>
-    <circle cx="256" cy="296" r="36" fill="#F0A92A"/>
-  </symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="var(--logo-bg)"/><path d="M172 372 V252 a84 84 0 0 1 168 0 V372" fill="none" stroke="var(--logo-fg)" stroke-width="46"/><circle cx="256" cy="296" r="36" fill="#F0A92A"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-  <header class="bar">
-    <a class="brand" href="/" aria-label="Nuur home"><svg class="logo" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
-    <nav aria-label="Sections">
-      <a href="/#demo">See it work</a>
-      <a href="/features">Features</a>
-      <a href="/about">About</a>
-      <a href="/plans">Free and premium</a>
-      <a href="/faqs">Questions</a>
-    </nav>
-    <a class="pill sm" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
-    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-    <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="o" d="M4 7h16M4 12h16M4 17h16"/><path class="c" d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
+<div class="navwrap">
+  <header class="nav">
+    <a class="brand" href="/" aria-label="Nuur home"><svg class="logo" width="36" height="36" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
+    <nav aria-label="Sections"><a href="/#demo">See it work</a><a href="/features">Features</a><a href="/#reviews">Reviews</a><a href="/plans">Plans</a><a href="/faqs">Questions</a></nav>
+    <a class="btn sm" href="https://t.me/NuurGrowthBot">Try Nuur</a>
+    <button class="iconbtn theme" id="theme" type="button" aria-label="Switch colour theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="iconbtn menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
-  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
-    <a href="/#demo">See it work</a>
-    <a href="/features">Features</a>
-    <a href="/about">About</a>
-    <a href="/plans">Free and premium</a>
-    <a href="/faqs">Questions</a>
-    <a class="pill" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
-  </nav>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="/#demo">See it work</a><a href="/features">Features</a><a href="/#reviews">Reviews</a><a href="/plans">Plans</a><a href="/faqs">Questions</a><a class="btn" href="https://t.me/NuurGrowthBot">Try Nuur</a></nav>
 </div>
-
 <main id="main">
-  <div class="wrap hero" id="top">
-    <h1><span>A minute a day</span><span class="acc">to grow.</span></h1>
-    <p class="lead">Nuur is a daily companion on Telegram. <b>Name one priority.</b> <b>Rate your mood.</b> <b>Keep your streak.</b></p>
-    <div class="cta">
-      <a class="pill" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
-      <a class="pill line" href="#demo">See it work</a>
-    </div>
-    <p class="fine">Free to start. It lives inside Telegram, so there is nothing else to set up.</p>
+<section class="hero wrap" id="top">
+  <h1><span>A minute a day</span><span class="acc">to grow.</span></h1>
+  <p class="lead">Nuur is a daily companion on Telegram. <b>Name one priority.</b> <b>Rate your mood.</b> <b>Keep your streak.</b></p>
+  <a class="btn big" href="https://t.me/NuurGrowthBot">Start free <span aria-hidden="true">→</span></a>
+  <div class="stage">
+    <div class="phone p1" aria-hidden="true">
+<div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur bot</b><small>bot</small></div></div>
+<div class="chat"><div class="b">Time for today's check-in, Amina.<br>Today's prompt: Write down three things that went right yesterday.</div>
+<div class="b">How are you feeling today? 1 is low, 5 is great.</div>
+<div class="mood"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div>
+<div class="b me">Finish chapter 4 notes</div>
+<div class="b">Saved. <em>Streak: 12 days.</em></div></div></div>
+    <div class="phone p2" aria-hidden="true">
+<div class="sb"><span>9:41</span><span>●●●</span></div>
+<div class="hd"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur bot</b><small>bot</small></div></div>
+<div class="chat"><div class="b me">/progress</div>
+<div class="b"><em>Streak: 12 days</em><br>Longest: 12 days<br>Total check-ins: 31<br>Last 7 days:</div>
+<div class="dots"><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i></div>
+<div class="b">Streak freeze: used this month</div></div></div>
+    <div class="ribbon" aria-hidden="true"><div class="rtrack"><span>Check in: “Finish chapter 4 notes”</span><span>/progress</span><span>Remind me after Fajr</span><span>/books</span><span>Streak: 12 days</span><span>/circle</span><span>Mood: 4 out of 5</span><span>/ask a mentor</span><span>Check in: “Finish chapter 4 notes”</span><span>/progress</span><span>Remind me after Fajr</span><span>/books</span><span>Streak: 12 days</span><span>/circle</span><span>Mood: 4 out of 5</span><span>/ask a mentor</span></div></div>
   </div>
+</section>
 
-  <div class="wrap" id="demo">
-    <div class="tabs" role="tablist" aria-label="What Nuur does">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p-checkin" id="t-checkin" type="button">Check-in</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-streak" id="t-streak" type="button" tabindex="-1">Streak</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-prayer" id="t-prayer" type="button" tabindex="-1">Prayer times</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-book" id="t-book" type="button" tabindex="-1">Monthly book</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-circle" id="t-circle" type="button" tabindex="-1">Circle</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-mentor" id="t-mentor" type="button" tabindex="-1">Mentors</button>
+<section class="sec wrap" id="demo">
+  <h2>A little check-in.<br>A lot done.</h2>
+  <div class="steps">
+    <div class="sl" role="tablist" aria-label="How a check-in works">
+      <button class="step" role="tab" type="button" aria-selected="true"><span class="n">01</span><b>Say how you feel</b><p>Rate your mood from 1 to 5. It takes a tap.</p></button>
+      <button class="step" role="tab" type="button" aria-selected="false"><span class="n">02</span><b>Name one priority</b><p>Type the one thing that matters today, in a single line.</p></button>
+      <button class="step" role="tab" type="button" aria-selected="false"><span class="n">03</span><b>Keep your streak</b><p>Nuur adds the day to your streak. A freeze covers one missed day a month once your streak reaches three days.</p></button>
     </div>
-    <div class="stage">
-      <div class="sunbg" aria-hidden="true"></div>
-
-      <div class="phone play" role="tabpanel" id="p-checkin" aria-labelledby="t-checkin">
-        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
-        <div class="chat">
-          <div class="m" style="--i:0"><p>Time for today's check-in, Amina.</p><p>Today's prompt: Write down three things that went right yesterday.</p><div class="keys"><span>Check in</span></div></div>
-          <div class="m me" style="--i:1"><p>Check in</p></div>
-          <div class="m" style="--i:2"><p>How are you feeling today? 1 is low, 5 is great.</p><div class="keys"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
-          <div class="m" style="--i:3"><p>What is your one priority today? Type it in one line.</p></div>
-          <div class="m me" style="--i:4"><p>Revise yesterday's page after fajr</p></div>
-          <div class="m" style="--i:5"><p>Saved. Today's priority: Revise yesterday's page after fajr</p><p>Streak: 12 days.</p></div>
-        </div>
-      </div>
-
-      <div class="phone" role="tabpanel" id="p-streak" aria-labelledby="t-streak" hidden>
-        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
-        <div class="chat">
-          <div class="m" style="--i:0"><p>Saved. Today's priority: Finish chapter 4 notes</p><p>Streak: 12 days.</p><p>Yesterday was missed, so I used your streak freeze for this month. Your streak is safe.</p><p>I will remind you at 06:30 tomorrow.</p></div>
-          <div class="m me" style="--i:1"><p>/progress</p></div>
-          <div class="m" style="--i:2"><p>Streak: 12 days<br>Longest: 12 days<br>Total check-ins: 31<br>Last 7 days: ● ● ● ◐ ● ● ●<br>Streak freeze: used this month</p></div>
-        </div>
-      </div>
-
-      <div class="phone" role="tabpanel" id="p-prayer" aria-labelledby="t-prayer" hidden>
-        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
-        <div class="chat">
-          <div class="m me" style="--i:0"><p>/prayer</p></div>
-          <div class="m" style="--i:1"><p>Which prayer should I remind you after?</p><div class="keys"><span class="on">Fajr</span><span>Dhuhr</span><span>Asr</span></div><div class="keys"><span>Maghrib</span><span>Isha</span></div><div class="keys"><span>Use my fixed time</span></div></div>
-          <div class="m me" style="--i:2"><p>Fajr</p></div>
-          <div class="m" style="--i:3"><p>Saved. Today's priority: Memorise one page</p><p>Streak: 12 days.</p><p>I will remind you after Fajr tomorrow.</p></div>
-        </div>
-      </div>
-
-      <div class="phone" role="tabpanel" id="p-book" aria-labelledby="t-book" hidden>
-        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
-        <div class="chat">
-          <div class="m me" style="--i:0"><p>/books</p></div>
-          <div class="m" style="--i:1"><p>Your book for December (Faith and character):</p><p><b>Don't Be Sad</b> by ʿĀʾiḍ al-Qarnī<br>Perspective and patience in hardship.</p><p>A new suggestion arrives on the 1st of each month. /books to change your phase.</p><div class="keys col"><span>Join the book club</span></div><div class="keys"><span>Change phase</span><span>Stop suggestions</span></div></div>
-        </div>
-      </div>
-
-      <div class="phone" role="tabpanel" id="p-circle" aria-labelledby="t-circle" hidden>
-        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
-        <div class="chat">
-          <div class="m me" style="--i:0"><p>/circle</p></div>
-          <div class="m" style="--i:1"><p>"Fajr Fighters" (3 of 5):</p><p>Amina (you): checked in today, streak 12 days, 6/7 this week<br><br>Yusuf: checked in today, streak 9 days, 7/7 this week<br><br>Hauwa: not yet today, streak 4 days, 5/7 this week</p><div class="keys"><span>Leave circle</span></div></div>
-        </div>
-      </div>
-
-      <div class="phone" role="tabpanel" id="p-mentor" aria-labelledby="t-mentor" hidden>
-        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
-        <div class="chat">
-          <div class="m me" style="--i:0"><p>/ask</p></div>
-          <div class="m" style="--i:1"><p>What is your question about?</p><div class="keys col"><span class="on">Faith and habits</span><span>Study</span><span>Business and career</span><span>Marriage and family</span><span>Something else</span></div></div>
-        </div>
-      </div>
-
-      <noscript><p class="caption">Turn on JavaScript to switch between the examples.</p></noscript>
-    </div>
-    <p class="caption" id="caption" aria-live="polite"><b>Check in once a day.</b> Say how you feel, name one priority, and Nuur adds the day to your streak.</p>
-  </div>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="sechead">
-        <h2>Made to be kept up, not just started.</h2>
-        <p class="lead">Six things Nuur does to bring you back tomorrow.</p>
-        <p style="margin-top:20px"><a class="pill sm line" href="/features">See every feature</a></p>
-      </div>
-
-      <article class="feature">
-        <div class="ftext">
-          <div class="num">01</div>
-          <h3>One priority, one mood, one minute</h3>
-          <p>Every day you name the one thing that matters and rate how you feel. Nuur keeps the record, counts your streak, and sends a short review of your week every Friday evening.</p>
-          <ul class="chips"><li>Daily check-in</li><li>Streak freeze</li><li>Gentle comebacks</li><li>Friday review</li></ul>
-        </div>
-        <div class="visual" role="img" aria-label="A week of check-ins with a streak of 12 days, one day covered by a streak freeze">
-          <div class="big">12<small>day streak</small></div>
-          <div class="week" aria-hidden="true">
-            <div><i></i>Mon</div><div><i></i>Tue</div><div><i></i>Wed</div><div><i class="fz"></i>Thu</div><div><i></i>Fri</div><div><i></i>Sat</div><div><i></i>Sun</div>
-          </div>
-          <p class="note">One missed day a month is covered once your streak has reached three days.</p>
-        </div>
-      </article>
-
-      <article class="feature flip">
-        <div class="ftext">
-          <div class="num">02</div>
-          <h3>A reminder that follows your prayer</h3>
-          <p>Share your location once, choose a prayer, and Nuur reminds you about ten minutes after it. Prefer a fixed time? Keep that instead.</p>
-          <ul class="chips"><li>Fajr to Isha</li><li>Location rounded to 10 km</li><li>Calculated times</li></ul>
-        </div>
-        <div class="visual">
-          <div class="pr" aria-hidden="true"><span class="on">Fajr</span><span>Dhuhr</span><span>Asr</span><span>Maghrib</span><span>Isha</span></div>
-          <p class="note">The times are calculated, so your masjid timetable stays the final word.</p>
-        </div>
-      </article>
-
-      <article class="feature">
-        <div class="ftext">
-          <div class="num">03</div>
-          <h3>A book a month, for where you are</h3>
-          <p>Choose the phase you are in and get one book a month, with a new pick on the 1st. Our book club channel posts every month's titles, so you can search for any of them.</p>
-          <ul class="chips"><li>Four phases</li><li>New pick on the 1st</li><li>Book club channel</li></ul>
-        </div>
-        <div class="visual">
-          <div class="ph" aria-hidden="true">
-            <div><b>Starting out</b><span>Building the habit of showing up</span></div>
-            <div><b>Building discipline</b><span>Staying consistent when motivation fades</span></div>
-            <div class="on"><b>Faith and character</b><span>Deepening your heart and conduct</span></div>
-            <div><b>Leading and earning</b><span>Work, money, people and building</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="feature flip">
-        <div class="ftext">
-          <div class="num">04</div>
-          <h3>Grow with people who will notice</h3>
-          <p>Pair with an accountability partner, or start a named circle of up to five and share a one-tap invite link. Everyone can see who has checked in today, and nobody sees what you wrote.</p>
-          <ul class="chips"><li>Partner</li><li>Circles of up to 5</li><li>Challenges and leaderboard</li></ul>
-        </div>
-        <div class="visual">
-          <p class="note">Fajr Fighters, 3 of 5</p>
-          <div class="rowsm" aria-hidden="true">
-            <div><i class="ok"></i>Amina (you)<span>checked in today</span></div>
-            <div><i class="ok"></i>Yusuf<span>checked in today</span></div>
-            <div><i></i>Hauwa<span>not yet today</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="feature">
-        <div class="ftext">
-          <div class="num">05</div>
-          <h3>Real mentors, not another chatbot</h3>
-          <p>Ask a question and a person answers you. Request a monthly one-to-one session when you need more. Your contact details go only to the mentor who accepts.</p>
-          <ul class="chips"><li>Faith and habits</li><li>Study</li><li>Business and career</li><li>Marriage and family</li></ul>
-        </div>
-        <div class="visual">
-          <div class="pr" aria-hidden="true"><span class="on">Faith and habits</span><span>Study</span><span>Business and career</span><span>Marriage and family</span><span>Something else</span></div>
-          <p class="note">A person answers, and the mentor sees your first name and what you type to them.</p>
-        </div>
-      </article>
-
-      <article class="feature flip">
-        <div class="ftext">
-          <div class="num">06</div>
-          <h3>Private, and clear about it</h3>
-          <p>Nuur is an automated assistant, not a person. Take your record with you with /export, or erase everything with /delete. Premium's weekly pattern note is written with an AI service, and you can switch it off at any time.</p>
-          <ul class="chips"><li>/export</li><li>/delete</li><li>/insights</li></ul>
-        </div>
-        <div class="visual">
-          <div class="ph" aria-hidden="true">
-            <div><b>Partner or circle</b><span>whether you checked in, and your streak</span></div>
-            <div><b>Mentor</b><span>your first name and what you type</span></div>
-            <div><b>Pattern note</b><span>sent to an AI service, optional</span></div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="review" style="padding-top:0">
-    <div class="wrap">
-      <div class="sechead"><h2>In members' words.</h2></div>
-      <div class="slider rvx" id="reviews" role="region" aria-roledescription="carousel" aria-label="Member reviews">
-        <div class="track" tabindex="0">
-        <figure class="review rslide">
-          <div class="panel"><div class="sunbg" aria-hidden="true"></div><img src="/review.jpg" width="720" height="571" alt="A member's message to Nuur on Telegram: I started using Nuur on Monday, and I’m so pleased with the experience. It’s very easy to use, smooth, and quick. I like the fact that there are quick prompts to do the things I want. Also, the fact that I can learn while getting accountable tops it. It’s really a nice initiative, and I’ll recommend it to anyone—especially the premium package. It’s totally worth it." loading="lazy"></div>
-        </figure>
-        <figure class="review rslide">
-          <div class="panel"><div class="sunbg" aria-hidden="true"></div><img src="/review2.jpg" width="720" height="245" alt="A member's message to Nuur: It's beautiful. I only started using it yesterday though, but it has helped me in carrying out my most important task, it feels like I'm reporting to someone, like someone is keeping me accountable personally." loading="lazy"></div>
-        </figure>
-        <figure class="review rslide">
-          <div class="panel"><div class="sunbg" aria-hidden="true"></div><img src="/review3.jpg" width="592" height="508" alt="A member's message to Nuur: I checked in with Nuur, today, and my mood got really uplifted. I think for me, one reason I'd keep choosing Nuur again and again in simple terms, is because I get to reflect on my growth, without feeling any need to perform. Just me, sitting truthfully with my own default/improvement through the daily prompt, then reflecting sincerely on what needs to be worked on. You did an excellent job coming up with something as amazing as this." loading="lazy"></div>
-        </figure>
-        </div>
-        <div class="sl-ctrl" hidden>
-          <button type="button" class="sl-btn" data-dir="-1" aria-label="Previous review">&#8592;</button>
-          <div class="dots" role="tablist" aria-label="Choose a review"></div>
-          <button type="button" class="sl-btn" data-dir="1" aria-label="Next review">&#8594;</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="plans" style="padding-top:0">
-    <div class="wrap">
-      <div class="sechead">
-        <h2>Free to start. Premium when you want people.</h2>
-        <p class="lead">Start with the free plan. Add premium when you want mentors, partners and circles.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <h3>Free</h3>
-          <p class="sub">Everything you need to build the habit.</p>
-          <ul class="feat">
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Daily check-in</b><span>One priority, your mood and a streak</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Streak freeze</b><span>Covers one missed day a month</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Prayer-time reminders</b><span>About ten minutes after the prayer you pick</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Goals</b><span>Up to three active, with optional deadlines</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Friday review</b><span>A short look back at your week</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>A book a month</b><span>One pick for your phase, plus the book club</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Invite links</b><span>Bring a friend, and you are thanked when they join</span></div></li>
-          </ul>
-          <a class="pill line" href="https://t.me/NuurGrowthBot">Start free</a>
-        </article>
-        <article class="plan pro">
-          <span class="badge">7 days free</span>
-          <h3>Premium</h3>
-          <p class="sub">Everything in Free, plus people.</p>
-          <ul class="feat">
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Accountability partner</b><span>Pair with one person who sees your streak</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Circles</b><span>Named groups of up to five, joined by a link</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Real mentors</b><span>Ask about faith, study, business or marriage, and a person answers</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>One-to-one sessions</b><span>A monthly session with a mentor</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Challenges</b><span>A leaderboard with your own rank</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Weekly pattern note</b><span>An AI-assisted look at your week, optional</span></div></li>
-            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Programmes and habits</b><span>Thirty-day programmes, a habit tracker and a monthly report</span></div></li>
-          </ul>
-          <a class="pill gold" href="https://t.me/NuurGrowthBot">Try premium free</a>
-        </article>
-      </div>
-      <p class="plan-note">Send <code>/trial</code> in the bot to start your seven days, or <code>/premium</code> to see how to join. <a href="/plans">See the full comparison</a>.</p>
-    </div>
-  </section>
-
-  <section id="faq" style="padding-top:0">
-    <div class="wrap faqwrap">
-      <h2 style="text-align:center">Questions</h2>
-      <p class="lead" style="margin:14px auto 0;text-align:center">The short answers. <a href="/faqs" style="color:var(--teal);font-weight:600">Read all of them</a>.</p>
-      <details class="rv" style="--n:0"><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note. Send /trial in the bot for seven days free, or /premium to see how to join.</p></details>
-      <details class="rv" style="--n:1"><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details>
-      <details class="rv" style="--n:2"><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details>
-      <details class="rv" style="--n:3"><summary>Who can see my check-ins?</summary><p>They stay in your own record. A partner or circle sees whether you checked in today and your streak, and never what you wrote. A mentor sees your first name and what you type to them. Send /export to get your check-ins as text, or /delete to erase everything.</p></details>
-      <details class="rv" style="--n:4"><summary>Can I get reminders at prayer times?</summary><p>Yes. Send /prayer, share your location, and choose a prayer. Nuur reminds you about ten minutes after it. The times are calculated, so keep your masjid timetable as the final word.</p></details>
-      <details class="rv" style="--n:5"><summary>Where do I find every command?</summary><p>Send /guide in the bot for a short tour, or /help for every command.</p></details>
-    </div>
-  </section>
-
-  <div class="final">
-    <div class="wrap">
-      <svg class="logo" width="72" height="72" aria-hidden="true"><use href="#logo"/></svg>
-      <h2>Begin with one priority today.</h2>
-      <p>Open the bot, send /start, and do your first check-in in a minute.</p>
-      <div class="cta">
-        <a class="pill gold" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
-      </div>
+    <div class="demo" id="stepdemo">
+      <div class="phone"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="hd"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur bot</b><small>bot</small></div></div>
+        <div class="chat"><div class="scene"><div class="b">Time for today's check-in, Amina.</div>
+<div class="b">How are you feeling today? 1 is low, 5 is great.</div>
+<div class="mood"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div>
+<div class="b me">4</div></div><div class="scene" hidden><div class="b">What is your one priority today? Type it in one line.</div>
+<div class="b me">Revise yesterday's page after fajr</div>
+<div class="b">Saved. Today's priority: <em>Revise yesterday's page after fajr</em></div></div><div class="scene" hidden><div class="b"><em>Streak: 12 days.</em></div>
+<div class="dots"><i></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i></div>
+<div class="b">Yesterday was missed, so I used your streak freeze for this month. Your streak is safe.</div>
+<div class="b">I will remind you at 06:30 tomorrow.</div></div></div></div>
     </div>
   </div>
+</section>
+
+<section class="stmt wrap" aria-label="What Nuur is">
+  <p>Growth should feel like a habit,</p>
+  <p>not a project you keep restarting.</p>
+  <p>Pick your prayer <span class="pr"><span>Fajr</span><span>Dhuhr</span><span>Asr</span><span>Maghrib</span><span>Isha</span></span></p>
+  <p>and Nuur finds you ten minutes after it.</p>
+  <p>Check in. Name <span class="tag">one thing</span>.</p>
+  <p>Right where you already talk.</p>
+</section>
+
+<section class="sec wrap" id="reviews">
+  <div class="head rv-in"><h2>Hear it from the people using it.</h2><p>Three members, in their own words on Telegram.</p></div>
+  <div class="rcards">
+    <article class="rc rv-in"><span class="do">Easy to start</span><div class="qm" aria-hidden="true">“</div><blockquote>I started using Nuur on Monday, and I'm so pleased with the experience. It's very easy to use, smooth, and quick. I like the fact that there are quick prompts to do the things I want. Also, the fact that I can learn while getting accountable tops it. It's really a nice initiative, and I'll recommend it to anyone—especially the premium package. It's totally worth it.</blockquote>
+<div class="who"><span class="av"><svg class="logo" width="42" height="42" aria-hidden="true"><use href="#logo"/></svg></span><span><b>A Nuur member</b>In their own words</span></div>
+<details><summary>See the original message</summary><img src="/review.jpg" alt="Screenshot of the original message from a Nuur member" loading="lazy" width="720"></details></article>
+    <article class="rc rv-in"><span class="do">Accountability</span><div class="qm" aria-hidden="true">“</div><blockquote>It's beautiful. I only started using it yesterday though, but it has helped me in carrying out my most important task, it feels like I'm reporting to someone, like someone is keeping me accountable personally.</blockquote>
+<div class="who"><span class="av"><svg class="logo" width="42" height="42" aria-hidden="true"><use href="#logo"/></svg></span><span><b>A Nuur member</b>In their own words</span></div>
+<details><summary>See the original message</summary><img src="/review2.jpg" alt="Screenshot of the original message from a Nuur member" loading="lazy" width="720"></details></article>
+    <article class="rc rv-in"><span class="do">Reflection</span><div class="qm" aria-hidden="true">“</div><blockquote>I checked in with Nuur, today, and my mood got really uplifted. I think for me, one reason I'd keep choosing Nuur again and again in simple terms, is because I get to reflect on my growth, without feeling any need to perform. Just me, sitting truthfully with my own default/improvement through the daily prompt, then reflecting sincerely on what needs to be worked on. You did an excellent job coming up with something as amazing as this.</blockquote>
+<div class="who"><span class="av"><svg class="logo" width="42" height="42" aria-hidden="true"><use href="#logo"/></svg></span><span><b>A Nuur member</b>In their own words</span></div>
+<details><summary>See the original message</summary><img src="/review3.jpg" alt="Screenshot of the original message from a Nuur member" loading="lazy" width="720"></details></article>
+  </div>
+</section>
+
+<section class="tabsec" id="feat" aria-labelledby="feath">
+  <div class="wrap tabs">
+    <div>
+      <p style="color:var(--gold);font-weight:700">More than a check-in.</p>
+      <h2 id="feath" style="margin-top:10px">Your day, your prayers, your people.</h2>
+      <div class="tl" role="tablist" aria-label="Nuur features">
+        <button role="tab" type="button" aria-selected="true" data-cap="Check in once a day. Say how you feel, name one priority, and Nuur adds the day to your streak.">Check-in</button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-cap="Share your location once, choose a prayer, and Nuur reminds you about ten minutes after it. The times are calculated, so your masjid timetable stays the final word.">Prayer</button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-cap="Choose the phase you are in and get one book a month, with a new pick on the 1st.">Books</button>
+        <button role="tab" type="button" aria-selected="false" tabindex="-1" data-cap="Start a circle of up to five. Everyone can see who has checked in today, and nobody sees what you wrote. Premium.">Circle</button>
+      </div>
+      <p class="cap" id="cap" aria-live="polite"></p>
+    </div>
+    <div class="demo"><div class="phone"><div class="sb"><span>9:41</span><span>●●●</span></div><div class="hd"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur bot</b><small>bot</small></div></div>
+      <div class="chat"><div class="scene"><div class="b">Time for today's check-in, Amina.<br>Today's prompt: Write down three things that went right yesterday.</div>
+<div class="b">How are you feeling today? 1 is low, 5 is great.</div>
+<div class="mood"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div>
+<div class="b me">Finish chapter 4 notes</div>
+<div class="b">Saved. <em>Streak: 12 days.</em></div></div><div class="scene" hidden><div class="b me">/prayer</div>
+<div class="b">Which prayer should I remind you after?</div>
+<div class="chips"><span>Fajr</span><span>Dhuhr</span><span>Asr</span><span>Maghrib</span><span>Isha</span></div>
+<div class="b me">Fajr</div>
+<div class="b">Saved. I will remind you after Fajr tomorrow.</div></div><div class="scene" hidden><div class="b me">/books</div>
+<div class="b">Your book for December (Faith and character):<br><em>Don't Be Sad</em> by ʿĀʾiḍ al-Qarnī<br>Perspective and patience in hardship.</div>
+<div class="b">A new suggestion arrives on the 1st of each month.</div>
+<div class="chips"><span>Join the book club</span><span>Change phase</span></div></div><div class="scene" hidden><div class="b me">/circle</div>
+<div class="b">"Fajr Fighters" (3 of 5):<br>Amina (you): checked in today, streak 12 days<br>Yusuf: checked in today, streak 9 days<br>Hauwa: not yet today, streak 4 days</div>
+<div class="chips"><span>Leave circle</span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2 class="rv-in">Make growth fit<br>around your life.</h2>
+  <div class="lc">
+    <article class="rv-in"><div class="vis"><div class="wk"><span>M<i></i></span><span>T<i></i></span><span>W<i></i></span><span>T<i class="f"></i></span><span>F<i></i></span><span>S<i></i></span><span>S<i></i></span></div></div><h3>A streak that forgives.</h3><p>Once your streak reaches three days, a streak freeze covers one missed day a month. Stay away longer and Nuur sends one gentle message to help you restart.</p></article>
+    <article class="rv-in"><div class="vis"><div class="pt"><span>Fajr <b>+10 min</b></span><span>Dhuhr <b>+10 min</b></span><span>Maghrib <b>+10 min</b></span></div></div><h3>Reminders that follow your prayer.</h3><p>Pick a prayer, or keep a fixed time. Your location is used only to work out prayer times, and it is rounded to about 10 km.</p></article>
+    <article class="rv-in"><div class="vis"><div class="rv"><div>Check-ins <b>31</b></div><div>Last 7 days <b>6 of 7</b></div><div>Goal <b>On track</b></div></div></div><h3>A Friday look back.</h3><p>Keep up to three goals with optional deadlines, and get a short review of your week on Friday evening.</p></article>
+  </div>
+</section>
+
+<section class="sec wrap" id="people">
+  <div class="ppl">
+    <div class="big rv-in"><div class="qm" aria-hidden="true">“</div><blockquote>It feels like I'm reporting to someone, like someone is keeping me accountable personally.</blockquote><div class="who"><span class="av"><svg class="logo" width="42" height="42" aria-hidden="true"><use href="#logo"/></svg></span><span>A Nuur member</span></div></div>
+    <div><h2 class="rv-in">Growth sticks better with people who notice.</h2>
+      <div class="pl">
+        <div class="rv-in"><b>Made for your circles</b><p>Pair with an accountability partner, or start a named circle of up to five and share a one-tap invite link.</p></div>
+        <div class="rv-in"><b>Only your streak is shared</b><p>A partner or circle sees whether you checked in. They never see what you wrote.</p></div>
+        <div class="rv-in"><b>Real mentors, not another chatbot</b><p>Ask a question and a person answers you. Request a monthly one-to-one session when you need more.</p></div>
+      </div></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="privacy">
+  <div class="head rv-in"><p style="color:var(--gold);font-weight:700;margin:0 0 10px">You stay in charge.</p><h2>Private by design. Clear about it.</h2></div>
+  <div class="ctl">
+    <article class="rv-in"><h3>Your check-ins are yours.</h3><p>Your priorities and moods are visible to you. A partner is told only that you checked in.</p></article>
+    <article class="rv-in"><h3>Mentors are people.</h3><p>They see your first name and what you type to them. Contact details go only to the mentor who accepts your session.</p></article>
+    <article class="rv-in"><h3>Take it with you.</h3><p>Send /export to get your check-ins as text, or /delete to erase everything. Deleting cannot be undone.</p></article>
+    <article class="rv-in"><h3>AI in one place only.</h3><p>The optional weekly pattern note for premium members. Switch it off any time with /insights.</p></article>
+  </div>
+  <div class="shield rv-in"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h3>An automated assistant, not a person.</h3><p>Nuur answers only in private chats. Your location is rounded to about 10 km and used only for prayer times.</p></div></div>
+</section>
+
+<section class="sec wrap cloud">
+  <h2 class="rv-in">Everything growth touches, in one chat.</h2>
+  <p class="rv-in">Free to start. Gold tags are premium.</p>
+  <div class="tags rv-in"><span>Daily check-in</span><span>Streaks</span><span>Streak freeze</span><span>Reminders</span><span>Prayer-time reminders</span><span>Goals</span><span>Friday review</span><span>A book a month</span><span>Book club</span><span>Invite links</span><span>Fasting reminders</span><span>Daily wird</span><span>Quiet hours</span><span>/export</span><span>/delete</span><span class="pr">Accountability partner</span><span class="pr">Circles</span><span class="pr">Cohort challenges</span><span class="pr">Habit tracker</span><span class="pr">Guided programmes</span><span class="pr">Monthly report</span><span class="pr">Real mentors</span></div>
+  <p style="margin-top:26px"><a class="btn line" href="/features">See every feature</a></p>
+</section>
+
+<section class="sec wrap" id="faq">
+  <div class="head" style="margin-inline:auto;text-align:center"><h2>We thought you might be wondering.</h2><p>Short answers to the common questions.</p></div>
+  <div class="faqs"><details><summary>What is Nuur?</summary><p>Nuur is a daily growth companion that lives inside Telegram. Each day you name one priority, rate your mood and keep a streak. It was built for the One Growth community by Kaatib Yusuf, and it is an automated assistant, not a person.</p></details><details><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details><details><summary>How long does a check-in take?</summary><p>About a minute. Nuur asks how you feel from 1 to 5, then asks for your one priority in a single line. After that it saves the day and adds it to your streak.</p></details><details><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details><details><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note.</p></details><details><summary>Who are the mentors?</summary><p>Mentors are real people. Send /ask, choose a topic, and type your question. A person answers. You can also request a monthly one-to-one session, and your contact details go only to the mentor who accepts.</p></details><details><summary>Who can see my check-ins?</summary><p>They stay in your own record. A partner or circle sees whether you checked in today and your streak, and never what you wrote. A mentor sees your first name and what you type to them.</p></details></div>
+  <p class="fmore"><a href="/faqs">All 16 questions →</a></p>
+</section>
+
+<section class="fin rv-in">
+  <h2>Begin with one priority today.</h2>
+  <p>Open the bot, send /start, and do your first check-in in a minute.</p>
+  <a class="btn big" href="https://t.me/NuurGrowthBot">Try Nuur now <span aria-hidden="true">→</span></a>
+  <small>Free to start. It lives inside Telegram.</small>
+</section>
 </main>
 
-<footer class="site-foot">
+<footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><svg class="logo" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
-        <p>A minute a day to grow. A daily companion on Telegram, built for One Growth.</p>
-      </div>
-      <div class="foot-col"><h4>Explore</h4><ul>
-        <li><a href="/#demo">See it work</a></li>
-        <li><a href="/features">Features</a></li>
-        <li><a href="/about">Everything Nuur is</a></li>
-        <li><a href="/plans">Free and premium</a></li>
-        <li><a href="/faqs">Questions</a></li>
-      </ul></div>
-      <div class="foot-col"><h4>On Telegram</h4><ul>
-        <li><a href="https://t.me/NuurGrowthBot">Open Nuur</a></li>
-        <li><a href="https://t.me/+VasQth0oOow0NTY0">Book club</a></li>
-        <li><a href="/faqs">Commands and help</a></li>
-      </ul></div>
-      <div class="foot-col"><h4>Made by</h4><ul>
-        <li><a href="https://kaatibyusuf.com">Kaatib Yusuf</a></li>
-        <li><a href="https://t.me/NuurGrowthBot">Send /guide in the bot</a></li>
-      </ul></div>
+    <div class="fg">
+      <div><p class="t">A minute a day to grow.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="/#demo">See it work</a></li><li><a href="/features">Features</a></li><li><a href="/about">Everything Nuur is</a></li><li><a href="/plans">Free and premium</a></li><li><a href="/faqs">Questions</a></li></ul></div>
+      <div><h4>On Telegram</h4><ul><li><a href="https://t.me/NuurGrowthBot">Open Nuur</a></li><li><a href="https://t.me/+VasQth0oOow0NTY0">Book club channel</a></li></ul></div>
     </div>
-    <div class="foot-base">
-      <span>&copy; 2026 Nuur. All rights reserved.</span>
-      <ul class="social">
-        <li><a href="#" data-placeholder="instagram" aria-label="Nuur on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
-        <li><a href="#" data-placeholder="x" aria-label="Nuur on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>X (Twitter)</a></li>
-        <li><a href="#" data-placeholder="linkedin" aria-label="Nuur on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.5 1-2 2.2-2s1.8.8 1.8 2v3"/></svg>LinkedIn</a></li>
-      </ul>
-    </div>
+    <div class="legal"><p>Nuur is an automated assistant, not a person. Mentors are real people.</p><p>Built for One Growth by Kaatib Yusuf. © 2026 Nuur.</p></div>
   </div>
-  <div class="foot-word" aria-hidden="true">Nuur</div>
 </footer>
-<script src="/site.js"></script>
-<script>
-(function () {
-  var captions = {
-    checkin: '<b>Check in once a day.</b> Say how you feel, name one priority, and Nuur adds the day to your streak.',
-    streak: '<b>See your streak any time.</b> A streak freeze covers one missed day a month once your streak has reached three days.',
-    prayer: '<b>Get reminded after a prayer.</b> Choose Fajr, Dhuhr, Asr, Maghrib or Isha, or keep a fixed time.',
-    book: '<b>One book a month.</b> Pick your phase, and a new suggestion arrives on the 1st.',
-    circle: '<b>Grow with a circle.</b> See who has checked in today and cheer each other on. Premium.',
-    mentor: '<b>Ask a real mentor.</b> Choose a topic, type your question, and a person answers. Premium.'
-  };
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var cap = document.getElementById('caption');
-  function show(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var p = document.getElementById(t.getAttribute('aria-controls'));
-      if (on) { p.hidden = false; p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); }
-      else { p.hidden = true; p.classList.remove('play'); }
-    });
-    cap.innerHTML = captions[tab.id.replace('t-', '')];
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(t, false); });
-    t.addEventListener('keydown', function (e) {
-      var j = null;
-      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-      else if (e.key === 'ArrowLeft') j = (i + tabs.length - 1) % tabs.length;
-      else if (e.key === 'Home') j = 0;
-      else if (e.key === 'End') j = tabs.length - 1;
-      if (j !== null) { e.preventDefault(); show(tabs[j], true); }
-    });
-  });
-
-})();
-</script>
+<script src="/home.js"></script>
 </body>
 </html>

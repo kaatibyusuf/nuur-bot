@@ -1,0 +1,13 @@
+/* v2: brings the inner pages in line with the new home page */
+:root{--serif:"Inter","Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{font-family:var(--serif);font-weight:800;letter-spacing:-.04em}
+h1{letter-spacing:-.05em}
+body::before{display:none}
+.brand{font-family:var(--serif);font-weight:800;letter-spacing:-.03em}
+.wrap>header.bar{margin-top:14px;padding:10px 12px 10px 20px;border:1px solid var(--line);border-radius:999px;background:var(--panel);position:sticky;top:14px;z-index:30}
+.pill{background:var(--sun);color:var(--sun-ink);font-weight:700;transition:transform .15s}
+.pill:hover{background:var(--sun);color:var(--sun-ink);transform:translateY(-2px)}
+.pill.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.pill.line:hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+.final .pill.line{color:var(--band-ink)}
+.mnav{border-radius:24px}

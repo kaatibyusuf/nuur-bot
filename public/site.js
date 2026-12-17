@@ -3,7 +3,7 @@
   var btn = document.getElementById('theme');
   function dark() {
     var t = root.getAttribute('data-theme');
-    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return t ? t === 'dark' : true;
   }
   function label() { if (btn) btn.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); }
   try { var saved = localStorage.getItem('nuur-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
