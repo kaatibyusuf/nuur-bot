@@ -50,10 +50,11 @@
     x.font = '800 110px ' + F; x.fillText(d === 1 ? 'day in a row' : 'days in a row', 92, 700);
     if (name) { x.font = '600 64px ' + F; x.fillStyle = '#F0A92A'; x.fillText(name, 92, 820); }
     x.fillStyle = '#fff'; x.font = '500 44px ' + F; x.fillText('One minute a day. One priority at a time.', 92, 920, 900);
-    x.fillStyle = '#0E1A2B'; x.beginPath(); x.roundRect ? x.roundRect(92, 1130, 84, 84, 20) : x.rect(92, 1130, 84, 84); x.fill();
-    x.strokeStyle = '#fff'; x.lineWidth = 8; x.lineCap = 'round'; x.beginPath(); x.moveTo(114, 1190); x.lineTo(114, 1170); x.arc(134, 1170, 20, Math.PI, 0); x.lineTo(154, 1190); x.stroke();
-    x.fillStyle = '#F0A92A'; x.beginPath(); x.arc(134, 1174, 6, 0, 7); x.fill();
-    x.fillStyle = '#fff'; x.font = '800 54px ' + F; x.fillText('Nuur', 198, 1190);
+    x.fillStyle = '#0E1A2B'; x.beginPath(); x.roundRect ? x.roundRect(92, 1130, 84, 84, 19) : x.rect(92, 1130, 84, 84); x.fill();
+    var NP = function (d, col, ox, oy, k) { x.save(); x.translate(ox, oy); x.scale(k, k); x.strokeStyle = col; x.lineWidth = 30; x.lineCap = 'butt'; x.stroke(new Path2D(d)); x.restore(); };
+    NP('M151,101 V0', '#F0A92A', 109.1, 1149.8, 0.3); NP('M15,148 V49 A34,34 0 0 1 83,49 V99 A34,34 0 0 0 151,99', '#FFF3D1', 109.1, 1149.8, 0.3);
+    ['M15,148 V49 A34,34 0 0 1 83,49 V99 A34,34 0 0 0 151,99 V0', 'M215,0 V99 A34,34 0 0 0 283,99 V0', 'M347,148 V49 A34,34 0 0 1 381,15 h14'].forEach(function (d) { NP(d, '#fff', 198, 1151.5, 0.26); });
+    x.fillStyle = '#fff';
     x.font = '600 34px ' + F; x.textAlign = 'right'; x.fillText('t.me/NuurGrowthBot', 988, 1190);
     x.textAlign = 'left';
     x.lineWidth = 1.2;

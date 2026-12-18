@@ -197,3 +197,6 @@ footer{position:relative;z-index:1;background:var(--navy);color:#fff;padding:130
 .rdt li:nth-child(3){background:var(--gold)}
 .rdt li b{font-size:1.6rem;line-height:1;min-width:3.4rem}
 @media(max-width:860px){.rdt{grid-template-columns:1fr;padding:40px 26px;border-radius:36px}}
+
+.wm{display:block;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

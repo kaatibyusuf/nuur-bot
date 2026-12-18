@@ -450,3 +450,6 @@ header.bar { position: relative; }
 
 @media (min-width: 900px) { .rslide { flex: 0 0 470px; } .slider .track { justify-content: flex-start; cursor: grab; } .slider .track.drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; } .slider .track.drag img { pointer-events: none; } }
 .rslide img { -webkit-user-drag: none; user-select: none; }
+
+.wm{display:block;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
