@@ -1,0 +1,38 @@
+const D = (t, l, k) => ({ t, l, k });
+export default {
+  id: 'detox',
+  title: 'Digital Detox',
+  blurb: '30 days to take back your attention from your phone and screens.',
+  days: [
+    D('See your usage', 'The first step is seeing how much time goes to your screen.', 'Open your phone\'s screen time and write your daily average and your top three apps.'),
+    D('Know your reason', 'A clear reason makes it easier to change.', 'Write what you would do with an extra hour each day.'),
+    D('Turn off notifications', 'Most notifications serve the app, not you.', 'Turn off notifications for every app except calls and messages from people you need.'),
+    D('Move distracting apps', 'Distance makes reaching for an app harder.', 'Move your most distracting apps off your home screen.'),
+    D('No phone at meals', 'Meals are a simple place to begin.', 'Keep your phone away during every meal today.'),
+    D('Charge outside the bedroom', 'A phone by the bed is the first thing you reach for.', 'Charge your phone outside your bedroom tonight and use a normal alarm.'),
+    D('Review week one', 'A short review shows what is working.', 'Compare your screen time this week with day one and write what changed.'),
+    D('Delete one app', 'Some apps take more than they give.', 'Delete one app you open out of habit.'),
+    D('Set app limits', 'A limit is a pause that makes you decide.', 'Set a daily limit on your most used app.'),
+    D('First hour offline', 'Your first hour sets your attention for the day.', 'Stay off social media for the first hour after waking.'),
+    D('Replace the habit', 'A habit you remove needs something to take its place.', 'Choose one thing to do when you reach for your phone out of boredom.'),
+    D('Unfollow', 'What you follow shapes what you think about.', 'Unfollow ten accounts that do not add value to your life.'),
+    D('Single screen', 'Using two screens at once divides your attention.', 'Do one task today with no second screen open.'),
+    D('Midpoint review', 'Halfway shows how far you have come.', 'Write when you still reach for your phone most and why.'),
+    D('Phone-free hour', 'Time away from your phone shows how much you rely on it.', 'Spend one hour today with your phone out of sight.'),
+    D('Check on schedule', 'Checking all day splits your attention.', 'Check social media only at two set times today.'),
+    D('Be present with people', 'People feel it when you are only half there.', 'Give your full attention to one conversation today with no phone in hand.'),
+    D('Go outside', 'A walk with no screen clears your head.', 'Take a 20-minute walk without your phone or with it kept away.'),
+    D('Clean your home screen', 'A home screen is something you see all day.', 'Keep only the tools you need on your home screen.'),
+    D('Unsubscribe', 'Inboxes fill with things you never chose.', 'Unsubscribe from five emails or channels you do not read.'),
+    D('Screen-free evening', 'Evenings are easier to reclaim than mornings.', 'Spend your evening away from screens, apart from anything you truly need.'),
+    D('Notice the pull', 'Seeing the urge helps you control it.', 'Each time you reach for your phone today, pause for three seconds and ask why.'),
+    D('Use it on purpose', 'Technology is useful when it serves a clear aim.', 'Write the three things your phone is truly for, and use it for those first.'),
+    D('Read instead of scroll', 'Something better can fill the same time.', 'Read a book or article for 20 minutes in place of scrolling.'),
+    D('Silence group chats', 'Group chats can fill a day.', 'Mute the group chats that do not need your immediate reply.'),
+    D('Spend a screen-free half day', 'A longer break shows you what you are missing.', 'Choose a part of your weekend to spend away from your phone.'),
+    D('Check your sleep', 'Screens affect how well you sleep.', 'Put screens away 30 minutes before bed tonight.'),
+    D('Tell people your habits', 'People will understand slower replies when they know why.', 'Tell the people close to you how you now use your phone.'),
+    D('Set your long-term rules', 'Rules you choose last longer than ones you drift into.', 'Write five rules for how you will use your phone from now on.'),
+    D('Look back', 'Thirty days away from constant scrolling change how your mind feels.', 'Compare your screen time with day one and write three lines on what you gained.')
+  ]
+};

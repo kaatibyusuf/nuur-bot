@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuur: a minute a day to grow</title>
+<meta name="description" content="Nuur is a daily growth companion on Telegram. Name one priority, rate your mood and keep a streak, with prayer-time reminders, a monthly book, partners, circles and real mentors.">
+<meta property="og:title" content="Nuur: a minute a day to grow">
+<meta property="og:description" content="A daily growth companion on Telegram, built for One Growth.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EAF0F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1322" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F0A92A'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #EAF0F3;
+  --panel: #FFFFFF;
+  --ink: #0E1A2B;
+  --muted: #475569;
+  --line: #C6D2DA;
+  --sun: #F0A92A;
+  --sun-ink: #0E1A2B;
+  --teal: #1B6B67;
+  --bubble: #F2F6F8;
+  --band: #0E1A2B;
+  --band-ink: #EAF0F3;
+  --band-muted: #A9B8C6;
+  --band-line: #26384F;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1322;
+    --panel: #111F33;
+    --ink: #E6ECF2;
+    --muted: #9FB0C1;
+    --line: #223247;
+    --teal: #4FB3AC;
+    --bubble: #17283F;
+    --band: #12233A;
+    --band-line: #2A3F5A;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; z-index: 10; }
+.skip:focus { left: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+p { margin: 0; }
+.lead { color: var(--muted); max-width: 52ch; }
+
+/* top bar */
+header.bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; text-decoration: none; }
+.brand i { width: 20px; height: 20px; border-radius: 50%; background: var(--sun); display: block; }
+.bar nav { display: flex; gap: 22px; font-size: .95rem; }
+.bar nav a { text-decoration: none; color: var(--muted); }
+.bar nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) { .bar nav { display: none; } }
+
+.btn { display: inline-block; background: var(--ink); color: var(--bg); padding: 14px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.btn:hover { background: var(--sun); color: var(--sun-ink); }
+.btn.gold { background: var(--sun); color: var(--sun-ink); }
+.btn.gold:hover { background: #fff; color: var(--sun-ink); }
+.link { color: var(--ink); font-weight: 600; text-underline-offset: 5px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 96px; }
+.hero h1 { font-size: clamp(2.9rem, 7vw, 5.2rem); }
+.hero .lead { margin-top: 24px; font-size: 1.2rem; }
+.cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+.fine { margin-top: 18px; color: var(--muted); font-size: .95rem; }
+.stage { position: relative; display: flex; justify-content: center; padding: 20px 0; }
+.sun { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: var(--sun); top: 0; right: 4%; }
+.phone { position: relative; width: 340px; max-width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 30px; padding: 16px; margin-top: 56px; }
+.phone-top { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
+.phone-top i { width: 30px; height: 30px; border-radius: 50%; background: var(--sun); display: block; }
+.phone-top b { display: block; font-size: .95rem; line-height: 1.2; }
+.phone-top span { font-size: .78rem; color: var(--muted); }
+.chat { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; font-size: .88rem; line-height: 1.45; }
+.m { max-width: 88%; padding: 10px 13px; border-radius: 16px; background: var(--bubble); border-top-left-radius: 5px; opacity: 0; transform: translateY(6px); animation: pop .45s ease forwards; animation-delay: calc(.5s + var(--i) * .95s); }
+.m.me { align-self: flex-end; background: var(--sun); color: var(--sun-ink); border-radius: 16px; border-top-right-radius: 5px; }
+.m p + p { margin-top: 6px; }
+.keys { display: flex; gap: 6px; margin-top: 9px; }
+.keys span { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 5px 0; font-weight: 600; background: var(--panel); }
+.keys span.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+@keyframes pop { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .m { animation: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; padding-bottom: 64px; }
+  .stage { padding-top: 0; }
+  .sun { width: 240px; height: 240px; right: 8%; }
+}
+
+/* sections */
+section { padding: 88px 0; }
+.eyebrow-free { color: var(--teal); font-weight: 600; font-size: .95rem; margin-bottom: 10px; }
+.steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 18px; }
+.steps li::before { content: counter(s); font-family: var(--serif); font-size: 2.6rem; line-height: 1; display: block; margin-bottom: 14px; color: var(--teal); }
+.steps h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.steps p { color: var(--muted); }
+@media (max-width: 800px) { .steps { grid-template-columns: 1fr; gap: 28px; } }
+
+.rows { margin: 44px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rows li { display: grid; grid-template-columns: 15rem 1fr; gap: 8px 40px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.rows b { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.rows span { color: var(--muted); }
+@media (max-width: 720px) { .rows li { grid-template-columns: 1fr; } }
+
+.band { background: var(--band); color: var(--band-ink); }
+.band .lead, .band .rows span { color: var(--band-muted); }
+.band .rows, .band .rows li { border-color: var(--band-line); }
+.band .eyebrow-free { color: var(--sun); }
+.band code, .rows code, .lead code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .9em; }
+.band .btn { margin-top: 36px; }
+
+.phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 44px; border-top: 2px solid var(--ink); }
+.phases div { padding: 20px 22px 0 0; }
+.phases b { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+.phases span { color: var(--muted); font-size: .98rem; }
+@media (max-width: 860px) { .phases { grid-template-columns: 1fr 1fr; row-gap: 14px; } }
+@media (max-width: 480px) { .phases { grid-template-columns: 1fr; } }
+.books-foot { margin-top: 34px; }
+
+.two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 32px; } }
+.plain { list-style: none; padding: 0; margin: 0; }
+.plain li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.plain li:first-child { border-top: 1px solid var(--line); }
+.plain b { font-weight: 600; }
+
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+details:first-of-type { border-top: 1px solid var(--line); margin-top: 40px; }
+summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--sans); font-weight: 400; color: var(--teal); font-size: 1.5rem; line-height: 1; }
+details[open] summary::after { content: "\2212"; }
+details p { color: var(--muted); margin-top: 12px; max-width: 62ch; }
+
+.final { text-align: left; }
+.final h2 { max-width: 16ch; }
+.final .btn { margin-top: 30px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Nuur</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#free">Features</a>
+      <a href="#premium">Premium</a>
+      <a href="#books">Books</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </header>
+</div>
+
+<main id="main">
+  <div class="wrap hero" id="top">
+    <div>
+      <h1>A minute a day to grow.</h1>
+      <p class="lead">Nuur is a daily companion on Telegram for people who want to grow. Name one priority, rate your mood and keep a streak.</p>
+      <div class="cta">
+        <a class="btn" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
+        <a class="link" href="#how">See how a day works</a>
+      </div>
+      <p class="fine">Free to start. It lives inside Telegram, so there is nothing else to set up.</p>
+    </div>
+    <div class="stage" aria-label="Example of a daily check-in in Telegram">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="phone">
+        <div class="phone-top"><i aria-hidden="true"></i><div><b>Nuur</b><span>bot</span></div></div>
+        <div class="chat">
+          <div class="m" style="--i:0"><p>Time for today's check-in, Amina.</p><p>Today's prompt: Write down three things that went right yesterday.</p><div class="keys"><span>Check in</span></div></div>
+          <div class="m me" style="--i:1"><p>Check in</p></div>
+          <div class="m" style="--i:2"><p>How are you feeling today? 1 is low, 5 is great.</p><div class="keys"><span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span></div></div>
+          <div class="m" style="--i:3"><p>What is your one priority today? Type it in one line.</p></div>
+          <div class="m me" style="--i:4"><p>Revise yesterday's page after fajr</p></div>
+          <div class="m" style="--i:5"><p>Saved. Today's priority: Revise yesterday's page after fajr</p><p>Streak: 12 days.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How a day works</h2>
+      <p class="lead" style="margin-top:16px">Three small steps, about a minute in all.</p>
+      <ol class="steps">
+        <li><h3>Nuur reminds you</h3><p>At the time you choose, or about ten minutes after a prayer you pick. Each reminder comes with a prompt for the day.</p></li>
+        <li><h3>You check in</h3><p>Say whether you did yesterday's priority, rate your mood from 1 to 5, and write one priority for today.</p></li>
+        <li><h3>Your streak grows</h3><p>Every day adds to it. On Friday evening you get a short review of your week.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="free" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow-free">Free for everyone</p>
+      <h2>Made to be kept up, not just started.</h2>
+      <ul class="rows">
+        <li><b>Daily check-in</b><span>One priority and your mood, saved to your own record. Send /progress any time to see your streak, your longest streak and your last seven days.</span></li>
+        <li><b>Streak freeze</b><span>One missed day a month is covered once your streak has reached three days, so a single bad day does not erase your effort.</span></li>
+        <li><b>Prayer-time reminders</b><span>Share your location, rounded to about 10 km, and choose a prayer. The times are calculated, so your masjid timetable stays the final word.</span></li>
+        <li><b>Gentle comebacks</b><span>If you go quiet for a few days, Nuur writes to help you restart. It never scolds.</span></li>
+        <li><b>Goals</b><span>Keep up to three active goals, each with an optional deadline.</span></li>
+        <li><b>Weekly review</b><span>A short look back every Friday evening. Switch it off with /weekly.</span></li>
+        <li><b>A book a month</b><span>One suggestion each month, chosen for the phase of growth you are in.</span></li>
+        <li><b>Invite friends</b><span>Your personal link brings a friend in, and you are thanked when they finish setup.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="premium" class="band">
+    <div class="wrap">
+      <p class="eyebrow-free">Premium</p>
+      <h2>Growth is easier with people.</h2>
+      <p class="lead" style="margin-top:16px">Try premium free for seven days with <code>/trial</code>, then see how to join with <code>/premium</code>.</p>
+      <ul class="rows">
+        <li><b>Accountability partner</b><span>Pair with one other premium member. You are told when each other checks in, and your partner sees whether you checked in and your streak, never what you wrote.</span></li>
+        <li><b>Circles</b><span>Start a named circle of up to five people and share a one-tap invite link. Everyone sees who has checked in today and each other's streaks.</span></li>
+        <li><b>Real mentors</b><span>Ask a question on faith, study, business, marriage or another topic, and a person answers you, not a machine.</span></li>
+        <li><b>Monthly one-to-one sessions</b><span>Request a session with a mentor. Your contact details go only to the mentor who accepts.</span></li>
+        <li><b>Challenges</b><span>Join a challenge and see the leaderboard with your own rank.</span></li>
+        <li><b>Weekly pattern note</b><span>A short note on what your check-ins show. It is written with the help of an AI service, and you can switch it off at any time.</span></li>
+        <li><b>Programmes, habits and reports</b><span>Thirty-day programmes, a daily habit tracker and a report on your month so far.</span></li>
+      </ul>
+      <a class="btn gold" href="https://t.me/NuurGrowthBot">Start free in Telegram</a>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="wrap">
+      <h2>One book a month, for where you are.</h2>
+      <p class="lead" style="margin-top:16px">Send /books, choose your phase, and get this month's pick at once. A new one arrives on the 1st of every month.</p>
+      <div class="phases">
+        <div><b>Starting out</b><span>Building the habit of showing up.</span></div>
+        <div><b>Building discipline</b><span>Staying consistent when motivation fades.</span></div>
+        <div><b>Faith and character</b><span>Deepening your heart and your conduct.</span></div>
+        <div><b>Leading and earning</b><span>Work, money, people and building things.</span></div>
+      </div>
+      <p class="books-foot"><a class="link" href="https://t.me/+VasQth0oOow0NTY0">Join the book club channel</a> to see each month's picks and search for any title.</p>
+    </div>
+  </section>
+
+  <section id="privacy" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2>What stays private, and what does not.</h2>
+        <p class="lead" style="margin-top:16px">Nuur is an automated assistant, not a person. Here is exactly who can see what.</p>
+      </div>
+      <ul class="plain">
+        <li><b>Your check-ins</b> stay in your own record. Send /export to get them as text, or /delete to erase everything.</li>
+        <li><b>A partner or circle</b> sees whether you checked in today and your streak. They never see what you wrote.</li>
+        <li><b>A mentor</b> sees your first name and what you type to them. Your contact details go only to the mentor who accepts your session.</li>
+        <li><b>The weekly pattern note</b> is written with an AI service, so that week's moods and priorities are sent to it. Send /insights to switch it off.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note. Send /trial in the bot for seven days free, or /premium to see how to join.</p></details>
+      <details><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details>
+      <details><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details>
+      <details><summary>Can I get reminders at prayer times?</summary><p>Yes. Send /prayer, share your location, and choose a prayer. Nuur reminds you about ten minutes after it. The times are calculated, so keep your masjid timetable as the final word.</p></details>
+      <details><summary>Where do I find the full list of commands?</summary><p>Send /guide in the bot for a short tour, or /help for every command.</p></details>
+    </div>
+  </section>
+
+  <section class="final" style="padding-top:0">
+    <div class="wrap">
+      <h2>Begin with one priority today.</h2>
+      <a class="btn" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Nuur is built for One Growth by Kaatib Yusuf.</span>
+    <span><a href="https://kaatibyusuf.com">kaatibyusuf.com</a></span>
+  </footer>
+</div>
+</body>
+</html>

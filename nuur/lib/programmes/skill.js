@@ -1,0 +1,38 @@
+const D = (t, l, k) => ({ t, l, k });
+export default {
+  id: 'skill',
+  title: 'Career and Skill Building',
+  blurb: '30 days to build one skill and finish a small project with it.',
+  days: [
+    D('Choose one skill', 'One skill practised daily beats five skills touched once.', 'Choose the one skill that would help your work or career most this year.'),
+    D('Define the result', 'A skill is easier to learn when you know what you want to do with it.', 'Write one small project you want to be able to build or do by day 30.'),
+    D('Find a good source', 'A few good sources are better than a hundred scattered ones.', 'Pick one course, book or mentor to follow for this programme.'),
+    D('Set a daily slot', 'Practice needs a fixed time.', 'Choose a daily time for practice and protect it.'),
+    D('Learn the basics', 'Basics hold up everything that comes after them.', 'Spend 30 minutes on the first basic concept of your skill.'),
+    D('Practise by doing', 'You learn a skill by using it, not only by reading about it.', 'Do one small exercise with what you learned today.'),
+    D('Review week one', 'A review shows what you actually learned.', 'Write what you can do now that you could not do seven days ago.'),
+    D('Keep a log', 'A log lets you see progress that you cannot feel.', 'Start a simple log and record today\'s practice.'),
+    D('Learn from a good example', 'Studying good work shows you the standard.', 'Find one excellent example of your skill and write what makes it good.'),
+    D('Copy, then change', 'Copying a good example teaches you the pieces.', 'Recreate a small part of your example, then change one thing.'),
+    D('Face a weakness', 'Weak spots slow everything else down.', 'Name your weakest area and practise it for 20 minutes.'),
+    D('Ask for feedback', 'Other people see what you cannot.', 'Show one piece of your work to someone and ask what to improve.'),
+    D('Apply the feedback', 'Feedback only helps when you act on it.', 'Make one change based on the feedback you got.'),
+    D('Midpoint review', 'Halfway is a good time to check the plan.', 'Write what is going well and what to change for the second half.'),
+    D('Start your project', 'A project gives your learning a purpose.', 'Write the steps of your small project and begin the first one.'),
+    D('Work a longer session', 'Longer sessions help you go deeper.', 'Give 90 minutes to your practice or project today.'),
+    D('Learn a tool', 'Good tools save time.', 'Learn one tool that speeds up your work in this skill.'),
+    D('Teach what you learned', 'Teaching shows gaps in your understanding.', 'Explain one concept you learned to someone, or write it up.'),
+    D('Find a person', 'People who are further ahead can save you months.', 'Reach out to one person who works in this field and ask a clear question.'),
+    D('Handle a stuck point', 'Being stuck is a normal part of learning.', 'If you are stuck, write the exact problem, then search for or ask for help.'),
+    D('Build in public, quietly', 'Sharing work makes you finish it.', 'Share a small piece of your work with one person.'),
+    D('Improve one thing', 'Small improvements add up.', 'Take one piece of your work and improve it by 10 percent.'),
+    D('Study the market', 'Knowing how your skill is used in the real world helps you aim.', 'Look at five real examples of work or job posts that use your skill and note what they ask for.'),
+    D('Refine your project', 'A project grows better with each pass.', 'Work through your project\'s second pass and fix what feels weak.'),
+    D('Practise under pressure', 'Real work has time limits.', 'Do a short task in your skill with a strict timer.'),
+    D('Document your work', 'Work that is written down can be shown.', 'Write a short description of what you built and what you learned.'),
+    D('Finish the project', 'A finished small project is worth more than a perfect unfinished one.', 'Complete your project, even if it is small.'),
+    D('Show it', 'Finished work needs an audience.', 'Put your project somewhere others can see it, or send it to one person who matters.'),
+    D('Plan what is next', 'Skill grows through steady steps.', 'Write the next skill goal and the next project.'),
+    D('Look back', 'Thirty days of practice change what you can do.', 'Write three lines on what you can do now compared with day one.')
+  ]
+};
