@@ -10,7 +10,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#EAF0F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A1322" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F0A92A'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root {
   --bg: #EAF0F3;
@@ -21,167 +22,224 @@
   --sun: #F0A92A;
   --sun-ink: #0E1A2B;
   --teal: #1B6B67;
-  --bubble: #F2F6F8;
+  --tealbg: #D4E6E3;
+  --bubble: #EEF3F6;
   --band: #0E1A2B;
   --band-ink: #EAF0F3;
   --band-muted: #A9B8C6;
   --band-line: #26384F;
+  --logo-bg: #0E1A2B;
+  --logo-fg: #EAF0F3;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
+:root[data-theme="dark"] {
+  --bg: #0A1322; --panel: #111F33; --ink: #E6ECF2; --muted: #9FB0C1; --line: #223247;
+  --teal: #55BBB4; --tealbg: #14343A; --bubble: #17283F; --band: #12233A; --band-line: #2A3F5A;
+  --logo-bg: #1B2F4A;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0A1322;
-    --panel: #111F33;
-    --ink: #E6ECF2;
-    --muted: #9FB0C1;
-    --line: #223247;
-    --teal: #4FB3AC;
-    --bubble: #17283F;
-    --band: #12233A;
-    --band-line: #2A3F5A;
+  :root:not([data-theme="light"]) {
+    --bg: #0A1322; --panel: #111F33; --ink: #E6ECF2; --muted: #9FB0C1; --line: #223247;
+    --teal: #55BBB4; --tealbg: #14343A; --bubble: #17283F; --band: #12233A; --band-line: #2A3F5A;
+    --logo-bg: #1B2F4A;
   }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; z-index: 10; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px; z-index: 20; }
 .skip:focus { left: 8px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
 p { margin: 0; }
-.lead { color: var(--muted); max-width: 52ch; }
+.lead { color: var(--muted); max-width: 56ch; }
+.logo { display: block; flex: none; }
 
 /* top bar */
-header.bar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; text-decoration: none; }
-.brand i { width: 20px; height: 20px; border-radius: 50%; background: var(--sun); display: block; }
-.bar nav { display: flex; gap: 22px; font-size: .95rem; }
+header.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.bar nav { display: flex; gap: 26px; font-size: .95rem; margin-left: auto; margin-right: 10px; }
 .bar nav a { text-decoration: none; color: var(--muted); }
-.bar nav a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 640px) { .bar nav { display: none; } }
+.bar nav a:hover { color: var(--ink); }
+.theme { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.theme svg { width: 20px; height: 20px; }
+@media (max-width: 820px) { .bar nav { display: none; } header.bar .pill { display: none; } .theme { margin-left: auto; } }
 
-.btn { display: inline-block; background: var(--ink); color: var(--bg); padding: 14px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; }
-.btn:hover { background: var(--sun); color: var(--sun-ink); }
-.btn.gold { background: var(--sun); color: var(--sun-ink); }
-.btn.gold:hover { background: #fff; color: var(--sun-ink); }
-.link { color: var(--ink); font-weight: 600; text-underline-offset: 5px; }
+.pill { display: inline-block; background: var(--ink); color: var(--bg); padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; }
+.pill:hover { background: var(--teal); color: #fff; }
+.pill.gold { background: var(--sun); color: var(--sun-ink); }
+.pill.gold:hover { background: #fff; color: var(--sun-ink); }
+.pill.line { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.pill.line:hover { background: var(--ink); color: var(--bg); }
+.pill.sm { padding: 10px 20px; font-size: .95rem; }
 
 /* hero */
-.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; padding-top: 40px; padding-bottom: 96px; }
-.hero h1 { font-size: clamp(2.9rem, 7vw, 5.2rem); }
-.hero .lead { margin-top: 24px; font-size: 1.2rem; }
-.cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
-.fine { margin-top: 18px; color: var(--muted); font-size: .95rem; }
-.stage { position: relative; display: flex; justify-content: center; padding: 20px 0; }
-.sun { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: var(--sun); top: 0; right: 4%; }
-.phone { position: relative; width: 340px; max-width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 30px; padding: 16px; margin-top: 56px; }
+.hero { text-align: center; padding: 56px 0 56px; }
+.hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); letter-spacing: -0.03em; }
+.hero h1 span { display: block; }
+.hero h1 .acc { color: var(--teal); }
+.hero .lead { margin: 28px auto 0; font-size: 1.25rem; max-width: 34ch; }
+.hero .lead b { color: var(--ink); font-weight: 600; }
+.cta { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.fine { margin-top: 20px; color: var(--muted); font-size: .95rem; }
+
+/* demo */
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 22px; padding: 0; }
+.tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 10px 20px; cursor: pointer; font-weight: 600; font-size: .98rem; color: var(--muted); }
+.tab:hover { color: var(--ink); border-color: var(--ink); }
+.tab[aria-selected="true"] { background: var(--tealbg); border-color: var(--teal); color: var(--teal); }
+.stage { position: relative; background: var(--tealbg); border-radius: 32px; padding: 44px 20px 40px; overflow: hidden; }
+.sunbg { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: var(--sun); left: 50%; top: -90px; transform: translateX(-4%); }
+.phone { position: relative; width: 350px; max-width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 32px; padding: 16px; }
+.phone[hidden] { display: none; }
 .phone-top { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
-.phone-top i { width: 30px; height: 30px; border-radius: 50%; background: var(--sun); display: block; }
 .phone-top b { display: block; font-size: .95rem; line-height: 1.2; }
 .phone-top span { font-size: .78rem; color: var(--muted); }
-.chat { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; font-size: .88rem; line-height: 1.45; }
-.m { max-width: 88%; padding: 10px 13px; border-radius: 16px; background: var(--bubble); border-top-left-radius: 5px; opacity: 0; transform: translateY(6px); animation: pop .45s ease forwards; animation-delay: calc(.5s + var(--i) * .95s); }
+.chat { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; font-size: .88rem; line-height: 1.45; min-height: 440px; }
+.m { max-width: 90%; padding: 10px 13px; border-radius: 16px; background: var(--bubble); border-top-left-radius: 5px; opacity: 0; }
 .m.me { align-self: flex-end; background: var(--sun); color: var(--sun-ink); border-radius: 16px; border-top-right-radius: 5px; }
 .m p + p { margin-top: 6px; }
-.keys { display: flex; gap: 6px; margin-top: 9px; }
-.keys span { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 5px 0; font-weight: 600; background: var(--panel); }
+.play .m { animation: pop .45s ease forwards; animation-delay: calc(.2s + var(--i) * .85s); }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.keys { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+.keys span { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; font-weight: 600; background: var(--panel); white-space: nowrap; }
 .keys span.on { background: var(--teal); border-color: var(--teal); color: #fff; }
-@keyframes pop { to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .m { animation: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 24px; padding-bottom: 64px; }
-  .stage { padding-top: 0; }
-  .sun { width: 240px; height: 240px; right: 8%; }
-}
+.keys.col { flex-direction: column; }
+.caption { text-align: center; margin: 26px auto 0; max-width: 54ch; color: var(--muted); }
+.caption b { color: var(--ink); }
+noscript .phone[hidden] { display: block; }
+@media (prefers-reduced-motion: reduce) { .play .m, .m { animation: none; opacity: 1; } html { scroll-behavior: auto; } }
 
-/* sections */
-section { padding: 88px 0; }
-.eyebrow-free { color: var(--teal); font-weight: 600; font-size: .95rem; margin-bottom: 10px; }
-.steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
-.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 18px; }
-.steps li::before { content: counter(s); font-family: var(--serif); font-size: 2.6rem; line-height: 1; display: block; margin-bottom: 14px; color: var(--teal); }
-.steps h3 { font-size: 1.4rem; margin-bottom: 8px; }
-.steps p { color: var(--muted); }
-@media (max-width: 800px) { .steps { grid-template-columns: 1fr; gap: 28px; } }
+/* features */
+section { padding: 96px 0; }
+.sechead { text-align: center; margin-bottom: 20px; }
+.sechead .lead { margin: 16px auto 0; }
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
+.feature:first-of-type { margin-top: 36px; }
+.feature.flip .ftext { order: 2; }
+.num { font-family: var(--serif); font-size: 1.1rem; color: var(--teal); font-weight: 700; margin-bottom: 14px; }
+.ftext h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+.ftext p { color: var(--muted); margin-top: 16px; max-width: 46ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
+.chips li { background: var(--tealbg); color: var(--teal); border-radius: 999px; padding: 5px 14px; font-size: .88rem; font-weight: 600; }
+.visual { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 30px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+@media (max-width: 860px) { .feature { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; } .feature.flip .ftext { order: 0; } }
 
-.rows { margin: 44px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.rows li { display: grid; grid-template-columns: 15rem 1fr; gap: 8px 40px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.rows b { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
-.rows span { color: var(--muted); }
-@media (max-width: 720px) { .rows li { grid-template-columns: 1fr; } }
+.week { display: flex; justify-content: space-between; gap: 6px; }
+.week div { text-align: center; font-size: .8rem; color: var(--muted); }
+.week i { display: block; width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 6px; background: var(--ink); }
+.week i.fz { background: transparent; border: 2px solid var(--ink); position: relative; overflow: hidden; }
+.week i.fz::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: var(--ink); }
+.week i.empty { background: transparent; border: 2px solid var(--line); }
+.big { font-family: var(--serif); font-size: 3.4rem; font-weight: 700; line-height: 1; }
+.big small { font-size: 1.1rem; color: var(--muted); font-weight: 400; margin-left: 6px; font-family: var(--sans); }
+.pr { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; background: var(--bg); }
+.pr span.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.note { color: var(--muted); font-size: .95rem; }
+.ph { display: grid; gap: 8px; }
+.ph div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 14px; border-radius: 14px; background: var(--bg); font-size: .95rem; }
+.ph div.on { background: var(--tealbg); }
+.ph b { font-weight: 600; }
+.ph span { color: var(--muted); text-align: right; }
+.bookcard { border-top: 1px solid var(--line); padding-top: 16px; }
+.bookcard b { font-family: var(--serif); font-size: 1.3rem; display: block; }
+.rowsm { display: grid; gap: 8px; }
+.rowsm div { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--bg); font-size: .95rem; }
+.rowsm i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); flex: none; }
+.rowsm i.ok { background: var(--teal); }
+.rowsm span { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
-.band { background: var(--band); color: var(--band-ink); }
-.band .lead, .band .rows span { color: var(--band-muted); }
-.band .rows, .band .rows li { border-color: var(--band-line); }
-.band .eyebrow-free { color: var(--sun); }
-.band code, .rows code, .lead code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .9em; }
-.band .btn { margin-top: 36px; }
+/* free vs premium */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
+.col { border: 1px solid var(--line); border-radius: 28px; padding: 34px; background: var(--panel); }
+.col.pro { background: var(--band); color: var(--band-ink); border-color: var(--band); }
+.col h3 { font-size: 1.7rem; margin-bottom: 6px; }
+.col .sub { color: var(--muted); }
+.col.pro .sub { color: var(--band-muted); }
+.col ul { list-style: none; padding: 0; margin: 22px 0 0; }
+.col li { padding: 11px 0 11px 28px; border-top: 1px solid var(--line); position: relative; }
+.col.pro li { border-color: var(--band-line); }
+.col li::before { content: ""; position: absolute; left: 0; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
+.col.pro li::before { background: var(--sun); }
+.col code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .9em; }
+@media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
 
-.phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 44px; border-top: 2px solid var(--ink); }
-.phases div { padding: 20px 22px 0 0; }
-.phases b { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
-.phases span { color: var(--muted); font-size: .98rem; }
-@media (max-width: 860px) { .phases { grid-template-columns: 1fr 1fr; row-gap: 14px; } }
-@media (max-width: 480px) { .phases { grid-template-columns: 1fr; } }
-.books-foot { margin-top: 34px; }
-
-.two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
-@media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 32px; } }
-.plain { list-style: none; padding: 0; margin: 0; }
-.plain li { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.plain li:first-child { border-top: 1px solid var(--line); }
-.plain b { font-weight: 600; }
-
-details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+/* faq, final */
+details { border-bottom: 1px solid var(--line); padding: 20px 0; }
 details:first-of-type { border-top: 1px solid var(--line); margin-top: 40px; }
 summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; font-family: var(--sans); font-weight: 400; color: var(--teal); font-size: 1.5rem; line-height: 1; }
 details[open] summary::after { content: "\2212"; }
 details p { color: var(--muted); margin-top: 12px; max-width: 62ch; }
-
-.final { text-align: left; }
-.final h2 { max-width: 16ch; }
-.final .btn { margin-top: 30px; }
-footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+.faqwrap { max-width: 800px; margin: 0 auto; }
+.final { background: var(--band); color: var(--band-ink); text-align: center; padding: 96px 0; }
+.final .logo { margin: 0 auto 26px; }
+.final h2 { max-width: 14ch; margin: 0 auto; }
+.final p { color: var(--band-muted); margin: 18px auto 0; max-width: 46ch; }
+.final .cta { margin-top: 32px; }
+.final .pill.line { color: var(--band-ink); border-color: var(--band-muted); }
+.final .pill.line:hover { background: var(--band-ink); color: var(--band); }
+footer { padding: 26px 0 44px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 footer a { color: var(--ink); }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="112" fill="var(--logo-bg)"/>
+    <path d="M172 372 V252 a84 84 0 0 1 168 0 V372" fill="none" stroke="var(--logo-fg)" stroke-width="46"/>
+    <circle cx="256" cy="296" r="36" fill="#F0A92A"/>
+  </symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="bar">
-    <a class="brand" href="#top"><i aria-hidden="true"></i>Nuur</a>
+    <a class="brand" href="#top" aria-label="Nuur home"><svg class="logo" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
     <nav aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#free">Features</a>
-      <a href="#premium">Premium</a>
-      <a href="#books">Books</a>
-      <a href="#privacy">Privacy</a>
+      <a href="#demo">See it work</a>
+      <a href="#features">Features</a>
+      <a href="#plans">Free and premium</a>
       <a href="#faq">Questions</a>
     </nav>
+    <a class="pill sm" href="https://t.me/NuurGrowthBot">Open in Telegram</a>
+    <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </header>
 </div>
 
 <main id="main">
   <div class="wrap hero" id="top">
-    <div>
-      <h1>A minute a day to grow.</h1>
-      <p class="lead">Nuur is a daily companion on Telegram for people who want to grow. Name one priority, rate your mood and keep a streak.</p>
-      <div class="cta">
-        <a class="btn" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
-        <a class="link" href="#how">See how a day works</a>
-      </div>
-      <p class="fine">Free to start. It lives inside Telegram, so there is nothing else to set up.</p>
+    <h1><span>A minute a day</span><span class="acc">to grow.</span></h1>
+    <p class="lead">Nuur is a daily companion on Telegram. <b>Name one priority.</b> <b>Rate your mood.</b> <b>Keep your streak.</b></p>
+    <div class="cta">
+      <a class="pill" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
+      <a class="pill line" href="#demo">See it work</a>
     </div>
-    <div class="stage" aria-label="Example of a daily check-in in Telegram">
-      <div class="sun" aria-hidden="true"></div>
-      <div class="phone">
-        <div class="phone-top"><i aria-hidden="true"></i><div><b>Nuur</b><span>bot</span></div></div>
+    <p class="fine">Free to start. It lives inside Telegram, so there is nothing else to set up.</p>
+  </div>
+
+  <div class="wrap" id="demo">
+    <div class="tabs" role="tablist" aria-label="What Nuur does">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-checkin" id="t-checkin" type="button">Check-in</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-streak" id="t-streak" type="button" tabindex="-1">Streak</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-prayer" id="t-prayer" type="button" tabindex="-1">Prayer times</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-book" id="t-book" type="button" tabindex="-1">Monthly book</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-circle" id="t-circle" type="button" tabindex="-1">Circle</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-mentor" id="t-mentor" type="button" tabindex="-1">Mentors</button>
+    </div>
+    <div class="stage">
+      <div class="sunbg" aria-hidden="true"></div>
+
+      <div class="phone play" role="tabpanel" id="p-checkin" aria-labelledby="t-checkin">
+        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
         <div class="chat">
           <div class="m" style="--i:0"><p>Time for today's check-in, Amina.</p><p>Today's prompt: Write down three things that went right yesterday.</p><div class="keys"><span>Check in</span></div></div>
           <div class="m me" style="--i:1"><p>Check in</p></div>
@@ -191,102 +249,216 @@ footer a { color: var(--ink); }
           <div class="m" style="--i:5"><p>Saved. Today's priority: Revise yesterday's page after fajr</p><p>Streak: 12 days.</p></div>
         </div>
       </div>
+
+      <div class="phone" role="tabpanel" id="p-streak" aria-labelledby="t-streak" hidden>
+        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+        <div class="chat">
+          <div class="m" style="--i:0"><p>Saved. Today's priority: Finish chapter 4 notes</p><p>Streak: 12 days.</p><p>Yesterday was missed, so I used your streak freeze for this month. Your streak is safe.</p><p>I will remind you at 06:30 tomorrow.</p></div>
+          <div class="m me" style="--i:1"><p>/progress</p></div>
+          <div class="m" style="--i:2"><p>Streak: 12 days<br>Longest: 12 days<br>Total check-ins: 31<br>Last 7 days: ● ● ● ◐ ● ● ●<br>Streak freeze: used this month</p></div>
+        </div>
+      </div>
+
+      <div class="phone" role="tabpanel" id="p-prayer" aria-labelledby="t-prayer" hidden>
+        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+        <div class="chat">
+          <div class="m me" style="--i:0"><p>/prayer</p></div>
+          <div class="m" style="--i:1"><p>Which prayer should I remind you after?</p><div class="keys"><span class="on">Fajr</span><span>Dhuhr</span><span>Asr</span></div><div class="keys"><span>Maghrib</span><span>Isha</span></div><div class="keys"><span>Use my fixed time</span></div></div>
+          <div class="m me" style="--i:2"><p>Fajr</p></div>
+          <div class="m" style="--i:3"><p>Saved. Today's priority: Memorise one page</p><p>Streak: 12 days.</p><p>I will remind you after Fajr tomorrow.</p></div>
+        </div>
+      </div>
+
+      <div class="phone" role="tabpanel" id="p-book" aria-labelledby="t-book" hidden>
+        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+        <div class="chat">
+          <div class="m me" style="--i:0"><p>/books</p></div>
+          <div class="m" style="--i:1"><p>Your book for December (Faith and character):</p><p><b>Don't Be Sad</b> by ʿĀʾiḍ al-Qarnī<br>Perspective and patience in hardship.</p><p>A new suggestion arrives on the 1st of each month. /books to change your phase.</p><div class="keys col"><span>Join the book club</span></div><div class="keys"><span>Change phase</span><span>Stop suggestions</span></div></div>
+        </div>
+      </div>
+
+      <div class="phone" role="tabpanel" id="p-circle" aria-labelledby="t-circle" hidden>
+        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+        <div class="chat">
+          <div class="m me" style="--i:0"><p>/circle</p></div>
+          <div class="m" style="--i:1"><p>"Fajr Fighters" (3 of 5):</p><p>Amina (you): checked in today, streak 12 days, 6/7 this week<br><br>Yusuf: checked in today, streak 9 days, 7/7 this week<br><br>Hauwa: not yet today, streak 4 days, 5/7 this week</p><div class="keys"><span>Leave circle</span></div></div>
+        </div>
+      </div>
+
+      <div class="phone" role="tabpanel" id="p-mentor" aria-labelledby="t-mentor" hidden>
+        <div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+        <div class="chat">
+          <div class="m me" style="--i:0"><p>/ask</p></div>
+          <div class="m" style="--i:1"><p>What is your question about?</p><div class="keys col"><span class="on">Faith and habits</span><span>Study</span><span>Business and career</span><span>Marriage and family</span><span>Something else</span></div></div>
+        </div>
+      </div>
+
+      <noscript><p class="caption">Turn on JavaScript to switch between the examples.</p></noscript>
     </div>
+    <p class="caption" id="caption" aria-live="polite"><b>Check in once a day.</b> Say how you feel, name one priority, and Nuur adds the day to your streak.</p>
   </div>
 
-  <section id="how">
+  <section id="features">
     <div class="wrap">
-      <h2>How a day works</h2>
-      <p class="lead" style="margin-top:16px">Three small steps, about a minute in all.</p>
-      <ol class="steps">
-        <li><h3>Nuur reminds you</h3><p>At the time you choose, or about ten minutes after a prayer you pick. Each reminder comes with a prompt for the day.</p></li>
-        <li><h3>You check in</h3><p>Say whether you did yesterday's priority, rate your mood from 1 to 5, and write one priority for today.</p></li>
-        <li><h3>Your streak grows</h3><p>Every day adds to it. On Friday evening you get a short review of your week.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="free" style="padding-top:0">
-    <div class="wrap">
-      <p class="eyebrow-free">Free for everyone</p>
-      <h2>Made to be kept up, not just started.</h2>
-      <ul class="rows">
-        <li><b>Daily check-in</b><span>One priority and your mood, saved to your own record. Send /progress any time to see your streak, your longest streak and your last seven days.</span></li>
-        <li><b>Streak freeze</b><span>One missed day a month is covered once your streak has reached three days, so a single bad day does not erase your effort.</span></li>
-        <li><b>Prayer-time reminders</b><span>Share your location, rounded to about 10 km, and choose a prayer. The times are calculated, so your masjid timetable stays the final word.</span></li>
-        <li><b>Gentle comebacks</b><span>If you go quiet for a few days, Nuur writes to help you restart. It never scolds.</span></li>
-        <li><b>Goals</b><span>Keep up to three active goals, each with an optional deadline.</span></li>
-        <li><b>Weekly review</b><span>A short look back every Friday evening. Switch it off with /weekly.</span></li>
-        <li><b>A book a month</b><span>One suggestion each month, chosen for the phase of growth you are in.</span></li>
-        <li><b>Invite friends</b><span>Your personal link brings a friend in, and you are thanked when they finish setup.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="premium" class="band">
-    <div class="wrap">
-      <p class="eyebrow-free">Premium</p>
-      <h2>Growth is easier with people.</h2>
-      <p class="lead" style="margin-top:16px">Try premium free for seven days with <code>/trial</code>, then see how to join with <code>/premium</code>.</p>
-      <ul class="rows">
-        <li><b>Accountability partner</b><span>Pair with one other premium member. You are told when each other checks in, and your partner sees whether you checked in and your streak, never what you wrote.</span></li>
-        <li><b>Circles</b><span>Start a named circle of up to five people and share a one-tap invite link. Everyone sees who has checked in today and each other's streaks.</span></li>
-        <li><b>Real mentors</b><span>Ask a question on faith, study, business, marriage or another topic, and a person answers you, not a machine.</span></li>
-        <li><b>Monthly one-to-one sessions</b><span>Request a session with a mentor. Your contact details go only to the mentor who accepts.</span></li>
-        <li><b>Challenges</b><span>Join a challenge and see the leaderboard with your own rank.</span></li>
-        <li><b>Weekly pattern note</b><span>A short note on what your check-ins show. It is written with the help of an AI service, and you can switch it off at any time.</span></li>
-        <li><b>Programmes, habits and reports</b><span>Thirty-day programmes, a daily habit tracker and a report on your month so far.</span></li>
-      </ul>
-      <a class="btn gold" href="https://t.me/NuurGrowthBot">Start free in Telegram</a>
-    </div>
-  </section>
-
-  <section id="books">
-    <div class="wrap">
-      <h2>One book a month, for where you are.</h2>
-      <p class="lead" style="margin-top:16px">Send /books, choose your phase, and get this month's pick at once. A new one arrives on the 1st of every month.</p>
-      <div class="phases">
-        <div><b>Starting out</b><span>Building the habit of showing up.</span></div>
-        <div><b>Building discipline</b><span>Staying consistent when motivation fades.</span></div>
-        <div><b>Faith and character</b><span>Deepening your heart and your conduct.</span></div>
-        <div><b>Leading and earning</b><span>Work, money, people and building things.</span></div>
+      <div class="sechead">
+        <h2>Made to be kept up, not just started.</h2>
+        <p class="lead">Six things Nuur does to bring you back tomorrow.</p>
       </div>
-      <p class="books-foot"><a class="link" href="https://t.me/+VasQth0oOow0NTY0">Join the book club channel</a> to see each month's picks and search for any title.</p>
+
+      <article class="feature">
+        <div class="ftext">
+          <div class="num">01</div>
+          <h3>One priority, one mood, one minute</h3>
+          <p>Every day you name the one thing that matters and rate how you feel. Nuur keeps the record, counts your streak, and sends a short review of your week every Friday evening.</p>
+          <ul class="chips"><li>Daily check-in</li><li>Streak freeze</li><li>Gentle comebacks</li><li>Friday review</li></ul>
+        </div>
+        <div class="visual" role="img" aria-label="A week of check-ins with a streak of 12 days, one day covered by a streak freeze">
+          <div class="big">12<small>day streak</small></div>
+          <div class="week" aria-hidden="true">
+            <div><i></i>Mon</div><div><i></i>Tue</div><div><i></i>Wed</div><div><i class="fz"></i>Thu</div><div><i></i>Fri</div><div><i></i>Sat</div><div><i></i>Sun</div>
+          </div>
+          <p class="note">One missed day a month is covered once your streak has reached three days.</p>
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <div class="ftext">
+          <div class="num">02</div>
+          <h3>A reminder that follows your prayer</h3>
+          <p>Share your location once, choose a prayer, and Nuur reminds you about ten minutes after it. Prefer a fixed time? Keep that instead.</p>
+          <ul class="chips"><li>Fajr to Isha</li><li>Location rounded to 10 km</li><li>Calculated times</li></ul>
+        </div>
+        <div class="visual">
+          <div class="pr" aria-hidden="true"><span class="on">Fajr</span><span>Dhuhr</span><span>Asr</span><span>Maghrib</span><span>Isha</span></div>
+          <p class="note">The times are calculated, so your masjid timetable stays the final word.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="ftext">
+          <div class="num">03</div>
+          <h3>A book a month, for where you are</h3>
+          <p>Choose the phase you are in and get one book a month, with a new pick on the 1st. Our book club channel posts every month's titles, so you can search for any of them.</p>
+          <ul class="chips"><li>Four phases</li><li>New pick on the 1st</li><li>Book club channel</li></ul>
+          <p style="margin-top:20px"><a class="pill sm line" href="https://t.me/+VasQth0oOow0NTY0">Join the book club</a></p>
+        </div>
+        <div class="visual">
+          <div class="ph" aria-hidden="true">
+            <div><b>Starting out</b><span>Building the habit of showing up</span></div>
+            <div><b>Building discipline</b><span>Staying consistent when motivation fades</span></div>
+            <div class="on"><b>Faith and character</b><span>Deepening your heart and conduct</span></div>
+            <div><b>Leading and earning</b><span>Work, money, people and building</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <div class="ftext">
+          <div class="num">04</div>
+          <h3>Grow with people who will notice</h3>
+          <p>Pair with an accountability partner, or start a named circle of up to five and share a one-tap invite link. Everyone can see who has checked in today, and nobody sees what you wrote.</p>
+          <ul class="chips"><li>Partner</li><li>Circles of up to 5</li><li>Challenges and leaderboard</li></ul>
+        </div>
+        <div class="visual">
+          <p class="note">Fajr Fighters, 3 of 5</p>
+          <div class="rowsm" aria-hidden="true">
+            <div><i class="ok"></i>Amina (you)<span>checked in today</span></div>
+            <div><i class="ok"></i>Yusuf<span>checked in today</span></div>
+            <div><i></i>Hauwa<span>not yet today</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature">
+        <div class="ftext">
+          <div class="num">05</div>
+          <h3>Real mentors, not another chatbot</h3>
+          <p>Ask a question and a person answers you. Request a monthly one-to-one session when you need more. Your contact details go only to the mentor who accepts.</p>
+          <ul class="chips"><li>Faith and habits</li><li>Study</li><li>Business and career</li><li>Marriage and family</li></ul>
+        </div>
+        <div class="visual">
+          <div class="pr" aria-hidden="true"><span class="on">Faith and habits</span><span>Study</span><span>Business and career</span><span>Marriage and family</span><span>Something else</span></div>
+          <p class="note">A person answers, and the mentor sees your first name and what you type to them.</p>
+        </div>
+      </article>
+
+      <article class="feature flip">
+        <div class="ftext">
+          <div class="num">06</div>
+          <h3>Private, and clear about it</h3>
+          <p>Nuur is an automated assistant, not a person. Take your record with you with /export, or erase everything with /delete. Premium's weekly pattern note is written with an AI service, and you can switch it off at any time.</p>
+          <ul class="chips"><li>/export</li><li>/delete</li><li>/insights</li></ul>
+        </div>
+        <div class="visual">
+          <div class="ph" aria-hidden="true">
+            <div><b>Partner or circle</b><span>whether you checked in, and your streak</span></div>
+            <div><b>Mentor</b><span>your first name and what you type</span></div>
+            <div><b>Pattern note</b><span>sent to an AI service, optional</span></div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-  <section id="privacy" style="padding-top:0">
-    <div class="wrap two">
-      <div>
-        <h2>What stays private, and what does not.</h2>
-        <p class="lead" style="margin-top:16px">Nuur is an automated assistant, not a person. Here is exactly who can see what.</p>
+  <section id="plans" style="padding-top:0">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>Free to start. Premium when you want people.</h2>
+        <p class="lead">Try premium free for seven days with /trial, then see how to join with /premium in the bot.</p>
       </div>
-      <ul class="plain">
-        <li><b>Your check-ins</b> stay in your own record. Send /export to get them as text, or /delete to erase everything.</li>
-        <li><b>A partner or circle</b> sees whether you checked in today and your streak. They never see what you wrote.</li>
-        <li><b>A mentor</b> sees your first name and what you type to them. Your contact details go only to the mentor who accepts your session.</li>
-        <li><b>The weekly pattern note</b> is written with an AI service, so that week's moods and priorities are sent to it. Send /insights to switch it off.</li>
-      </ul>
+      <div class="compare">
+        <div class="col">
+          <h3>Free</h3>
+          <p class="sub">Everything you need to build the habit.</p>
+          <ul>
+            <li>Daily check-in with streaks and progress</li>
+            <li>Streak freeze and gentle comebacks</li>
+            <li>Prayer-time reminders</li>
+            <li>Goals, up to three active</li>
+            <li>Friday weekly review</li>
+            <li>A book a month and the book club</li>
+            <li>Invite links for your friends</li>
+          </ul>
+        </div>
+        <div class="col pro">
+          <h3>Premium</h3>
+          <p class="sub">Growth is easier with people.</p>
+          <ul>
+            <li>Accountability partner</li>
+            <li>Named circles of up to five</li>
+            <li>Real mentors and monthly one-to-one sessions</li>
+            <li>Challenges with a leaderboard</li>
+            <li>Weekly pattern note, which you can switch off</li>
+            <li>Thirty-day programmes, habits and monthly reports</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="faq" style="padding-top:0">
-    <div class="wrap">
-      <h2>Questions</h2>
+    <div class="wrap faqwrap">
+      <h2 style="text-align:center">Questions</h2>
       <details><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note. Send /trial in the bot for seven days free, or /premium to see how to join.</p></details>
       <details><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details>
       <details><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details>
+      <details><summary>Who can see my check-ins?</summary><p>They stay in your own record. A partner or circle sees whether you checked in today and your streak, and never what you wrote. A mentor sees your first name and what you type to them. Send /export to get your check-ins as text, or /delete to erase everything.</p></details>
       <details><summary>Can I get reminders at prayer times?</summary><p>Yes. Send /prayer, share your location, and choose a prayer. Nuur reminds you about ten minutes after it. The times are calculated, so keep your masjid timetable as the final word.</p></details>
-      <details><summary>Where do I find the full list of commands?</summary><p>Send /guide in the bot for a short tour, or /help for every command.</p></details>
+      <details><summary>Where do I find every command?</summary><p>Send /guide in the bot for a short tour, or /help for every command.</p></details>
     </div>
   </section>
 
-  <section class="final" style="padding-top:0">
+  <div class="final">
     <div class="wrap">
+      <svg class="logo" width="72" height="72" aria-hidden="true"><use href="#logo"/></svg>
       <h2>Begin with one priority today.</h2>
-      <a class="btn" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
+      <p>Open the bot, send /start, and do your first check-in in a minute.</p>
+      <div class="cta">
+        <a class="pill gold" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
+        <a class="pill line" href="https://t.me/+VasQth0oOow0NTY0">Join the book club</a>
+      </div>
     </div>
-  </section>
+  </div>
 </main>
 
 <div class="wrap">
@@ -295,5 +467,59 @@ footer a { color: var(--ink); }
     <span><a href="https://kaatibyusuf.com">kaatibyusuf.com</a></span>
   </footer>
 </div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var captions = {
+    checkin: '<b>Check in once a day.</b> Say how you feel, name one priority, and Nuur adds the day to your streak.',
+    streak: '<b>See your streak any time.</b> A streak freeze covers one missed day a month once your streak has reached three days.',
+    prayer: '<b>Get reminded after a prayer.</b> Choose Fajr, Dhuhr, Asr, Maghrib or Isha, or keep a fixed time.',
+    book: '<b>One book a month.</b> Pick your phase, and a new suggestion arrives on the 1st.',
+    circle: '<b>Grow with a circle.</b> See who has checked in today and cheer each other on. Premium.',
+    mentor: '<b>Ask a real mentor.</b> Choose a topic, type your question, and a person answers. Premium.'
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var cap = document.getElementById('caption');
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      if (on) { p.hidden = false; p.classList.remove('play'); void p.offsetWidth; p.classList.add('play'); }
+      else { p.hidden = true; p.classList.remove('play'); }
+    });
+    cap.innerHTML = captions[tab.id.replace('t-', '')];
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t, false); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i + tabs.length - 1) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); show(tabs[j], true); }
+    });
+  });
+
+  var btn = document.getElementById('theme');
+  function dark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label() { btn.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); }
+  try { var saved = localStorage.getItem('nuur-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = dark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nuur-theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
 </body>
 </html>

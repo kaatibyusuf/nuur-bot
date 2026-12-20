@@ -95,4 +95,4 @@ Every book message carries a "Join the book club" button to https://t.me/+VasQth
 
 ## Website
 
-`public/index.html` is the Nuur landing page: one static file, flat colours, light and dark modes, no scripts and no external fonts. Vercel serves everything in `public/` at the root of your Nuur domain, next to the `/api` routes, so it goes live with the next push. Edit the text in the file directly. The bot and book club links are near the top and bottom.
+`public/index.html` is the Nuur landing page: one static file with a tabbed demo of the bot, six numbered features, free and premium, and a FAQ. It uses flat colours, a light and dark theme (with a toggle), a few lines of script for the tabs and the toggle, and no external fonts. The logo files are `public/logo.svg`, `favicon.svg`, `logo-512.png` (use this one as the bot's profile picture in BotFather with `/setuserpic`) and `apple-touch-icon.png`. Vercel serves everything in `public/` at the root of your Nuur domain, next to the `/api` routes, so it goes live with the next push. Edit the text in the file directly. The bot and book club links are near the top and bottom.
