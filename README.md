@@ -122,3 +122,52 @@ Run sql/stage14.sql first (it includes the stage 13 niyyah column). All are off 
 - Every Monday between 08:00 and 12:00 Lagos time, the admin (`ADMIN_CHAT_ID`) receives a snapshot: finished check-ins, members who checked in, members with 3 or more check-ins (each compared with the week before), new members, invite joins, premium, trials and codes. Logic is in `lib/snapshot.js`. Run `sql/stage15.sql` once first (adds `users.last_snapshot`); without it the snapshot is skipped and nothing else breaks.
 - Milestone cards (7, 30, 100, 365 days) now include the member's invite link.
 - Premium price shown in `/premium` and on the plans page: 5,000 Naira a month, first 7 days free.
+
+## Stage 16: evening close-out, reading log, invite rewards, rest days
+Run `sql/stage16.sql` in Supabase BEFORE deploying. Code is in `lib/growth.js` and `lib/insight.js`.
+- **Evening close-out (free, on by default).** Between 20:00 and 22:00 local time, members who checked in that day are asked "Did you do today's priority?" (Done, Partly, Not today). The answer is stored on the check-in (`checkins.closeout`). The next morning the "yesterday" question is skipped when it was already answered. The Friday review gains "Evening close-out: you finished 5 of 7 priorities". `/closeout` turns it off or on. To make it opt-in instead, change `closeoutOn` in `lib/growth.js` to `u.closeout === true`.
+- **Reading log (free).** `/pages` shows today's pages, the month's total and a reading streak, tied to the monthly book. `/pages 12` or the +5, +10, +20 buttons add pages. Only the last 62 days are kept.
+- **Invite reward.** When a person who joined through an invite link checks in 3 days in a row, both they and the inviter get a bonus streak freeze (maximum 3 held). A bonus freeze is used only after the monthly freeze is spent. `/progress` and `/invite` show the totals.
+- **Rest day (free).** `/rest` keeps the streak for today with a reason (Rest day, Sick, Travelling), 2 a month, and stops that day's reminder. It is stored as a frozen day, so `/progress` shows it as a half circle.
+- **Milestone cards** at 7, 30, 100 and 365 days already existed (`/cards`, `public/card.html`).
+- **Premium monthly report** now adds the best and hardest day for finishing priorities, the best mood day, and a week-by-week completion trend. These appear once there is enough data.
+
+## Stage 17: share card, focus, journal, Qur'an log, CSV, retention
+Run `sql/stage17.sql` in Supabase BEFORE deploying. Code is in `lib/stage17.js`. This stage adds one dependency, `@resvg/resvg-js`, and the Lexend fonts in `lib/fonts/` (`vercel.json` includes them in the webhook function). Run `npm install` once locally.
+- `/share` sends the member's streak as a PNG with their invite link in the caption.
+- `/focus TEXT` sets one theme for the week. It shows when they check in and in the Friday review, and expires on Sunday night.
+- `/closeouttime 21:00` moves the evening question (any time 16:00 to 22:00, two-hour window). `/closeouttime reset` returns to 20:00.
+- `/journal TEXT` saves a private note (last 60 kept). `/journal` shows the last 5, `/journal clear` erases them, and `/export` includes them.
+- `/quran N` logs Qur'an pages with buttons, month total and a streak, separate from `/pages`.
+- `/exportcsv` sends the check-ins as a CSV file for Excel or Sheets.
+- `/retention` (admin only): day-1 and day-7 return rates for members whose first check-in was in the last 30 days, and how many checked in only once.
+
+## Stage 18: habits that come to the member
+Run `sql/stage18.sql` in Supabase BEFORE deploying. Code is in `lib/habitnudge.js`. Premium only, like the habit tracker.
+- The daily reminder lists the member's habits with a one-tap "Done" button each, so no command is needed. Callback prefix `hb:`.
+- **Second nudge:** if a habit is still open 4 hours after the reminder (and before the evening close-out), one short message with the open habits as buttons. Once a day.
+- **Evening round:** 30 minutes after the close-out window opens, "Which habits did you do today?" with the open habits as buttons. Once a day.
+- `/habitnudge` turns the nudge and the evening round off. The buttons in the daily reminder stay.
+- `/habittime 21:30` sends habits as their own message at that time (two-hour window) and removes them from the daily reminder. `/habittime reset` undoes it.
+- **Log yesterday:** a button on every habit message. It lists yesterday's open habits so a forgotten day can be filled in. Only yesterday can be logged.
+- Quiet hours (`/quiet`) apply to all of it. New claimed fields: `last_habit`, `last_habit_nudge`, `last_habit_eve`.
+
+## Stage 19: pause, edit, khatm, adhkar, smart time, languages
+Run `sql/stage19.sql` in Supabase BEFORE deploying (needs stages 17 and 18 first). Code is in `lib/stage19.js` and `lib/i18n.js`, with the translated prompts in `lib/prompts_i18n.js`.
+- `/pause N` (1 to 30 days): streak held (the dates count like freezes), reminders and nudges stop, one welcome-back line in the first reminder after it ends. `/pause off` ends it early.
+- `/edit`: fix today's priority or mood. `/edit new text` replaces the priority directly.
+- Friday review lists each habit as "Read 10 pages: 5 of 7" (Premium).
+- `/khatm 30`, `/khatm 30 2027-02-08`, `/khatm ramadan` (30 days from 8 Feb 2027, which is an expected date and depends on the moon): counts pages from `/quran`, shows ahead/behind. 5 to 60 days, because the Qur'an log keeps 62 days.
+- `/adhkar on|off|morning T|evening T`: one nudge each, one-tap Done, streak.
+- Smart time: after 7 check-ins, if the median check-in time is 2 hours or more from the reminder, the bot offers one tap to move it. Asked at most once a month.
+- `/language`: Hausa, Yorùbá, Pidgin for the daily prompt, mood and priority questions, saved message, evening question and the Check in button. Everything else stays English. The translations are first drafts: have native speakers review `lib/i18n.js` and `lib/prompts_i18n.js` before announcing.
+
+## Stage 20: Premium upgrades
+Run `sql/stage20.sql` in Supabase BEFORE deploying (needs stages 17 to 19). Code is in `lib/stage20.js`. New dependency: `pdfkit` (run `npm install`; `vercel.json` includes its files in the webhook function).
+- Streak insurance: Premium has 4 streak freezes a month (free keeps 1) and `/pause` up to 60 days (free 30).
+- `/wrapped` (month) and `/wrapped year`: shareable PNG card. `/yearreview`: PDF. `/exporthabits`: CSV of habit logs.
+- `/habitstats`: 28-day grid, best day and mood link for each habit. `/journal search word` and `/journal summary`. `/reflect`: Sunday reflection question (opt in).
+- `/coach`: a weekly step per goal with a Sunday yes/no question. `/reminders add 13:00 text`: up to 3 extra reminders.
+- `/nudge` (partner, once a day) and `/circleboard` (month's check-ins in your circle).
+- `/template add text` and `/repeat`: one-tap priorities when the bot asks for yours.
+- Mentor group Q&A needs no code: announce it to Premium with the admin broadcast tool.
