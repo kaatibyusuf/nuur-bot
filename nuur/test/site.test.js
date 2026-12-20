@@ -66,6 +66,8 @@ test('the FAQ and features pages share the header and footer, and every internal
     assert.match(t, /src="\/site\.js"/, name);
     assert.match(t, /href="https:\/\/t\.me\/NuurGrowthBot"/, name);
     assert.doesNotMatch(t, /service_role|SUPABASE|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i, name);
+    assert.match(t, /id="menu"/, name);
+    assert.match(t, /linkedin/, name);
     for (const m of t.matchAll(/href="\/([\w-]*)(?:#[\w-]*)?"/g)) {
       const f = m[1] === '' ? 'index.html' : m[1] + '.html';
       assert.ok(pages[f] || readFileSync(new URL('../public/' + f, import.meta.url)), name + ' links to /' + m[1]);

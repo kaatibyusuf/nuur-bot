@@ -33,11 +33,21 @@
       <a href="/#plans">Free and premium</a>
       <a href="/faqs">Questions</a>
     </nav>
-    <a class="pill sm" href="https://t.me/NuurGrowthBot">Open in Telegram</a>
+    <a class="pill sm" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
+    <button class="menu" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="o" d="M4 7h16M4 12h16M4 17h16"/><path class="c" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
   </header>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <a href="/#demo">See it work</a>
+    <a href="/features">Features</a>
+    <a href="/#plans">Free and premium</a>
+    <a href="/faqs">Questions</a>
+    <a class="pill" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
+  </nav>
 </div>
 
 <main id="main">
@@ -45,7 +55,7 @@
     <h1><span>A minute a day</span><span class="acc">to grow.</span></h1>
     <p class="lead">Nuur is a daily companion on Telegram. <b>Name one priority.</b> <b>Rate your mood.</b> <b>Keep your streak.</b></p>
     <div class="cta">
-      <a class="pill" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
+      <a class="pill" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
       <a class="pill line" href="#demo">See it work</a>
     </div>
     <p class="fine">Free to start. It lives inside Telegram, so there is nothing else to set up.</p>
@@ -166,7 +176,6 @@
           <h3>A book a month, for where you are</h3>
           <p>Choose the phase you are in and get one book a month, with a new pick on the 1st. Our book club channel posts every month's titles, so you can search for any of them.</p>
           <ul class="chips"><li>Four phases</li><li>New pick on the 1st</li><li>Book club channel</li></ul>
-          <p style="margin-top:20px"><a class="pill sm line" href="https://t.me/+VasQth0oOow0NTY0">Join the book club</a></p>
         </div>
         <div class="visual">
           <div class="ph" aria-hidden="true">
@@ -296,15 +305,13 @@
       <h2>Begin with one priority today.</h2>
       <p>Open the bot, send /start, and do your first check-in in a minute.</p>
       <div class="cta">
-        <a class="pill gold" href="https://t.me/NuurGrowthBot">Open Nuur on Telegram</a>
-        <a class="pill line" href="https://t.me/+VasQth0oOow0NTY0">Join the book club</a>
+        <a class="pill gold" href="https://t.me/NuurGrowthBot">Try Nuur now</a>
       </div>
     </div>
   </div>
 </main>
 
 <footer class="site-foot">
-  <svg class="foot-art" viewBox="0 0 512 512" aria-hidden="true"><path d="M110 470 V240 a146 146 0 0 1 292 0 V470" fill="none" stroke="var(--band-line)" stroke-width="40"/><circle cx="256" cy="330" r="62" fill="var(--band-line)"/></svg>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -327,8 +334,16 @@
         <li><a href="https://t.me/NuurGrowthBot">Send /guide in the bot</a></li>
       </ul></div>
     </div>
-    <div class="foot-base"><span>&copy; 2026 Nuur. All rights reserved.</span><span>Built for One Growth by <a href="https://kaatibyusuf.com">Kaatib Yusuf</a>.</span></div>
+    <div class="foot-base">
+      <span>&copy; 2026 Nuur. All rights reserved.</span>
+      <ul class="social">
+        <li><a href="#" data-placeholder="instagram" aria-label="Nuur on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+        <li><a href="#" data-placeholder="x" aria-label="Nuur on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>X (Twitter)</a></li>
+        <li><a href="#" data-placeholder="linkedin" aria-label="Nuur on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.5 1-2 2.2-2s1.8.8 1.8 2v3"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
   </div>
+  <div class="foot-word" aria-hidden="true">Nuur</div>
 </footer>
 <script src="/site.js"></script>
 <script>
