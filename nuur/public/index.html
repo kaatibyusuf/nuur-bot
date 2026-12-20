@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className += ' js';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuur: a minute a day to grow</title>
 <meta name="description" content="Nuur is a daily growth companion on Telegram. Name one priority, rate your mood and keep a streak, with prayer-time reminders, a monthly book, partners, circles and real mentors.">
@@ -155,23 +156,49 @@ section { padding: 96px 0; }
 .rowsm i.ok { background: var(--teal); }
 .rowsm span { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
-/* free vs premium */
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
-.col { border: 1px solid var(--line); border-radius: 28px; padding: 34px; background: var(--panel); }
-.col.pro { background: var(--band); color: var(--band-ink); border-color: var(--band); }
-.col h3 { font-size: 1.7rem; margin-bottom: 6px; }
-.col .sub { color: var(--muted); }
-.col.pro .sub { color: var(--band-muted); }
-.col ul { list-style: none; padding: 0; margin: 22px 0 0; }
-.col li { padding: 11px 0 11px 28px; border-top: 1px solid var(--line); position: relative; }
-.col.pro li { border-color: var(--band-line); }
-.col li::before { content: ""; position: absolute; left: 0; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); }
-.col.pro li::before { background: var(--sun); }
-.col code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .9em; }
-@media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
+/* plans */
+.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 28px; padding: 36px; background: var(--panel); }
+.plan.pro { background: var(--band); color: var(--band-ink); border-color: var(--band); }
+.plan h3 { font-size: 2rem; }
+.plan .sub { color: var(--muted); margin-top: 6px; }
+.plan.pro .sub { color: var(--band-muted); }
+.badge { position: absolute; top: 28px; right: 28px; background: var(--sun); color: var(--sun-ink); font-weight: 700; font-size: .82rem; padding: 6px 14px; border-radius: 999px; }
+.feat { list-style: none; padding: 0; margin: 26px 0 30px; flex: 1; }
+.feat li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.plan.pro .feat li { border-color: var(--band-line); }
+.feat li:first-child { border-top: 0; }
+.feat svg { flex: none; width: 26px; height: 26px; margin-top: 1px; }
+.feat circle { fill: var(--tealbg); }
+.feat path { fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.plan.pro .feat circle { fill: var(--sun); }
+.plan.pro .feat path { stroke: var(--sun-ink); }
+.feat b { display: block; font-weight: 600; line-height: 1.35; }
+.feat span { display: block; color: var(--muted); font-size: .94rem; line-height: 1.45; margin-top: 2px; }
+.plan.pro .feat span { color: var(--band-muted); }
+.plan .pill { text-align: center; }
+.plan.pro .pill.line { color: var(--band-ink); border-color: var(--band-muted); }
+.plan-note { text-align: center; color: var(--muted); margin-top: 26px; font-size: .98rem; }
+.plan-note code, .lead code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .9em; }
+@media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+
+/* review */
+.review { max-width: 780px; margin: 44px auto 0; background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 44px 48px; position: relative; }
+.review::before { content: "\201C"; position: absolute; top: 8px; left: 26px; font-family: var(--serif); font-size: 6rem; line-height: 1; color: var(--sun); }
+.review blockquote { margin: 0; padding-top: 30px; }
+.review p { color: var(--muted); }
+.review p + p { margin-top: 16px; }
+.review p.first { font-family: var(--serif); font-size: 1.6rem; line-height: 1.25; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.review p.last { color: var(--ink); font-weight: 600; }
+.review figcaption { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-weight: 600; }
+.review figcaption i { width: 34px; height: 34px; border-radius: 50%; background: var(--tealbg); display: grid; place-items: center; font-style: normal; color: var(--teal); font-size: .95rem; }
+.review figcaption span { color: var(--muted); font-weight: 400; }
 
 /* faq, final */
 details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+.js details.rv { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; transition-delay: calc(var(--n, 0) * 90ms); }
+.js details.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js details.rv { opacity: 1; transform: none; transition: none; } }
 details:first-of-type { border-top: 1px solid var(--line); margin-top: 40px; }
 summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
 summary::-webkit-details-marker { display: none; }
@@ -188,6 +215,57 @@ details p { color: var(--muted); margin-top: 12px; max-width: 62ch; }
 .final .pill.line:hover { background: var(--band-ink); color: var(--band); }
 footer { padding: 26px 0 44px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 footer a { color: var(--ink); }
+/* phones */
+@media (max-width: 600px) {
+  body { font-size: 1rem; line-height: 1.6; }
+  .wrap { padding: 0 20px; }
+  header.bar { padding: 14px 0; }
+  .brand { font-size: 1.3rem; }
+  .hero { padding: 30px 0 36px; }
+  .hero h1 { font-size: 2.35rem; letter-spacing: -0.025em; }
+  .hero .lead { font-size: 1.02rem; margin-top: 18px; }
+  .cta { margin-top: 24px; gap: 10px; }
+  .pill { padding: 12px 22px; font-size: .96rem; }
+  .fine { font-size: .88rem; margin-top: 16px; }
+  h2 { font-size: 1.65rem; }
+  section { padding: 56px 0; }
+  .sechead .lead { font-size: .98rem; }
+  .tabs { gap: 8px; margin-bottom: 16px; }
+  .tab { padding: 8px 14px; font-size: .88rem; }
+  .stage { padding: 26px 10px 26px; border-radius: 24px; }
+  .sunbg { width: 220px; height: 220px; top: -70px; }
+  .phone { padding: 12px; border-radius: 26px; }
+  .chat { font-size: .84rem; min-height: 400px; }
+  .caption { font-size: .93rem; margin-top: 20px; }
+  .feature { padding: 30px 0; gap: 20px; }
+  .num { font-size: 1rem; margin-bottom: 8px; }
+  .ftext h3 { font-size: 1.4rem; }
+  .ftext p { font-size: .96rem; margin-top: 12px; }
+  .chips { gap: 6px; margin-top: 16px; }
+  .chips li { font-size: .8rem; padding: 4px 11px; }
+  .visual { padding: 20px; min-height: 0; border-radius: 22px; gap: 14px; }
+  .big { font-size: 2.4rem; }
+  .week i { width: 28px; height: 28px; }
+  .pr span { padding: 6px 14px; font-size: .9rem; }
+  .ph div { flex-direction: column; gap: 2px; font-size: .92rem; }
+  .ph span { text-align: left; }
+  .plans { margin-top: 32px; gap: 18px; }
+  .plan { padding: 26px 22px; border-radius: 24px; }
+  .plan h3 { font-size: 1.6rem; }
+  .badge { top: 22px; right: 20px; font-size: .76rem; }
+  .feat li { padding: 12px 0; gap: 12px; }
+  .feat span { font-size: .9rem; }
+  .plan-note { font-size: .92rem; }
+  .review { padding: 30px 22px 26px; border-radius: 24px; margin-top: 28px; }
+  .review::before { font-size: 4.4rem; left: 18px; top: 6px; }
+  .review blockquote { padding-top: 22px; }
+  .review p.first { font-size: 1.2rem; }
+  summary { font-size: 1.02rem; }
+  details p { font-size: .96rem; }
+  .final { padding: 60px 0; }
+  .final .logo { width: 60px; height: 60px; }
+  footer { font-size: .88rem; }
+}
 </style>
 </head>
 <body>
@@ -400,51 +478,71 @@ footer a { color: var(--ink); }
     </div>
   </section>
 
+  <section id="review" style="padding-top:0">
+    <div class="wrap">
+      <div class="sechead"><h2>In a member's words.</h2></div>
+      <figure class="review" style="margin-left:auto;margin-right:auto">
+        <blockquote>
+          <p class="first">I started using Nuur on Monday, and I’m so pleased with the experience.</p>
+          <p>It’s very easy to use, smooth, and quick. I like the fact that there are quick prompts to do the things I want. Also, the fact that I can learn while getting accountable tops it.</p>
+          <p>It’s really a nice initiative, and I’ll recommend it to anyone—especially the premium package.</p>
+          <p class="last">It’s totally worth it.</p>
+        </blockquote>
+        <figcaption><i aria-hidden="true">N</i><div>A Nuur member</div></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="plans" style="padding-top:0">
     <div class="wrap">
       <div class="sechead">
         <h2>Free to start. Premium when you want people.</h2>
-        <p class="lead">Try premium free for seven days with /trial, then see how to join with /premium in the bot.</p>
+        <p class="lead">Start with the free plan. Add premium when you want mentors, partners and circles.</p>
       </div>
-      <div class="compare">
-        <div class="col">
+      <div class="plans">
+        <article class="plan">
           <h3>Free</h3>
           <p class="sub">Everything you need to build the habit.</p>
-          <ul>
-            <li>Daily check-in with streaks and progress</li>
-            <li>Streak freeze and gentle comebacks</li>
-            <li>Prayer-time reminders</li>
-            <li>Goals, up to three active</li>
-            <li>Friday weekly review</li>
-            <li>A book a month and the book club</li>
-            <li>Invite links for your friends</li>
+          <ul class="feat">
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Daily check-in</b><span>One priority, your mood and a streak</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Streak freeze</b><span>Covers one missed day a month</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Prayer-time reminders</b><span>About ten minutes after the prayer you pick</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Goals</b><span>Up to three active, with optional deadlines</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Friday review</b><span>A short look back at your week</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>A book a month</b><span>One pick for your phase, plus the book club</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Invite links</b><span>Bring a friend, and you are thanked when they join</span></div></li>
           </ul>
-        </div>
-        <div class="col pro">
+          <a class="pill line" href="https://t.me/NuurGrowthBot">Start free</a>
+        </article>
+        <article class="plan pro">
+          <span class="badge">7 days free</span>
           <h3>Premium</h3>
-          <p class="sub">Growth is easier with people.</p>
-          <ul>
-            <li>Accountability partner</li>
-            <li>Named circles of up to five</li>
-            <li>Real mentors and monthly one-to-one sessions</li>
-            <li>Challenges with a leaderboard</li>
-            <li>Weekly pattern note, which you can switch off</li>
-            <li>Thirty-day programmes, habits and monthly reports</li>
+          <p class="sub">Everything in Free, plus people.</p>
+          <ul class="feat">
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Accountability partner</b><span>Pair with one person who sees your streak</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Circles</b><span>Named groups of up to five, joined by a link</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Real mentors</b><span>Ask about faith, study, business or marriage, and a person answers</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>One-to-one sessions</b><span>A monthly session with a mentor</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Challenges</b><span>A leaderboard with your own rank</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Weekly pattern note</b><span>An AI-assisted look at your week, optional</span></div></li>
+            <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13"/><path d="M7.5 13.5l3.7 3.7 7.3-7.6"/></svg><div><b>Programmes and habits</b><span>Thirty-day programmes, a habit tracker and a monthly report</span></div></li>
           </ul>
-        </div>
+          <a class="pill gold" href="https://t.me/NuurGrowthBot">Try premium free</a>
+        </article>
       </div>
+      <p class="plan-note">Send <code>/trial</code> in the bot to start your seven days, or <code>/premium</code> to see how to join.</p>
     </div>
   </section>
 
   <section id="faq" style="padding-top:0">
     <div class="wrap faqwrap">
       <h2 style="text-align:center">Questions</h2>
-      <details><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note. Send /trial in the bot for seven days free, or /premium to see how to join.</p></details>
-      <details><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details>
-      <details><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details>
-      <details><summary>Who can see my check-ins?</summary><p>They stay in your own record. A partner or circle sees whether you checked in today and your streak, and never what you wrote. A mentor sees your first name and what you type to them. Send /export to get your check-ins as text, or /delete to erase everything.</p></details>
-      <details><summary>Can I get reminders at prayer times?</summary><p>Yes. Send /prayer, share your location, and choose a prayer. Nuur reminds you about ten minutes after it. The times are calculated, so keep your masjid timetable as the final word.</p></details>
-      <details><summary>Where do I find every command?</summary><p>Send /guide in the bot for a short tour, or /help for every command.</p></details>
+      <details class="rv" style="--n:0"><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note. Send /trial in the bot for seven days free, or /premium to see how to join.</p></details>
+      <details class="rv" style="--n:1"><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details>
+      <details class="rv" style="--n:2"><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details>
+      <details class="rv" style="--n:3"><summary>Who can see my check-ins?</summary><p>They stay in your own record. A partner or circle sees whether you checked in today and your streak, and never what you wrote. A mentor sees your first name and what you type to them. Send /export to get your check-ins as text, or /delete to erase everything.</p></details>
+      <details class="rv" style="--n:4"><summary>Can I get reminders at prayer times?</summary><p>Yes. Send /prayer, share your location, and choose a prayer. Nuur reminds you about ten minutes after it. The times are calculated, so keep your masjid timetable as the final word.</p></details>
+      <details class="rv" style="--n:5"><summary>Where do I find every command?</summary><p>Send /guide in the bot for a short tour, or /help for every command.</p></details>
     </div>
   </section>
 
@@ -519,6 +617,13 @@ footer a { color: var(--ink); }
     try { localStorage.setItem('nuur-theme', next); } catch (e) {}
     label();
   });
+  var rv = document.querySelectorAll('details.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    rv.forEach(function (d) { io.observe(d); });
+  } else { rv.forEach(function (d) { d.classList.add('in'); }); }
 })();
 </script>
 </body>

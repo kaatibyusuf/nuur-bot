@@ -9,7 +9,8 @@ test('the landing page links to the bot and the book club, uses flat colours and
   assert.match(html, /href="https:\/\/t\.me\/\+VasQth0oOow0NTY0"/);
   assert.doesNotMatch(html, /gradient/i);
   assert.doesNotMatch(html, /service_role|SUPABASE|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i);
-  assert.doesNotMatch(html, /—/);
+  // the member's review is quoted word for word, so its dash is kept; everything else is ours
+  assert.doesNotMatch(html.replace(/<figure class="review"[^>]*>[\s\S]*?<\/figure>/, ''), /—/);
 });
 
 test('the landing page is accessible at the basics and its anchors all exist', () => {
@@ -37,4 +38,13 @@ test('the logo files exist, are flat, and the page uses them', () => {
 
 test('every demo tab has a matching panel', () => {
   for (const m of html.matchAll(/aria-controls="([\w-]+)"/g)) assert.ok(html.includes(`id="${m[1]}"`), m[1]);
+});
+
+test('the review is kept word for word and the FAQ reveals on scroll', () => {
+  assert.match(html, /I started using Nuur on Monday, and I’m so pleased with the experience\./);
+  assert.match(html, /especially the premium package\./);
+  assert.match(html, /It’s totally worth it\./);
+  assert.ok((html.match(/<details class="rv"/g) || []).length >= 5);
+  assert.match(html, /IntersectionObserver/);
+  assert.match(html, /@media \(max-width: 600px\)/);
 });
