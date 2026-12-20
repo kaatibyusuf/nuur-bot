@@ -1,0 +1,39 @@
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+  function dark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label() { if (btn) btn.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); }
+  try { var saved = localStorage.getItem('nuur-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  label();
+  if (btn) btn.addEventListener('click', function () {
+    var next = dark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('nuur-theme', next); } catch (e) {}
+    label();
+  });
+
+  function count(el) {
+    var to = parseInt(el.getAttribute('data-count'), 10), n = 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to; return; }
+    var t = setInterval(function () { n += 1; el.textContent = n; if (n >= to) clearInterval(t); }, 70);
+  }
+  var items = document.querySelectorAll('.rv, .rvx');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('in');
+        if (el.classList.contains('autoplay')) el.classList.add('play');
+        el.querySelectorAll('[data-count]').forEach(count);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.2 });
+    items.forEach(function (d) { io.observe(d); });
+  } else {
+    items.forEach(function (d) { d.classList.add('in'); if (d.classList.contains('autoplay')) d.classList.add('play'); });
+  }
+})();

@@ -7,266 +7,13 @@
 <title>Nuur: a minute a day to grow</title>
 <meta name="description" content="Nuur is a daily growth companion on Telegram. Name one priority, rate your mood and keep a streak, with prayer-time reminders, a monthly book, partners, circles and real mentors.">
 <meta property="og:title" content="Nuur: a minute a day to grow">
-<meta property="og:description" content="A daily growth companion on Telegram, built for One Growth.">
+<meta property="og:description" content="Nuur is a daily growth companion on Telegram. Name one priority, rate your mood and keep a streak, with prayer-time reminders, a monthly book, partners, circles and real mentors.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#EAF0F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A1322" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>
-:root {
-  --bg: #EAF0F3;
-  --panel: #FFFFFF;
-  --ink: #0E1A2B;
-  --muted: #475569;
-  --line: #C6D2DA;
-  --sun: #F0A92A;
-  --sun-ink: #0E1A2B;
-  --teal: #1B6B67;
-  --tealbg: #D4E6E3;
-  --bubble: #EEF3F6;
-  --band: #0E1A2B;
-  --band-ink: #EAF0F3;
-  --band-muted: #A9B8C6;
-  --band-line: #26384F;
-  --logo-bg: #0E1A2B;
-  --logo-fg: #EAF0F3;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-:root[data-theme="dark"] {
-  --bg: #0A1322; --panel: #111F33; --ink: #E6ECF2; --muted: #9FB0C1; --line: #223247;
-  --teal: #55BBB4; --tealbg: #14343A; --bubble: #17283F; --band: #12233A; --band-line: #2A3F5A;
-  --logo-bg: #1B2F4A;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0A1322; --panel: #111F33; --ink: #E6ECF2; --muted: #9FB0C1; --line: #223247;
-    --teal: #55BBB4; --tealbg: #14343A; --bubble: #17283F; --band: #12233A; --band-line: #2A3F5A;
-    --logo-bg: #1B2F4A;
-  }
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px; z-index: 20; }
-.skip:focus { left: 8px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
-p { margin: 0; }
-.lead { color: var(--muted); max-width: 56ch; }
-.logo { display: block; flex: none; }
-
-/* top bar */
-header.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
-.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
-.bar nav { display: flex; gap: 26px; font-size: .95rem; margin-left: auto; margin-right: 10px; }
-.bar nav a { text-decoration: none; color: var(--muted); }
-.bar nav a:hover { color: var(--ink); }
-.theme { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
-.theme svg { width: 20px; height: 20px; }
-@media (max-width: 820px) { .bar nav { display: none; } header.bar .pill { display: none; } .theme { margin-left: auto; } }
-
-.pill { display: inline-block; background: var(--ink); color: var(--bg); padding: 13px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; }
-.pill:hover { background: var(--teal); color: #fff; }
-.pill.gold { background: var(--sun); color: var(--sun-ink); }
-.pill.gold:hover { background: #fff; color: var(--sun-ink); }
-.pill.line { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
-.pill.line:hover { background: var(--ink); color: var(--bg); }
-.pill.sm { padding: 10px 20px; font-size: .95rem; }
-
-/* hero */
-.hero { text-align: center; padding: 56px 0 56px; }
-.hero h1 { font-size: clamp(3rem, 9vw, 6.2rem); letter-spacing: -0.03em; }
-.hero h1 span { display: block; }
-.hero h1 .acc { color: var(--teal); }
-.hero .lead { margin: 28px auto 0; font-size: 1.25rem; max-width: 34ch; }
-.hero .lead b { color: var(--ink); font-weight: 600; }
-.cta { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.fine { margin-top: 20px; color: var(--muted); font-size: .95rem; }
-
-/* demo */
-.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 22px; padding: 0; }
-.tab { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 10px 20px; cursor: pointer; font-weight: 600; font-size: .98rem; color: var(--muted); }
-.tab:hover { color: var(--ink); border-color: var(--ink); }
-.tab[aria-selected="true"] { background: var(--tealbg); border-color: var(--teal); color: var(--teal); }
-.stage { position: relative; background: var(--tealbg); border-radius: 32px; padding: 44px 20px 40px; overflow: hidden; }
-.sunbg { position: absolute; width: 360px; height: 360px; border-radius: 50%; background: var(--sun); left: 50%; top: -90px; transform: translateX(-4%); }
-.phone { position: relative; width: 350px; max-width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 32px; padding: 16px; }
-.phone[hidden] { display: none; }
-.phone-top { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
-.phone-top b { display: block; font-size: .95rem; line-height: 1.2; }
-.phone-top span { font-size: .78rem; color: var(--muted); }
-.chat { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; font-size: .88rem; line-height: 1.45; min-height: 440px; }
-.m { max-width: 90%; padding: 10px 13px; border-radius: 16px; background: var(--bubble); border-top-left-radius: 5px; opacity: 0; }
-.m.me { align-self: flex-end; background: var(--sun); color: var(--sun-ink); border-radius: 16px; border-top-right-radius: 5px; }
-.m p + p { margin-top: 6px; }
-.play .m { animation: pop .45s ease forwards; animation-delay: calc(.2s + var(--i) * .85s); }
-@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.keys { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
-.keys span { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; font-weight: 600; background: var(--panel); white-space: nowrap; }
-.keys span.on { background: var(--teal); border-color: var(--teal); color: #fff; }
-.keys.col { flex-direction: column; }
-.caption { text-align: center; margin: 26px auto 0; max-width: 54ch; color: var(--muted); }
-.caption b { color: var(--ink); }
-noscript .phone[hidden] { display: block; }
-@media (prefers-reduced-motion: reduce) { .play .m, .m { animation: none; opacity: 1; } html { scroll-behavior: auto; } }
-
-/* features */
-section { padding: 96px 0; }
-.sechead { text-align: center; margin-bottom: 20px; }
-.sechead .lead { margin: 16px auto 0; }
-.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 56px 0; border-top: 1px solid var(--line); }
-.feature:first-of-type { margin-top: 36px; }
-.feature.flip .ftext { order: 2; }
-.num { font-family: var(--serif); font-size: 1.1rem; color: var(--teal); font-weight: 700; margin-bottom: 14px; }
-.ftext h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
-.ftext p { color: var(--muted); margin-top: 16px; max-width: 46ch; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; padding: 0; list-style: none; }
-.chips li { background: var(--tealbg); color: var(--teal); border-radius: 999px; padding: 5px 14px; font-size: .88rem; font-weight: 600; }
-.visual { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 30px; min-height: 280px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-@media (max-width: 860px) { .feature { grid-template-columns: 1fr; gap: 28px; padding: 40px 0; } .feature.flip .ftext { order: 0; } }
-
-.week { display: flex; justify-content: space-between; gap: 6px; }
-.week div { text-align: center; font-size: .8rem; color: var(--muted); }
-.week i { display: block; width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 6px; background: var(--ink); }
-.week i.fz { background: transparent; border: 2px solid var(--ink); position: relative; overflow: hidden; }
-.week i.fz::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: var(--ink); }
-.week i.empty { background: transparent; border: 2px solid var(--line); }
-.big { font-family: var(--serif); font-size: 3.4rem; font-weight: 700; line-height: 1; }
-.big small { font-size: 1.1rem; color: var(--muted); font-weight: 400; margin-left: 6px; font-family: var(--sans); }
-.pr { display: flex; flex-wrap: wrap; gap: 8px; }
-.pr span { border: 1px solid var(--line); border-radius: 999px; padding: 8px 18px; font-weight: 600; background: var(--bg); }
-.pr span.on { background: var(--teal); border-color: var(--teal); color: #fff; }
-.note { color: var(--muted); font-size: .95rem; }
-.ph { display: grid; gap: 8px; }
-.ph div { display: flex; justify-content: space-between; gap: 14px; padding: 10px 14px; border-radius: 14px; background: var(--bg); font-size: .95rem; }
-.ph div.on { background: var(--tealbg); }
-.ph b { font-weight: 600; }
-.ph span { color: var(--muted); text-align: right; }
-.bookcard { border-top: 1px solid var(--line); padding-top: 16px; }
-.bookcard b { font-family: var(--serif); font-size: 1.3rem; display: block; }
-.rowsm { display: grid; gap: 8px; }
-.rowsm div { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--bg); font-size: .95rem; }
-.rowsm i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); flex: none; }
-.rowsm i.ok { background: var(--teal); }
-.rowsm span { margin-left: auto; color: var(--muted); font-size: .88rem; }
-
-/* plans */
-.plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; align-items: stretch; }
-.plan { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 28px; padding: 36px; background: var(--panel); }
-.plan.pro { background: var(--band); color: var(--band-ink); border-color: var(--band); }
-.plan h3 { font-size: 2rem; }
-.plan .sub { color: var(--muted); margin-top: 6px; }
-.plan.pro .sub { color: var(--band-muted); }
-.badge { position: absolute; top: 28px; right: 28px; background: var(--sun); color: var(--sun-ink); font-weight: 700; font-size: .82rem; padding: 6px 14px; border-radius: 999px; }
-.feat { list-style: none; padding: 0; margin: 26px 0 30px; flex: 1; }
-.feat li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
-.plan.pro .feat li { border-color: var(--band-line); }
-.feat li:first-child { border-top: 0; }
-.feat svg { flex: none; width: 26px; height: 26px; margin-top: 1px; }
-.feat circle { fill: var(--tealbg); }
-.feat path { fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.plan.pro .feat circle { fill: var(--sun); }
-.plan.pro .feat path { stroke: var(--sun-ink); }
-.feat b { display: block; font-weight: 600; line-height: 1.35; }
-.feat span { display: block; color: var(--muted); font-size: .94rem; line-height: 1.45; margin-top: 2px; }
-.plan.pro .feat span { color: var(--band-muted); }
-.plan .pill { text-align: center; }
-.plan.pro .pill.line { color: var(--band-ink); border-color: var(--band-muted); }
-.plan-note { text-align: center; color: var(--muted); margin-top: 26px; font-size: .98rem; }
-.plan-note code, .lead code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .9em; }
-@media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
-
-/* review */
-.review { max-width: 780px; margin: 44px auto 0; background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 44px 48px; position: relative; }
-.review::before { content: "\201C"; position: absolute; top: 8px; left: 26px; font-family: var(--serif); font-size: 6rem; line-height: 1; color: var(--sun); }
-.review blockquote { margin: 0; padding-top: 30px; }
-.review p { color: var(--muted); }
-.review p + p { margin-top: 16px; }
-.review p.first { font-family: var(--serif); font-size: 1.6rem; line-height: 1.25; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
-.review p.last { color: var(--ink); font-weight: 600; }
-.review figcaption { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-weight: 600; }
-.review figcaption i { width: 34px; height: 34px; border-radius: 50%; background: var(--tealbg); display: grid; place-items: center; font-style: normal; color: var(--teal); font-size: .95rem; }
-.review figcaption span { color: var(--muted); font-weight: 400; }
-
-/* faq, final */
-details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-.js details.rv { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; transition-delay: calc(var(--n, 0) * 90ms); }
-.js details.rv.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js details.rv { opacity: 1; transform: none; transition: none; } }
-details:first-of-type { border-top: 1px solid var(--line); margin-top: 40px; }
-summary { cursor: pointer; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; font-family: var(--sans); font-weight: 400; color: var(--teal); font-size: 1.5rem; line-height: 1; }
-details[open] summary::after { content: "\2212"; }
-details p { color: var(--muted); margin-top: 12px; max-width: 62ch; }
-.faqwrap { max-width: 800px; margin: 0 auto; }
-.final { background: var(--band); color: var(--band-ink); text-align: center; padding: 96px 0; }
-.final .logo { margin: 0 auto 26px; }
-.final h2 { max-width: 14ch; margin: 0 auto; }
-.final p { color: var(--band-muted); margin: 18px auto 0; max-width: 46ch; }
-.final .cta { margin-top: 32px; }
-.final .pill.line { color: var(--band-ink); border-color: var(--band-muted); }
-.final .pill.line:hover { background: var(--band-ink); color: var(--band); }
-footer { padding: 26px 0 44px; color: var(--muted); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
-footer a { color: var(--ink); }
-/* phones */
-@media (max-width: 600px) {
-  body { font-size: 1rem; line-height: 1.6; }
-  .wrap { padding: 0 20px; }
-  header.bar { padding: 14px 0; }
-  .brand { font-size: 1.3rem; }
-  .hero { padding: 30px 0 36px; }
-  .hero h1 { font-size: 2.35rem; letter-spacing: -0.025em; }
-  .hero .lead { font-size: 1.02rem; margin-top: 18px; }
-  .cta { margin-top: 24px; gap: 10px; }
-  .pill { padding: 12px 22px; font-size: .96rem; }
-  .fine { font-size: .88rem; margin-top: 16px; }
-  h2 { font-size: 1.65rem; }
-  section { padding: 56px 0; }
-  .sechead .lead { font-size: .98rem; }
-  .tabs { gap: 8px; margin-bottom: 16px; }
-  .tab { padding: 8px 14px; font-size: .88rem; }
-  .stage { padding: 26px 10px 26px; border-radius: 24px; }
-  .sunbg { width: 220px; height: 220px; top: -70px; }
-  .phone { padding: 12px; border-radius: 26px; }
-  .chat { font-size: .84rem; min-height: 400px; }
-  .caption { font-size: .93rem; margin-top: 20px; }
-  .feature { padding: 30px 0; gap: 20px; }
-  .num { font-size: 1rem; margin-bottom: 8px; }
-  .ftext h3 { font-size: 1.4rem; }
-  .ftext p { font-size: .96rem; margin-top: 12px; }
-  .chips { gap: 6px; margin-top: 16px; }
-  .chips li { font-size: .8rem; padding: 4px 11px; }
-  .visual { padding: 20px; min-height: 0; border-radius: 22px; gap: 14px; }
-  .big { font-size: 2.4rem; }
-  .week i { width: 28px; height: 28px; }
-  .pr span { padding: 6px 14px; font-size: .9rem; }
-  .ph div { flex-direction: column; gap: 2px; font-size: .92rem; }
-  .ph span { text-align: left; }
-  .plans { margin-top: 32px; gap: 18px; }
-  .plan { padding: 26px 22px; border-radius: 24px; }
-  .plan h3 { font-size: 1.6rem; }
-  .badge { top: 22px; right: 20px; font-size: .76rem; }
-  .feat li { padding: 12px 0; gap: 12px; }
-  .feat span { font-size: .9rem; }
-  .plan-note { font-size: .92rem; }
-  .review { padding: 30px 22px 26px; border-radius: 24px; margin-top: 28px; }
-  .review::before { font-size: 4.4rem; left: 18px; top: 6px; }
-  .review blockquote { padding-top: 22px; }
-  .review p.first { font-size: 1.2rem; }
-  summary { font-size: 1.02rem; }
-  details p { font-size: .96rem; }
-  .final { padding: 60px 0; }
-  .final .logo { width: 60px; height: 60px; }
-  footer { font-size: .88rem; }
-}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -279,12 +26,12 @@ footer a { color: var(--ink); }
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="bar">
-    <a class="brand" href="#top" aria-label="Nuur home"><svg class="logo" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
+    <a class="brand" href="/" aria-label="Nuur home"><svg class="logo" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
     <nav aria-label="Sections">
-      <a href="#demo">See it work</a>
-      <a href="#features">Features</a>
-      <a href="#plans">Free and premium</a>
-      <a href="#faq">Questions</a>
+      <a href="/#demo">See it work</a>
+      <a href="/features">Features</a>
+      <a href="/#plans">Free and premium</a>
+      <a href="/faqs">Questions</a>
     </nav>
     <a class="pill sm" href="https://t.me/NuurGrowthBot">Open in Telegram</a>
     <button class="theme" id="theme" type="button" aria-label="Switch colour theme">
@@ -381,6 +128,7 @@ footer a { color: var(--ink); }
       <div class="sechead">
         <h2>Made to be kept up, not just started.</h2>
         <p class="lead">Six things Nuur does to bring you back tomorrow.</p>
+        <p style="margin-top:20px"><a class="pill sm line" href="/features">See every feature</a></p>
       </div>
 
       <article class="feature">
@@ -481,14 +229,9 @@ footer a { color: var(--ink); }
   <section id="review" style="padding-top:0">
     <div class="wrap">
       <div class="sechead"><h2>In a member's words.</h2></div>
-      <figure class="review" style="margin-left:auto;margin-right:auto">
-        <blockquote>
-          <p class="first">I started using Nuur on Monday, and I’m so pleased with the experience.</p>
-          <p>It’s very easy to use, smooth, and quick. I like the fact that there are quick prompts to do the things I want. Also, the fact that I can learn while getting accountable tops it.</p>
-          <p>It’s really a nice initiative, and I’ll recommend it to anyone—especially the premium package.</p>
-          <p class="last">It’s totally worth it.</p>
-        </blockquote>
-        <figcaption><i aria-hidden="true">N</i><div>A Nuur member</div></figcaption>
+      <figure class="review shot rvx">
+        <div class="panel"><div class="sunbg" aria-hidden="true"></div><img src="/review.jpg" width="720" height="571" alt="A member's message to Nuur on Telegram: I started using Nuur on Monday, and I’m so pleased with the experience. It’s very easy to use, smooth, and quick. I like the fact that there are quick prompts to do the things I want. Also, the fact that I can learn while getting accountable tops it. It’s really a nice initiative, and I’ll recommend it to anyone—especially the premium package. It’s totally worth it." loading="lazy"></div>
+        <figcaption>A Nuur member, in their own words on Telegram.</figcaption>
       </figure>
     </div>
   </section>
@@ -537,6 +280,7 @@ footer a { color: var(--ink); }
   <section id="faq" style="padding-top:0">
     <div class="wrap faqwrap">
       <h2 style="text-align:center">Questions</h2>
+      <p class="lead" style="margin:14px auto 0;text-align:center">The short answers. <a href="/faqs" style="color:var(--teal);font-weight:600">Read all of them</a>.</p>
       <details class="rv" style="--n:0"><summary>Is Nuur free?</summary><p>The daily check-in, streaks, reminders, prayer-time reminders, goals, the weekly review and the monthly book are free. Premium adds partners, circles, mentors, challenges and the weekly pattern note. Send /trial in the bot for seven days free, or /premium to see how to join.</p></details>
       <details class="rv" style="--n:1"><summary>Do I need to install anything?</summary><p>Only Telegram. Open the bot, send /start, and Nuur asks for your name, your timezone and the time you want your reminder.</p></details>
       <details class="rv" style="--n:2"><summary>What if I miss a day?</summary><p>Once your streak has reached three days, a streak freeze covers one missed day a month. If you stay away longer, Nuur sends a gentle message after a few days to help you begin again.</p></details>
@@ -559,16 +303,36 @@ footer a { color: var(--ink); }
   </div>
 </main>
 
-<div class="wrap">
-  <footer>
-    <span>Nuur is built for One Growth by Kaatib Yusuf.</span>
-    <span><a href="https://kaatibyusuf.com">kaatibyusuf.com</a></span>
-  </footer>
-</div>
-
+<footer class="site-foot">
+  <svg class="foot-art" viewBox="0 0 512 512" aria-hidden="true"><path d="M110 470 V240 a146 146 0 0 1 292 0 V470" fill="none" stroke="var(--band-line)" stroke-width="40"/><circle cx="256" cy="330" r="62" fill="var(--band-line)"/></svg>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><svg class="logo" width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nuur</a>
+        <p>A minute a day to grow. A daily companion on Telegram, built for One Growth.</p>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><ul>
+        <li><a href="/#demo">See it work</a></li>
+        <li><a href="/features">Features</a></li>
+        <li><a href="/#plans">Free and premium</a></li>
+        <li><a href="/faqs">Questions</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>On Telegram</h4><ul>
+        <li><a href="https://t.me/NuurGrowthBot">Open Nuur</a></li>
+        <li><a href="https://t.me/+VasQth0oOow0NTY0">Book club</a></li>
+        <li><a href="/faqs">Commands and help</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Made by</h4><ul>
+        <li><a href="https://kaatibyusuf.com">Kaatib Yusuf</a></li>
+        <li><a href="https://t.me/NuurGrowthBot">Send /guide in the bot</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Nuur. All rights reserved.</span><span>Built for One Growth by <a href="https://kaatibyusuf.com">Kaatib Yusuf</a>.</span></div>
+  </div>
+</footer>
+<script src="/site.js"></script>
 <script>
 (function () {
-  var root = document.documentElement;
   var captions = {
     checkin: '<b>Check in once a day.</b> Say how you feel, name one priority, and Nuur adds the day to your streak.',
     streak: '<b>See your streak any time.</b> A streak freeze covers one missed day a month once your streak has reached three days.',
@@ -603,27 +367,6 @@ footer a { color: var(--ink); }
     });
   });
 
-  var btn = document.getElementById('theme');
-  function dark() {
-    var t = root.getAttribute('data-theme');
-    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function label() { btn.setAttribute('aria-label', dark() ? 'Switch to light mode' : 'Switch to dark mode'); }
-  try { var saved = localStorage.getItem('nuur-theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  label();
-  btn.addEventListener('click', function () {
-    var next = dark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('nuur-theme', next); } catch (e) {}
-    label();
-  });
-  var rv = document.querySelectorAll('details.rv');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.2 });
-    rv.forEach(function (d) { io.observe(d); });
-  } else { rv.forEach(function (d) { d.classList.add('in'); }); }
 })();
 </script>
 </body>
