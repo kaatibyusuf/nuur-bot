@@ -5,7 +5,7 @@
 <script>document.documentElement.className += ' js';try{if(!localStorage.getItem('nuur-theme'))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nuur features: check-ins, streaks, prayer times, books and mentors</title>
-<meta name="description" content="Everything Nuur does on Telegram: the daily check-in, streak freeze, prayer-time reminders, a monthly book, partners, circles, real mentors and clear privacy.">
+<meta name="description" content="Everything Nuur does on Telegram: the daily check-in, streak freeze and pause, prayer-time reminders, Qur'an and adhkar tools, habits, a monthly book, partners, circles, real mentors and clear privacy.">
 <meta property="og:title" content="Nuur features: check-ins, streaks, prayer times, books and mentors">
 <meta property="og:description" content="Everything Nuur does on Telegram: the daily check-in, streak freeze, prayer-time reminders, a monthly book, partners, circles, real mentors and clear privacy.">
 <meta property="og:type" content="website">
@@ -137,9 +137,59 @@
           <div class="chat"><div class="m me" style="--i:0"><p>/delete</p></div><div class="m" style="--i:1"><p>This erases your profile and every check-in. It cannot be undone. Continue?</p><div class="keys col"><span>Yes, erase everything</span><span class="on">Cancel</span></div></div></div></div></div>
     </article>
 
+    <article class="fx" id="f9">
+      <div class="ftext rvx l">
+        <span class="tag">Free</span>
+        <h2>Close the day, and see how it went</h2>
+        <p>In the evening Nuur asks whether you did your priority. One tap answers it, and your Friday review then shows how many priorities you finished. Choose the hour with /closeouttime, or turn the question off with /closeout.</p>
+        <ul class="chips"><li>Evening question</li><li>/closeouttime</li><li>Weekly focus</li></ul>
+      </div>
+      <div class="stage rvx up autoplay"><div class="sunbg" aria-hidden="true"></div><div class="phone"><div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+          <div class="chat"><div class="m" style="--i:0"><p>Evening check, Amina. Did you do today's priority?</p><p>"Revise yesterday's page after fajr"</p><div class="keys"><span class="on">Done</span><span>Partly</span><span>Not today</span></div></div><div class="m me" style="--i:1"><p>Done</p></div><div class="m" style="--i:2"><p>Well done. Finishing the one thing is how streaks turn into change.</p></div></div></div></div>
+    </article>
+    <article class="fx flip" id="f10">
+      <div class="ftext rvx r">
+        <span class="tag">Free</span>
+        <h2>Rest, travel or fall ill without losing the streak</h2>
+        <p>Take up to two rest days a month with /rest. For a longer break, send /pause 7 and your streak is held while reminders stop, for up to 30 days. Saved the wrong priority? /edit fixes today's priority or mood.</p>
+        <ul class="chips"><li>/rest</li><li>/pause</li><li>/edit</li></ul>
+      </div>
+      <div class="stage rvx up autoplay"><div class="sunbg" aria-hidden="true"></div><div class="phone"><div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+          <div class="chat"><div class="m me" style="--i:0"><p>/pause 7</p></div><div class="m" style="--i:1"><p>Paused for 7 days, through 2026-12-26. Your streak is held and I will stay quiet. I will send one message on 2026-12-27. Rest well.</p></div><div class="m me" style="--i:2"><p>/edit Call the bank before noon</p></div><div class="m" style="--i:3"><p>Updated. Today's priority: Call the bank before noon</p></div></div></div></div>
+    </article>
+    <article class="fx" id="f11">
+      <div class="ftext rvx l">
+        <span class="tag">Free</span>
+        <h2>Your Qur'an, planned and counted</h2>
+        <p>Log pages with one tap using /quran and keep a Qur'an streak. Set a khatm plan with /khatm, for example 30 days for Ramadan, and Nuur shows whether you are ahead or behind. Turn on /adhkar for a morning and an evening nudge with one tap to mark them done.</p>
+        <ul class="chips"><li>/quran</li><li>/khatm</li><li>/adhkar</li></ul>
+      </div>
+      <div class="stage rvx up autoplay"><div class="sunbg" aria-hidden="true"></div><div class="phone"><div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+          <div class="chat"><div class="m me" style="--i:0"><p>/khatm 30</p></div><div class="m" style="--i:1"><p>Plan saved.</p><p>Khatm plan: 30 days from 2027-02-08, about 21 pages a day.</p><p>It starts in 50 days.</p></div><div class="m" style="--i:2"><p>Time for your morning adhkar, Amina.</p><div class="keys"><span>Done</span></div></div></div></div></div>
+    </article>
+    <article class="fx flip" id="f12">
+      <div class="ftext rvx r">
+        <span class="tag pro">Premium</span>
+        <h2>Habits that come to you</h2>
+        <p>Your habits arrive as one-tap buttons inside your daily reminder, with a second nudge later in the day and an evening round. Missed one yesterday? Tap Log yesterday. On Friday your review shows each habit as, for example, five days out of seven.</p>
+        <ul class="chips"><li>One-tap habits</li><li>Log yesterday</li><li>/habittime</li><li>Weekly rates</li></ul>
+      </div>
+      <div class="stage rvx up autoplay"><div class="sunbg" aria-hidden="true"></div><div class="phone"><div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+          <div class="chat"><div class="m" style="--i:0"><p>Time for today's check-in, Amina.</p><p>Habits today:<br>[ ] Read 10 pages<br>[ ] Walk</p><div class="keys col"><span>Check in</span></div><div class="keys col"><span>Done: Read 10 pages</span></div></div><div class="m me" style="--i:1"><p>Done: Read 10 pages</p></div><div class="m" style="--i:2"><p>Logged: Read 10 pages. 1 left today.</p></div></div></div></div>
+    </article>
+    <article class="fx" id="f13">
+      <div class="ftext rvx l">
+        <span class="tag">Free</span>
+        <h2>Daily prompts in your language</h2>
+        <p>Choose Hausa, Yorùbá or Pidgin with /language and your daily prompt, mood and priority questions and main buttons switch over. Longer messages and commands stay in English. If you always check in late, Nuur also offers to move your reminder to your usual time.</p>
+        <ul class="chips"><li>Hausa</li><li>Yorùbá</li><li>Pidgin</li><li>Smart reminder time</li></ul>
+      </div>
+      <div class="stage rvx up autoplay"><div class="sunbg" aria-hidden="true"></div><div class="phone"><div class="phone-top"><svg class="logo" width="32" height="32" aria-hidden="true"><use href="#logo"/></svg><div><b>Nuur</b><span>bot</span></div></div>
+          <div class="chat"><div class="m me" style="--i:0"><p>/language</p></div><div class="m" style="--i:1"><p>Choose the language for your daily prompt, questions and main buttons.</p><div class="keys"><span>English</span><span class="on">Hausa</span><span>Yorùbá</span><span>Pidgin</span></div></div><div class="m" style="--i:2"><p>Lokaci ya yi na rajistar yau, Amina.</p></div></div></div></div>
+    </article>
     <section class="more" style="padding:72px 0 80px">
       <h2 class="rvx">And the small things that add up.</h2>
-      <div class="cards"><div class="c rvx" style="--d:0ms"><b>Goals</b><p>Up to three active, with optional deadlines.</p></div><div class="c rvx" style="--d:90ms"><b>Friday review</b><p>A short look back at your week.</p></div><div class="c rvx" style="--d:180ms"><b>Invite links</b><p>Bring a friend, and you are thanked when they join.</p></div><div class="c rvx" style="--d:270ms"><b>Book club</b><p>Every month's picks, in one channel.</p></div><div class="c rvx" style="--d:0ms"><b>Challenges</b><p>A leaderboard with your own rank.</p><em>Premium</em></div><div class="c rvx" style="--d:90ms"><b>Programmes</b><p>Thirty-day programmes to follow.</p><em>Premium</em></div><div class="c rvx" style="--d:180ms"><b>Habit tracker</b><p>Track daily habits.</p><em>Premium</em></div><div class="c rvx" style="--d:270ms"><b>Monthly report</b><p>See how your month went.</p><em>Premium</em></div></div>
+      <div class="cards"><div class="c rvx" style="--d:0ms"><b>Goals</b><p>Up to three active, with optional deadlines.</p></div><div class="c rvx" style="--d:90ms"><b>Friday review</b><p>A short look back at your week.</p></div><div class="c rvx" style="--d:180ms"><b>Invite links</b><p>Bring a friend, and you are thanked when they join.</p></div><div class="c rvx" style="--d:270ms"><b>Book club</b><p>Every month's picks, in one channel.</p></div><div class="c rvx" style="--d:0ms"><b>Challenges</b><p>A leaderboard with your own rank.</p><em>Premium</em></div><div class="c rvx" style="--d:90ms"><b>Programmes</b><p>Thirty-day programmes to follow.</p><em>Premium</em></div><div class="c rvx" style="--d:180ms"><b>Habit tracker</b><p>Track daily habits.</p><em>Premium</em></div><div class="c rvx" style="--d:270ms"><b>Monthly report</b><p>See how your month went.</p><em>Premium</em></div><div class="c rvx" style="--d:0ms"><b>Share card</b><p>Your streak as a picture, with /share.</p></div><div class="c rvx" style="--d:90ms"><b>Weekly focus</b><p>One theme for the week, with /focus.</p></div><div class="c rvx" style="--d:180ms"><b>Private journal</b><p>Save a note with /journal. Only you can read it.</p></div><div class="c rvx" style="--d:270ms"><b>Spreadsheet export</b><p>Your check-ins as a CSV file, with /exportcsv.</p></div><div class="c rvx" style="--d:0ms"><b>Reading log</b><p>Log pages read and keep a reading streak, with /pages.</p></div></div>
     </section>
   </div>
   <div class="final">
