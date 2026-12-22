@@ -179,3 +179,8 @@ Run `sql/stage21.sql` in Supabase first. Code: `lib/stage21.js`. Free: `/ramadan
 ## Stage 22: share cards
 
 Run `sql/stage22.sql` in Supabase first. Code: `lib/stage22.js`. Free commands, each sending a PNG only to the member, who chooses whether to forward it: `/fastinvite` (a fasting invitation, no numbers; the `?start=fb_<chat id>` link makes fasting buddies and credits the inviter), `/dare` (a 7-day check-in dare through `?start=ref_<chat id>_dare`; the usual bonus streak freeze applies), `/ramadanwrapped` (fasts kept, longest run, days and check-ins; link tag `_wrap`), and `/sharecards` (the list). On the morning after Ramadan, members who turned Ramadan on and logged fasts are offered the wrapped once. Invite links accept a source tag; `users.ref_src` stores `link`, `dare`, `wrap` or `fastinvite`, so the owner can count which card brings members (the query is at the bottom of `sql/stage22.sql`).
+
+
+## Stage 23: Sunnah fasts beyond Ramadan
+
+Run `sql/stage23.sql` in Supabase first (adds `users.fast_types`). Code: `lib/stage23.js` and the extended `fastKind` in `lib/features.js`. `/sunnahfasts` (also `/fastplan`) shows the member's list, what is coming up, and turns a fast on or off: Mondays and Thursdays, the White Days, the Day of Arafah, Tasu'a and Ashura (on by default, as Mondays, Thursdays and White Days already were) and the six days of Shawwal (opt-in; reminders stop once six are logged). The existing evening reminder, one-tap yes, evening check, fast log and buddy notice use the member's list. `/fastinvite mondays|white|arafah|ashura|shawwal` makes an invitation card for that fast. Dates are calculated (Umm al-Qura); the reminder says to follow the local moon sighting if it differs.
