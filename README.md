@@ -171,3 +171,11 @@ Run `sql/stage20.sql` in Supabase BEFORE deploying (needs stages 17 to 19). Code
 - `/nudge` (partner, once a day) and `/circleboard` (month's check-ins in your circle).
 - `/template add text` and `/repeat`: one-tap priorities when the bot asks for yours.
 - Mentor group Q&A needs no code: announce it to Premium with the admin broadcast tool.
+
+
+## Stage 21: Ramadan and fasting companion
+Run `sql/stage21.sql` in Supabase first. Code: `lib/stage21.js`. Free: `/ramadan` (evening message before iftar with the duʿa and a one-tap fast log), `/fastlog`, `/qadha`, `/fastfriends` (fasting buddies through a `?start=fb_<chat id>` link), and an evening check after a Sunnah fast the member said yes to. Premium: `/suhoor` and `/faststats`. Ramadan dates come from the Umm al-Qura calendar unless the member sets `/ramadan start YYYY-MM-DD`.
+
+## Stage 22: share cards
+
+Run `sql/stage22.sql` in Supabase first. Code: `lib/stage22.js`. Free commands, each sending a PNG only to the member, who chooses whether to forward it: `/fastinvite` (a fasting invitation, no numbers; the `?start=fb_<chat id>` link makes fasting buddies and credits the inviter), `/dare` (a 7-day check-in dare through `?start=ref_<chat id>_dare`; the usual bonus streak freeze applies), `/ramadanwrapped` (fasts kept, longest run, days and check-ins; link tag `_wrap`), and `/sharecards` (the list). On the morning after Ramadan, members who turned Ramadan on and logged fasts are offered the wrapped once. Invite links accept a source tag; `users.ref_src` stores `link`, `dare`, `wrap` or `fastinvite`, so the owner can count which card brings members (the query is at the bottom of `sql/stage22.sql`).
