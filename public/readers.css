@@ -1,0 +1,28 @@
+/* What readers are saying: extends home.css and reading.css, flat colours only */
+.hero.rds{grid-template-columns:1.25fr .75fr}
+.hero.rds .lead{max-width:32rem}
+.hero.rds .row2{display:flex;gap:14px;flex-wrap:wrap}
+.tally{background:var(--navy);color:#fff;border-radius:36px;padding:38px 34px}
+.tally b{display:block;font-size:clamp(5rem,11vw,8.5rem);line-height:.9;letter-spacing:-.04em;color:var(--gold)}
+.tally p{margin-top:18px;font-weight:600;line-height:1.5}
+.rdrs{list-style:none;margin:44px 0 0;padding:0;border-top:2px solid var(--navy)}
+.rdr{display:grid;grid-template-columns:190px 1fr;gap:40px;padding:40px 4px;border-bottom:2px solid var(--navy);scroll-margin-top:20px}
+.rdr .nb{display:block;font-size:4rem;line-height:.95;letter-spacing:-.03em;color:var(--teal)}
+.rdr .who span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.4;max-width:9rem}
+.rdr .say{min-width:0}
+.rdr blockquote{margin:0;font-weight:600;font-size:clamp(1.25rem,2.3vw,1.65rem);line-height:1.4;letter-spacing:-.01em;max-width:42rem;text-wrap:pretty}
+.rdr .by{margin-top:18px;display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted)}
+.rdr .by b{color:var(--navy)}
+.rdr details{margin-top:18px}
+.rdr summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--navy);border-radius:999px;font-weight:600}
+.rdr summary::-webkit-details-marker{display:none}
+.rdr summary:hover{background:var(--cream)}
+.rdr summary .c,.rdr details[open] summary .o{display:none}
+.rdr details[open] summary .c{display:inline}
+.full{margin-top:22px;background:var(--soft);border-radius:28px;padding:32px;display:grid;gap:26px}
+.full h4{margin:0 0 8px;font-size:1rem;color:var(--teal)}
+.full div{display:grid;gap:12px;max-width:42rem}
+.full p{overflow-wrap:anywhere}
+#earlier .wall-h{margin-top:40px}
+@media(max-width:860px){.hero.rds{grid-template-columns:1fr}}
+@media(max-width:700px){.rdr{grid-template-columns:1fr;gap:18px;padding:32px 0}.rdr .who{display:flex;align-items:center;gap:14px}.rdr .nb{font-size:3rem}.rdr .who span{margin:0;max-width:none}.full{padding:24px 20px;border-radius:22px}}
