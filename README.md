@@ -8,7 +8,7 @@ Nuur is an automated assistant, not a person. Private chats only.
 Free: /prayer /invite
 Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask /circle /joincircle /leavecircle /insights /session /contact
 Mentors (members who are mentors): /inbox /answer /accept /decline /done
-Admin (ADMIN_CHAT_ID only): /addmentor ID topics /removementor ID /mentors /mentorcap ID DAILY MONTHLY /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. Reply to a forwarded question to answer it.
+Admin (ADMIN_CHAT_ID only): /addmentor ID topics /removementor ID /mentors /mentorcap ID DAILY MONTHLY /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. /signups [month number] [csv] /paid N /unpaid N /removesignup N. Reply to a forwarded question to answer it.
 
 ## Setup
 1. Telegram: message @BotFather, send /newbot, keep the token.
@@ -184,3 +184,29 @@ Run `sql/stage22.sql` in Supabase first. Code: `lib/stage22.js`. Free commands, 
 ## Stage 23: Sunnah fasts beyond Ramadan
 
 Run `sql/stage23.sql` in Supabase first (adds `users.fast_types`). Code: `lib/stage23.js` and the extended `fastKind` in `lib/features.js`. `/sunnahfasts` (also `/fastplan`) shows the member's list, what is coming up, and turns a fast on or off: Mondays and Thursdays, the White Days, the Day of Arafah, Tasu'a and Ashura (on by default, as Mondays, Thursdays and White Days already were) and the six days of Shawwal (opt-in; reminders stop once six are logged). The existing evening reminder, one-tap yes, evening check, fast log and buddy notice use the member's list. `/fastinvite mondays|white|arafah|ashura|shawwal` makes an invitation card for that fast. Dates are calculated (Umm al-Qura); the reminder says to follow the local moon sighting if it differs.
+
+
+## Stage 25: the first three days
+
+Run `sql/stage25.sql` in Supabase first (it also covers stage 24). Code: `lib/firstdays.js`. Setup now runs straight into the first check-in. Check-ins 1, 2 and 3 get a short progress note, with a card at the third. The reminders before them have their own wording. Someone who leaves setup halfway gets one message, once, 3 hours to 45 days after pressing Start, between 09:00 and 21:00. The trial offer moved to check-in 5 and the invite prompt to check-in 10. All share cards carry the current Nuur mark. Stage 24 (`lib/broadcast.js`) adds win-back audiences to `/broadcast`. `sql/dropoff.sql` shows where members stop.
+
+
+## Stage 26: the web dashboard
+
+Run `sql/stage26.sql` in Supabase first (it also covers stages 24 and 25). Code: `lib/web.js`, `api/web.js`, `public/dashboard.*`. `/dashboard` sends a button that signs the member in on the website: it works once, for 10 minutes, and the browser then stays signed in for 30 days. There are no passwords, and the table holds only hashes. `/dashboard signout` signs out every device, and `/delete` removes the keys too. The page only reads; check-ins stay in Telegram. Habits show for Premium members only, and journal notes are never sent to the page. `nuurbot.app/dashboard#example` shows made-up data and works on localhost without a database. Optional env var `WEB_URL` changes the address in the button (default `https://nuurbot.app`).
+
+## Stage 27: reading community form, waiting list and privacy page
+
+Run `sql/stage27.sql` in Supabase first (it also covers stages 24 to 26). Code: `lib/signup.js`, `public/join.*`, `public/privacy.*`. `/join` saves a name, WhatsApp number, email, optional goal and consent to `signups`, then opens the payment page (see stage 28). The owner (`ADMIN_CHAT_ID`) gets a Telegram message for each new signup and uses `/signups`, `/signups csv`, `/paid 12`, `/unpaid 12` and `/removesignup 12`. The same number can sign up once per month; a second try updates the unpaid entry.
+
+**Opening a new month:** edit the `ROUNDS` list at the top of `public/register.js`. Fill in `opens`, `closes` and `price`, then push. While `opens` is empty every join button leads to the waiting list, and after `closes` the next month in the list takes over.
+
+`/privacy` says what is kept and has a deletion request form, which sends the owner a Telegram message. Keep that page true when you add a feature that stores something new. A new member's first check-in now carries an "Open my dashboard" button.
+
+## Stage 28: Bachs payments
+
+Run `sql/stage28.sql` in Supabase first (it also covers stages 24 to 27). Code: `lib/bachs.js`, `api/bachs.js`. The reading community form opens a Bachs checkout for the product in `PRODUCTS`, and the signup is marked as paid by the notice from Bachs and again when the person comes back to `/join` (counted once). Premium codes still use Selar.
+
+Vercel variables: `BACHS_API_KEY` (server only; `sk_live_` uses the live product, `sk_sandbox_` the test one), `BACHS_WEBHOOK_SECRET`, and optionally `READING_GROUP_URL` (the WhatsApp invite, shown only after a confirmed payment). In Bachs, open Developer Portal, Webhooks, Add destination: `https://nuurbot.app/api/bachs`, event `checkout.completed`, then copy its signing secret. Sandbox and live have separate keys, webhooks and secrets.
+
+Check a key and the product without taking a payment: `$env:BACHS_API_KEY = Read-Host "Bachs key"; node scripts/bachs-check.mjs; Remove-Item Env:BACHS_API_KEY`.

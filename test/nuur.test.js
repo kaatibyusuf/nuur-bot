@@ -38,13 +38,13 @@ test('onboarding then first check-in', async () => {
   await handleUpdate(cb(1, 'tz:Africa/Lagos'), d);
   assert.match(last(tg).t, /remind you/);
   await handleUpdate(cb(1, 'rt:06:00'), d);
-  assert.match(last(tg).t, /All set, Amina/);
+  assert.match(tg.out.at(-2).t, /All set, Amina/);
   assert.equal(db.users.get(1).onboarded, true);
-  await handleUpdate(msg(1, '/checkin'), d);
   assert.match(last(tg).t, /feeling/);
   await handleUpdate(cb(1, 'mood:4'), d);
   await handleUpdate(msg(1, 'Finish chapter one'), d);
-  assert.match(last(tg).t, /Streak: 1 day\./);
+  assert.match(tg.out.at(-2).t, /Streak: 1 day\./);
+  assert.match(last(tg).t, /1 of 3/);
   assert.equal(db.checkins[0].mood, 4);
   await handleUpdate(msg(1, '/checkin'), d);
   assert.match(last(tg).t, /already checked in/);
@@ -61,7 +61,7 @@ test('asks about yesterday when a previous check-in exists', async () => {
   await handleUpdate(msg(2, 'Read 20 pages'), d);
   const row = db.checkins.find((x) => x.day === '2026-12-01');
   assert.equal(row.prev_done, 'partly');
-  assert.match(last(tg).t, /Streak: 2 days/);
+  assert.match(tg.out.at(-2).t, /Streak: 2 days/);
 });
 
 test('stale buttons and group chats are ignored safely', async () => {

@@ -106,6 +106,8 @@
   function say(t) { $('msg').textContent = t; }
 
   $('name').addEventListener('input', function (e) { st.name = e.target.value.replace(/\s+/g, ' ').trim(); soon(); });
+  // Coming from the dashboard: the name is already filled in.
+  try { var dn = sessionStorage.getItem('nuur-card'); if (dn) { sessionStorage.removeItem('nuur-card'); $('name').value = st.name = dn.slice(0, 28); } } catch (e) { /* private mode */ }
   $('line').addEventListener('input', function (e) { st.line = e.target.value.replace(/\s+/g, ' ').trim(); soon(); });
   [].forEach.call(document.querySelectorAll('input[name=words],input[name=theme]'), function (r) { r.addEventListener('change', function () { st[r.name] = r.value; render(); }); });
   $('pic').addEventListener('change', function (e) {

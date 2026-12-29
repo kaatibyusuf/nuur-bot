@@ -11,7 +11,7 @@ const css = pub('site.css');
 const js = pub('site.js');
 // Two page families share the site: the bot pages use site.css, the home and reading pages use home.css.
 const botPages = ['faqs.html', 'features.html', 'about.html', 'plans.html'];
-const homePages = ['index.html', 'reading.html', 'readers.html', 'invite.html'];
+const homePages = ['index.html', 'reading.html', 'readers.html', 'invite.html', 'dashboard.html', 'join.html', 'privacy.html'];
 const pages = Object.fromEntries([...botPages, ...homePages].map((f) => [f, pub(f)]));
 // Members' own words are kept exactly as written, so their dashes stay; everything else is ours.
 const ours = (t) => t.replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<li class="rdr"[\s\S]*?<\/details>/g, '');
@@ -21,7 +21,7 @@ test('the site links to the bot and the book club, uses flat colours and holds n
   assert.match(html, /href="https:\/\/t\.me\/\+VasQth0oOow0NTY0"/);
   for (const f of readdirSync(at('.')).filter((x) => /\.(css|html|js)$/.test(x))) assert.doesNotMatch(pub(f).replace(/\/\*[\s\S]*?\*\//g, ''), /gradient/i, f);
   for (const [name, t] of Object.entries(pages)) {
-    assert.doesNotMatch(t, /service_role|SUPABASE|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i, name);
+    assert.doesNotMatch(t, /service_role|SUPABASE_|sk_live|sk_sandbox|whsec|TELEGRAM_BOT_TOKEN|ANTHROPIC_API_KEY|sk-ant/i, name);
     assert.doesNotMatch(ours(t), /\u2014/, name + ' has an em dash outside a member quote');
   }
 });
@@ -144,19 +144,50 @@ test('every review slide is its own figure inside the track, none nested', () =>
   assert.doesNotMatch(html, /<figure[^>]*>(?:(?!<\/figure>)[\s\S])*<figure/);
 });
 
-test('registration closes by itself at the end of 31 December, Lagos time', () => {
-  const run = (now) => {
-    const el = (x) => ({ innerHTML: x, textContent: x, attrs: {}, cls: [], hidden: false, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { this.removed = k; }, classList: { add() {} } });
-    const link = el('Join the community'), note = el('Closes on 31 December.');
-    class Clock extends Date { constructor(...a) { super(...(a.length ? a : [now])); } }
-    const window = {};
-    vm.runInNewContext(pub('register.js'), { window, Date: Clock, setInterval: () => 1, clearInterval() {}, document: { querySelectorAll: (q) => (q.includes('selar') ? [link] : q === '[data-reg]' ? [note] : []) } });
-    return { link, note, open: window.NUUR_REG.open() };
-  };
-  const before = run('2026-12-31T23:59:30+01:00'), after = run('2027-01-01T00:00:00+01:00');
-  assert.equal(before.open, true); assert.equal(before.link.textContent, 'Join the community'); assert.match(before.note.innerHTML, /left/);
-  assert.equal(after.open, false); assert.equal(after.link.textContent, 'Registration closed'); assert.equal(after.link.removed, 'href'); assert.match(after.note.innerHTML, /has closed/);
-  for (const f of ['index.html', 'reading.html', 'readers.html', 'invite.html']) assert.ok(pages[f].includes('src="/register.js"'), f);
+// Runs register.js at a chosen moment, optionally with Month 4 filled in, and reports what the page would show.
+const register = (now, edit = (x) => x) => {
+  const el = (x, href) => ({ innerHTML: x, textContent: x, attrs: { href }, hidden: false, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; }, classList: { add() {} } });
+  const link = el('Join the community', '/join'), note = el(''), open = el('Pay on Selar'), month = el('Month 3');
+  class Clock extends Date { constructor(...a) { super(...(a.length ? a : [now])); } }
+  const window = {};
+  vm.runInNewContext(edit(pub('register.js')), { window, Date: Clock, setInterval: () => 1, document: { querySelectorAll: (q) => (q === 'a[data-join]' ? [link] : q === '[data-reg]' ? [note] : q === '[data-reg-open]' ? [open] : q === '[data-reg-month]' ? [month] : []) } });
+  return { href: link.attrs.href, text: link.textContent, note: note.innerHTML, payShown: !open.hidden, month: month.textContent, open: window.NUUR_REG.open(), short: window.NUUR_REG.short };
+};
+const month4 = (x) => { const y = x.replace("month: 'Month 4', opens: '', closes: ''", "month: 'Month 4', opens: '2027-01-20T08:00:00+01:00', closes: '2027-02-01T00:00:00+01:00'"); assert.notEqual(x, y); return y; };
+
+test('Month 3 is open until the end of 31 December, Lagos time, then the waiting list takes over', () => {
+  const a = register('2026-12-31T23:59:30+01:00'), b = register('2027-01-01T00:00:00+01:00');
+  assert.deepEqual([a.open, a.href, a.text, a.payShown, a.short], [true, '/join', 'Join the community', true, 'Closes 31 December']);
+  assert.match(a.note, /Month 3 closes on <b>Thursday 31 December, 11:59 pm<\/b> \(Lagos time\)\..*left/);
+  assert.deepEqual([b.open, b.href, b.text, b.payShown, b.month], [false, '/join', 'Join the waiting list', false, 'Month 4']);
+  assert.match(b.note, /Month 4 is not open yet/);
+  assert.ok(html.includes('Registration for Month 3 closes on <b>Thursday 31 December, 11:59 pm</b>'), 'the page says the same before the script runs');
+  for (const f of ['index.html', 'reading.html', 'readers.html', 'invite.html', 'join.html']) assert.ok(pages[f].includes('src="/register.js"'), f);
+});
+
+test('Month 4 opens, uses the form, and closes from its dates alone', () => {
+  const at = (t) => register(t, month4);
+  assert.equal(at('2027-01-20T07:59:00+01:00').text, 'Join the waiting list');
+  const o = at('2027-01-20T08:00:00+01:00');
+  assert.deepEqual([o.open, o.href, o.text, o.month, o.short], [true, '/join', 'Join the community', 'Month 4', 'Closes 31 January']);
+  assert.match(o.note, /Month 4 closes on <b>Sunday 31 January, 11:59 pm<\/b>/);
+  const c = at('2027-02-01T00:00:00+01:00');
+  assert.deepEqual([c.open, c.href, c.text], [false, undefined, 'Registration closed']);
+});
+
+test('the join form and privacy page: every field they use exists, and nothing typed is added as HTML', () => {
+  for (const n of ['join', 'privacy']) {
+    const code = pub(n + '.js');
+    assert.doesNotMatch(code, /innerHTML|insertAdjacentHTML|\u2014/);
+    for (const m of code.matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(pages[n + '.html'].includes(`id="${m[1]}"`), m[1]);
+  }
+  for (const k of ['name', 'phone', 'email', 'agree', 'contact']) assert.ok((pages['join.html'] + pages['privacy.html']).includes(`id="e-${k}"`), k);
+  assert.doesNotMatch(pages['join.html'], /id="agree"[^>]*checked/);
+  for (const [name, t] of Object.entries(pages)) {
+    assert.ok(t.includes('href="/privacy"'), name);
+    assert.doesNotMatch(t, /selar\.com/, name);
+  }
+  for (const n of ['index.html', 'reading.html', 'readers.html']) assert.ok(pages[n].includes('href="/join" data-join'), n);
 });
 
 test('the reader card keeps its QR code and never sends the photo anywhere', () => {
@@ -173,4 +204,18 @@ test('the reader card keeps its QR code and never sends the photo anywhere', () 
 
 test('reviews are shown without phone numbers', () => {
   for (const f of ['readers.html', 'reading.html', 'index.html']) assert.doesNotMatch(pages[f].replace(/<svg[\s\S]*?<\/svg>/g, ''), /number ending|\+234|\b0[789][01]\d{8}\b/, f);
+});
+
+test('the dashboard page: linked from every page, kept out of search, plain text only, and only real bot commands', () => {
+  for (const [name, t] of Object.entries(pages)) assert.ok((t.match(/href="\/dashboard"/g) || []).length >= 2, name);
+  const page = pages['dashboard.html'], code = pub('dashboard.js');
+  assert.match(page, /<meta name="robots" content="noindex">/);
+  assert.match(page, /<meta name="referrer" content="no-referrer">/);
+  assert.doesNotMatch(code, /innerHTML|insertAdjacentHTML|document\.write|eval\(/);
+  assert.doesNotMatch(code, /\u2014/);
+  for (const m of code.matchAll(/\$\('([\w-]+)'\)/g)) assert.ok(page.includes(`id="${m[1]}"`), m[1]);
+  const logic = readFileSync(new URL('../lib/logic.js', import.meta.url), 'utf8');
+  const named = [...(page + code).matchAll(/[Ss]end (\/[a-z]+)|or send (\/[a-z]+)/g)].map((m) => m[1] || m[2]);
+  assert.ok(named.length >= 4);
+  for (const c of named) assert.ok(logic.includes(`case '${c}'`), c);
 });

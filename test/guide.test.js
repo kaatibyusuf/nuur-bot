@@ -29,10 +29,10 @@ test('/guide opens page 1 and the buttons walk through every page', async () => 
   assert.match(last(tg).t, /5 of 5/);
 });
 
-test('a member who has just finished setup is pointed to the guide', async () => {
+test('a member who has just finished setup goes straight to the first check-in', async () => {
   const db = mem(), tg = bot(), d = { db, tg, now: NOW };
   await db.saveUser(2, { name: 'Amina', state: 'time', ctx: { onboarding: true }, tz: 'Africa/Lagos' });
   await handleUpdate(cb(2, 'tm:08:00'), d).catch(() => {});
   await handleUpdate(msg(2, '08:00'), d);
-  assert.ok(tg.out.some((m) => /Send \/guide/.test(m.t)));
+  assert.match(tg.out.at(-1).t, /feeling/);
 });

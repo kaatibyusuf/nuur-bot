@@ -79,7 +79,7 @@ test('comeback message replaces the normal reminder after three missed days, onc
 test('an ordinary reminder is unchanged when the gap is not a comeback day', async () => {
   const db = mem2(), tg = bot();
   await db.saveUser(4, { name: 'Cee', onboarded: true });
-  await db.saveCheckin(4, '2026-11-30', { priority: 'x', mood: 3 });
+  for (const day of ['2026-11-28', '2026-11-29', '2026-11-30']) await db.saveCheckin(4, day, { priority: 'x', mood: 3 });
   await runReminders({ db, tg, now: NOW });
   assert.match(last(tg).t, /Time for today's check-in, Cee/);
   assert.ok(comebackMessage(30, '').length > 20);

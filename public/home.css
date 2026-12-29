@@ -38,7 +38,7 @@ header.top nav a:hover,header.top nav a[aria-current]{color:var(--teal);border-c
 .mnav[hidden]{display:none}
 .mnav a{padding:12px 14px;border-radius:14px;text-decoration:none;font-weight:600}
 .mnav .btn{justify-content:center;margin-top:6px;color:#fff}
-@media(max-width:860px){header.top nav,header.top>.btn{display:none}.iconbtn{display:grid}}
+@media(max-width:1060px){header.top nav,header.top>.btn{display:none}.iconbtn{display:grid}}
 
 /* hero card */
 .herocard{background:var(--gold);border-radius:44px;margin:0 12px;overflow:hidden}

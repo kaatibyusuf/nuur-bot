@@ -168,7 +168,7 @@ test('/repeat, the Same as yesterday button and templates', async () => {
   const rows = last(tg).r.flat().map((b) => b[0]);
   assert.deepEqual(rows, ['Same as yesterday', 'Fajr, then ten pages']);
   await handleUpdate(cb(13, 'rp'), d);
-  assert.match(last(tg).t, /Saved\. Today's priority: Finish the report/);
+  assert.match(tg.out.at(-2).t, /Saved\. Today's priority: Finish the report/);
   assert.equal((await db.getCheckin(13, '2026-12-01')).mood, 4);
   // template button, and /repeat as a command
   const x = await member(14);
@@ -178,7 +178,7 @@ test('/repeat, the Same as yesterday button and templates', async () => {
   assert.match(last(x.tg).t, /Start with \/checkin/);
   await handleUpdate(msg(14, '/checkin'), x.d); await handleUpdate(cb(14, 'yd:no'), x.d); await handleUpdate(cb(14, 'mood:2'), x.d);
   await handleUpdate(cb(14, 'tp:0'), x.d);
-  assert.match(last(x.tg).t, /Today's priority: Deep work/);
+  assert.match(x.tg.out.at(-2).t, /Today's priority: Deep work/);
   const y = await member(15, { plan_until: null });
   await handleUpdate(msg(15, '/checkin'), y.d); await handleUpdate(cb(15, 'mood:3'), y.d);
   assert.equal(last(y.tg).r, undefined); // free members see no extra buttons

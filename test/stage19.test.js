@@ -168,7 +168,7 @@ test('/language switches the daily prompt, questions and buttons; English is unt
   await handleUpdate(cb(10, 'mood:4'), d);
   assert.match(last(tg).t, /Mene ne babban aikin/);
   await handleUpdate(msg(10, 'Rubuta rahoto'), d);
-  assert.match(last(tg).t, /^An adana\. Babban aikin yau: Rubuta rahoto/);
+  assert.match(tg.out.at(-2).t, /^An adana\. Babban aikin yau: Rubuta rahoto/);
   await handleUpdate(msg(10, '/language pidgin'), d);
   assert.equal(db.users.get(10).lang, 'pcm');
   await handleUpdate(msg(10, '/language english'), d);

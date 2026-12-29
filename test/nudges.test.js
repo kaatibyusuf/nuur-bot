@@ -57,17 +57,17 @@ test('tapping Finish my check-in restarts the check-in and allows a later nudge'
   assert.equal(db.users.get(4).ctx.started, at(75).toISOString());
 });
 
-test('the third check-in offers the free trial, the fifth offers an invite link', async () => {
+test('the fifth check-in offers the free trial, the tenth offers an invite link', async () => {
   const { db, tg, d } = await member(5);
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 10; i++) {
     const day = new Date(Date.UTC(2026, 11, i, 7, 30));
     await handleUpdate(msg(5, '/checkin'), d(day));
     if (i > 1) await handleUpdate(cb(5, 'yd:yes'), d(day));
     await handleUpdate(cb(5, 'mood:4'), d(day));
     await handleUpdate(msg(5, `Priority ${i}`), d(day));
     const texts = tg.out.map((m) => m.t);
-    if (i === 3) assert.ok(texts.some((t) => t === trialOffer()));
-    if (i < 3) assert.ok(!texts.some((t) => t === trialOffer()));
+    if (i === 5) assert.ok(texts.some((t) => t === trialOffer()));
+    if (i < 5) assert.ok(!texts.some((t) => t === trialOffer()));
   }
   const inv = tg.out.filter((m) => /Know someone who would gain/.test(m.t));
   assert.equal(inv.length, 1);
@@ -76,7 +76,7 @@ test('the third check-in offers the free trial, the fifth offers an invite link'
 
 test('no trial offer for premium members or those who already used the trial', async () => {
   const p = await member(6, { trial_used: true });
-  for (let i = 1; i <= 3; i++) {
+  for (let i = 1; i <= 5; i++) {
     const day = new Date(Date.UTC(2026, 11, i, 7, 30));
     await handleUpdate(msg(6, '/checkin'), p.d(day));
     if (i > 1) await handleUpdate(cb(6, 'yd:yes'), p.d(day));

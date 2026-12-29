@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your dashboard: Nuur</title>
+<meta name="description" content="See your streak, check-ins, goals and reading in one place.">
+<meta property="og:title" content="Your Nuur dashboard">
+<meta property="og:description" content="See your streak, check-ins, goals and reading in one place.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F6CB5B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/lexend-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="115.2" fill="var(--logo-bg,#0E1A2B)"/><g transform="translate(112.63999999999999,128.18506024096382) scale(1.7272289156626508)"><path d="M151.0,100.0 V0" fill="none" stroke="#F0A92A" stroke-width="30" /><path d="M15.0,148.0 V49.0 A34,34 0 0 1 83.0,49.0 V99.0 A34,34 0 0 0 151.0,99.0" fill="none" stroke="#FFF3D1" stroke-width="30" /></g></symbol><symbol id="wm" viewBox="0 0 395 148"><path d="M15,148 V49 A34,34 0 0 1 83,49 V99 A34,34 0 0 0 151,99 V0" fill="none" stroke="currentColor" stroke-width="30"/><path d="M215,0 V99 A34,34 0 0 0 283,99 V0" fill="none" stroke="currentColor" stroke-width="30"/><path d="M347,148 V49 A34,34 0 0 1 381,15 h14" fill="none" stroke="currentColor" stroke-width="30"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Nuur home"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><svg class="wm" width="61" height="23" viewBox="0 0 395 148" aria-hidden="true"><use href="#wm"/></svg><span class="sr">Nuur</span></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/features">Features</a><a href="/plans">Plans</a><a href="/reading">Reading community</a><a href="/faqs">Questions</a><a href="/dashboard" aria-current="page">My dashboard</a></nav>
+  <a class="btn sm" href="https://t.me/NuurGrowthBot">Open Nuur</a>
+  <button class="iconbtn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="/">Home</a><a href="/features">Features</a><a href="/plans">Plans</a><a href="/reading">Reading community</a><a href="/faqs">Questions</a><a href="/dashboard">My dashboard</a><a class="btn" href="https://t.me/NuurGrowthBot">Open Nuur</a></nav>
+<main id="main">
+<p class="d-note" id="wait" role="status">Opening your dashboard.</p>
+
+<section class="d-in" id="signin" hidden>
+  <div>
+    <h1>Your growth, on one page.</h1>
+    <p class="lead">See your streak, your check-ins, your goals and your reading. Nuur signs you in through Telegram, so there is no password to remember.</p>
+    <p class="d-msg" id="why" role="alert" hidden></p>
+    <div class="d-acts"><a class="btn" href="https://t.me/NuurGrowthBot?start=dashboard">Get my sign-in link</a><a class="btn line" href="#example">See an example</a></div>
+    <div class="d-new"><h2>New to Nuur?</h2><p>Your account is free. Answer three short questions on Telegram, do your first check-in, and your page opens from there.</p><a class="btn gold" href="https://t.me/NuurGrowthBot?start=signup">Create my account</a></div>
+  </div>
+  <div>
+    <ol class="d-steps">
+      <li><b>Open Nuur on Telegram.</b> Tap Start, or send /dashboard.</li>
+      <li><b>Tap “Open my dashboard”.</b> The button works once, for 10 minutes.</li>
+      <li><b>You are in.</b> This browser stays signed in for 30 days, or until you sign out.</li>
+    </ol>
+    <p class="d-safe">Your dashboard is private to you. We use one cookie, only to keep you signed in. <a href="/privacy">What we keep</a></p>
+  </div>
+</section>
+
+<div id="dash" hidden>
+  <p class="d-example" id="sample" hidden>This is an example with made-up details. <a href="https://t.me/NuurGrowthBot?start=dashboard">Get your own</a></p>
+  <section class="d-hero">
+    <div>
+      <p class="d-hi" id="hi"></p>
+      <h1 id="streak"></h1>
+      <p class="d-today" id="today"></p>
+      <dl class="d-facts" id="facts"></dl>
+      <a class="btn" id="open" href="https://t.me/NuurGrowthBot">Open Nuur</a>
+    </div>
+    <div class="d-cal">
+      <h2 id="calh">The last 12 weeks</h2>
+      <div class="d-grid" id="grid" role="img"></div>
+      <ul class="d-key" aria-hidden="true"><li><i class="on"></i>Checked in</li><li id="kheld"><i class="held"></i>Streak held</li><li><i></i>No check-in</li></ul>
+    </div>
+  </section>
+  <div class="d-body">
+    <section>
+      <h2>Your last check-ins</h2>
+      <p class="d-sub" id="mood"></p>
+      <ul class="d-list" id="recent"></ul>
+    </section>
+    <div class="d-side" id="side"></div>
+  </div>
+  <p class="d-foot"><span id="plan"></span><a href="/invite" id="mycard">Make your reader card</a><button type="button" id="out">Sign out</button></p>
+</div>
+<noscript><p class="d-note">The dashboard needs JavaScript. You can see the same details in Telegram with /progress and /goals.</p></noscript>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><a class="brand w" href="/" style="--logo-bg:#1B2F4A"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><svg class="wm" width="61" height="23" viewBox="0 0 395 148" aria-hidden="true"><use href="#wm"/></svg><span class="sr">Nuur</span></a><p class="d">A minute a day to grow.</p></div>
+      <div><h4>Product</h4><ul><li><a href="/features">Features</a></li><li><a href="/plans">Free and premium</a></li><li><a href="/#demo">How it works</a></li><li><a href="/reading">Reading community</a></li><li><a href="/readers">What readers say</a></li><li><a href="/invite">Make your reader card</a></li><li><a href="/dashboard">My dashboard</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">Everything Nuur is</a></li><li><a href="/faqs">Questions</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h4>On Telegram</h4><ul><li><a href="https://t.me/NuurGrowthBot">Open Nuur</a></li><li><a href="https://t.me/+VasQth0oOow0NTY0">Book club channel</a></li></ul></div>
+    </div>
+    <div class="sig"><span>© 2026 Nuur. Nuur is an automated assistant, not a person. Mentors are real people.</span><span>Built for the Nuur community</span></div>
+  </div>
+</footer>
+<script src="/home.js"></script>
+<script src="/dashboard.js"></script>
+</body>
+</html>

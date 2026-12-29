@@ -1,13 +1,14 @@
-/* Reading community registration. For a new month, change MONTH, CLOSES and the short label here, and the date in the notes on
-   index.html, reading.html and readers.html. After CLOSES every join button switches itself off. */
+/* Reading community registration. This list is the only thing to change for a new month.
+   To open Month 4: fill in its opens and closes (Lagos time) and its price, then push. The price here is only what the page shows.
+   What people pay is the price of the product in Bachs, so change both.
+   While opens is empty, the join buttons lead to the waiting list. After closes, the next month in the list takes over by itself. */
 (function () {
-  var MONTH = 'Month 3';
-  var CLOSES = new Date('2027-01-01T00:00:00+01:00'); // the end of 31 December 2026, Lagos time
-  window.NUUR_REG = { month: MONTH, short: 'Closes 31 December', open: function () { return new Date() < CLOSES; } }; // used on the reader cards
-  var links = [].slice.call(document.querySelectorAll('a[href*="selar.com/11p506245t"]'));
-  var notes = [].slice.call(document.querySelectorAll('[data-reg]'));
-  var original = notes.map(function (n) { return n.innerHTML; });
-  var timer;
+  var ROUNDS = [
+    { month: 'Month 3', opens: '2026-12-01T00:00:00+01:00', closes: '2027-01-01T00:00:00+01:00', price: '₦3,000' },
+    { month: 'Month 4', opens: '', closes: '', price: '₦3,000' }
+  ];
+  var all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  var links = all('a[data-join]').map(function (a) { return { a: a, text: a.textContent }; });
 
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function left(ms) {
@@ -16,22 +17,43 @@
     if (h) return plural(h, 'hour') + (m % 60 ? ' ' + plural(m % 60, 'minute') : '');
     return m > 0 ? plural(m, 'minute') : 'less than a minute';
   }
-  function close() {
-    links.forEach(function (a) {
-      a.removeAttribute('href');
-      a.setAttribute('aria-disabled', 'true');
-      a.classList.add('off');
-      a.textContent = 'Registration closed';
+  // The last minute people can join, in Lagos (always one hour ahead of UTC), as "Thursday 31 December, 11:59 pm".
+  function last(r, short) {
+    var t = new Date(Date.parse(r.closes) - 60000 + 3600000), h = t.getUTCHours(), m = t.getUTCMinutes();
+    var D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var day = t.getUTCDate() + ' ' + M[t.getUTCMonth()];
+    return short ? day : D[t.getUTCDay()] + ' ' + day + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'am' : 'pm');
+  }
+  function state() {
+    var now = new Date(), i, r;
+    for (i = 0; i < ROUNDS.length; i++) {
+      r = ROUNDS[i];
+      if (r.closes && now >= new Date(r.closes)) continue;
+      return { round: r, open: !!r.opens && now >= new Date(r.opens) };
+    }
+    return { round: null, open: false };
+  }
+  function show() {
+    var s = state(), r = s.round;
+    links.forEach(function (l) {
+      var a = l.a;
+      if (!r) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.classList.add('off'); a.textContent = 'Registration closed'; return; }
+      a.setAttribute('href', '/join');
+      a.textContent = s.open ? l.text : 'Join the waiting list';
     });
-    notes.forEach(function (n) { n.classList.add('shut'); n.innerHTML = 'Registration for ' + MONTH + ' has closed. You can join when the next month opens.'; });
-    [].forEach.call(document.querySelectorAll('[data-reg-open]'), function (n) { n.hidden = true; });
-    clearInterval(timer);
+    all('[data-reg]').forEach(function (n) {
+      n.innerHTML = !r ? 'Registration has closed. You can join when the next month opens.'
+        : !s.open ? 'Registration for ' + r.month + ' is not open yet. Join the waiting list and you will hear from us on WhatsApp when it opens.'
+        : r.closes ? 'Registration for ' + r.month + ' closes on <b>' + last(r) + '</b> (Lagos time). <span class="left">' + left(new Date(r.closes) - new Date()) + ' left</span>'
+        : 'Registration for ' + r.month + ' is open.';
+    });
+    all('[data-reg-open]').forEach(function (n) { n.hidden = !s.open; });
+    if (r) { all('[data-reg-month]').forEach(function (n) { n.textContent = r.month; }); all('[data-reg-price]').forEach(function (n) { n.textContent = r.price; }); }
+    all('[data-reg-mid]').forEach(function (n) { if (r && !(s.open && r.closes)) n.textContent = s.open ? 'Yes, while registration for ' + r.month + ' is open.' : 'Registration for ' + r.month + ' is not open yet. Join the waiting list and you will hear from us when it opens.'; else if (r) n.textContent = 'Registration for ' + r.month + ' closes on ' + last(r) + ', Lagos time. After that, you can join when registration opens for the next month.'; });
   }
-  function tick() {
-    var ms = CLOSES - new Date();
-    if (ms <= 0) return close();
-    notes.forEach(function (n, i) { n.innerHTML = original[i] + ' <span class="left">' + left(ms) + ' left</span>'; });
-  }
-  tick();
-  if (new Date() < CLOSES) timer = setInterval(tick, 15000);
+  // Used by the reader cards and the /join page.
+  var first = state();
+  window.NUUR_REG = { month: first.round && first.round.month, short: first.round && first.round.closes ? 'Closes ' + last(first.round, true) : 'Open now', open: function () { return state().open; }, state: state };
+  show();
+  setInterval(show, 15000);
 })();

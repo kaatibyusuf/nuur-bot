@@ -31,7 +31,7 @@ test('/niyyah turns the reminder on and off, and a check-in then sends it', asyn
   await handleUpdate(msg(2, '/checkin'), d);
   await handleUpdate(cb(2, 'mood:3'), d);
   await handleUpdate(msg(2, 'Write the proposal'), d);
-  const m = tg.out[tg.out.length - 1].t;
+  const m = tg.out[tg.out.length - 2].t;
   assert.match(m, /Niyyah for today: "Write the proposal"/);
   await handleUpdate(msg(2, '/niyyah'), d);
   assert.equal(db.users.get(2).niyyah, false);

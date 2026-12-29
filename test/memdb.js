@@ -58,6 +58,7 @@ function baseMem() {
     async deleteGoal(c, id) { const i = goals.findIndex((x) => x.id === id && x.chat_id === c); if (i >= 0) goals.splice(i, 1); },
     async checkinRows(from, to) { return checkins.filter((x) => x.day >= from && x.day <= to).map((x) => ({ chat_id: x.chat_id, day: x.day })); },
     async listCheckinsBetween(c, from, to) { return checkins.filter((x) => x.chat_id === c && x.day >= from && x.day <= to).sort((a, z) => a.day.localeCompare(z.day)); },
+    async listUnfinishedSetups() { return [...users.values()].filter((u) => u.active && !u.onboarded && !u.last_setup_nudge).map((u) => ({ ...u })); },
     async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded).map((u) => ({ ...u })); }
   };
 }
@@ -80,6 +81,27 @@ export function mem() {
   db.countSessions = async ({ mentor_id, member_id, ym }) => sessions.filter((s) => s.ym === ym && (mentor_id == null || (s.mentor_id === mentor_id && ['requested', 'accepted', 'done'].includes(s.status))) && (member_id == null || s.member_id === member_id)).length;
   db.findSessionNeedingContact = async (m) => { const s = sessions.filter((x) => x.member_id === m && x.status === 'accepted' && !x.contact_shared).pop(); return s ? { ...s } : null; };
   db.getLatestSession = async (m) => { const s = sessions.filter((x) => x.member_id === m).pop(); return s ? { ...s } : null; };
+  const web = []; db.web = web;
+  const drop = (f) => { for (let i = web.length - 1; i >= 0; i--) if (f(web[i])) web.splice(i, 1); };
+  db.addWebLink = async (c, hash, until) => { drop((k) => k.chat_id === c && k.kind === 'link'); web.push({ hash, kind: 'link', chat_id: c, expires_at: until }); };
+  db.takeWebLink = async (hash, nowIso) => { const k = web.find((x) => x.hash === hash && x.kind === 'link' && x.expires_at > nowIso); if (!k) return null; drop((x) => x === k); return k.chat_id; };
+  db.addWebSession = async (c, hash, until) => { web.push({ hash, kind: 'session', chat_id: c, expires_at: until }); };
+  db.getWebSession = async (hash, nowIso) => { const k = web.find((x) => x.hash === hash && x.kind === 'session' && x.expires_at > nowIso); return k ? k.chat_id : null; };
+  db.deleteWebKey = async (hash) => drop((k) => k.hash === hash);
+  db.deleteWebKeys = async (c) => drop((k) => k.chat_id === c);
+  db.purgeWebKeys = async (nowIso) => drop((k) => k.expires_at < nowIso);
+  const wipe = db.deleteAll; db.deleteAll = async (c) => { drop((k) => k.chat_id === c); return wipe(c); };
+  const sign = []; db.sign = sign; let sgid = 1;
+  db.addSignup = async (row) => { if (sign.some((x) => x.phone === row.phone && x.month === row.month)) return null; const x = { id: sgid++, created_at: row.agreed_at, paid_at: null, ...row }; sign.push(x); return { ...x }; };
+  db.updateSignup = async (phone, month, p) => { const x = sign.find((k) => k.phone === phone && k.month === month && !k.paid_at); if (!x) return null; Object.assign(x, p); return { ...x }; };
+  db.getSignup = async (phone, month) => sign.find((k) => k.phone === phone && k.month === month) || null;
+  db.getSignupById = async (id) => sign.find((k) => k.id === id) || null;
+  db.settleSignup = async (id, p) => { const x = sign.find((k) => k.id === id && !k.pay_ref); if (!x) return null; Object.assign(x, p); return { ...x }; };
+  db.countSignupsSince = async (iso) => sign.filter((x) => x.created_at >= iso).length;
+  db.listSignups = async () => sign.map((x) => ({ ...x }));
+  db.findSignups = async (f, v) => sign.filter((x) => x[f] === v);
+  db.markSignups = async (ids, at) => sign.filter((x) => ids.includes(x.id)).map((x) => Object.assign(x, at ? { paid_at: at } : { paid_at: null, pay_ref: null }));
+  db.removeSignups = async (ids) => { const out = sign.filter((x) => ids.includes(x.id)); for (const o of out) sign.splice(sign.indexOf(o), 1); return out; };
   const seen = new Set();
   db.seen = seen;
   db.claim = async (c, field, value) => { const u = db.users.get(c); if (!u || u[field] === value) return false; u[field] = value; return true; };

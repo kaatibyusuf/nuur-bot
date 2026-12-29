@@ -86,3 +86,4 @@
 .cards2 ul{margin:0;padding-left:1.2em;color:var(--muted);display:grid;gap:8px}
 @media(max-width:760px){.cards2{grid-template-columns:1fr}}
 .wall.two2{columns:2;max-width:820px;margin-inline:0}@media(max-width:620px){.wall.two2{columns:1}}
+.price [hidden]{display:none}

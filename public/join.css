@@ -1,0 +1,43 @@
+/* The /join form and the privacy page: extends home.css, flat colours only. */
+[hidden]{display:none!important}
+.j-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:start;max-width:1120px;margin:0 auto;padding:56px 24px 150px}
+.j-grid h1,.p-doc h1{font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.035em;margin:0 0 16px}
+.lead{color:var(--muted);font-size:1.12rem;max-width:34rem}
+#form{margin-top:34px}
+.fld{margin:0 0 24px;border:0;padding:0;min-width:0}
+.fld>label:not(.agree),.fld>legend{display:block;font-weight:600;margin-bottom:8px;padding:0}
+.fld small{color:var(--muted);font-weight:400}
+.fld input[type=text],.fld input[type=tel],.fld input[type=email]{width:100%;font:600 1.0625rem/1.4 var(--sans);color:var(--navy);padding:15px 20px;border:2px solid var(--navy);border-radius:18px;background:#fff}
+.fld input::placeholder{color:#6B7686;font-weight:400}
+.fld input[aria-invalid=true]{border-color:#A3261B;background:#FFF6F4}
+.help{color:var(--muted);font-size:.93rem;margin-top:8px}
+.err{color:#A3261B;font-weight:600;font-size:.95rem;margin-top:8px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.goals label{position:relative;cursor:pointer;display:block}
+.goals input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.goals span{display:flex;align-items:center;height:100%;min-height:54px;padding:12px 18px;border:2px solid var(--line);border-radius:18px;font-weight:600;line-height:1.3}
+.goals input:checked+span{background:var(--cream);border-color:var(--navy)}
+.goals input:focus-visible+span,.fld input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.agree{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.agree input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--teal)}
+.agree a,.p-doc p a,.j-msg a{color:var(--teal);font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#send{font-family:var(--sans);font-size:1.0625rem}#send:disabled{opacity:.6;cursor:default;transform:none}
+.j-msg{margin-top:16px;font-weight:600;min-height:1.6em}
+#done{margin-top:34px;background:var(--cream);border-radius:30px;padding:30px;outline:0}
+#done h2{font-size:1.7rem}#done p{margin:12px 0 24px}#done .row2{display:flex;flex-wrap:wrap;gap:12px}
+.j-side{background:var(--gold);border-radius:36px;padding:36px;position:sticky;top:24px}
+.j-month{font-weight:800;font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
+.j-price{margin-top:10px}.j-price b{display:block;font-weight:800;font-size:3rem;line-height:1.1;letter-spacing:-.03em}
+.j-side h2{font-size:1.15rem;margin-top:28px;letter-spacing:-.01em}
+.j-side ul{list-style:none;margin:8px 0 0;padding:0}
+.j-side li{padding:12px 0;border-bottom:1px solid #0E1A2B33}
+.j-rule{margin-top:18px;font-size:.95rem}
+.p-doc{max-width:44rem;margin:0 auto;padding:56px 24px 150px}
+.p-doc h2{font-size:1.5rem;margin:44px 0 12px}
+.p-doc p,.p-doc li{line-height:1.65}.p-doc p+p{margin-top:14px}
+.p-doc ul{margin:16px 0 0;padding-left:1.2em}.p-doc li{margin-top:10px}
+.p-date{color:var(--muted);font-size:.95rem}
+#forget{margin:24px 0;background:var(--soft);border-radius:30px;padding:28px}
+@media(max-width:900px){.j-grid{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:110px}.j-side{position:static;padding:28px;border-radius:30px}}
+@media(max-width:480px){.goals{grid-template-columns:1fr}#form #send{width:100%;justify-content:center}}
