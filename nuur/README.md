@@ -107,3 +107,6 @@ Every book message carries a "Join the book club" button to https://t.me/+VasQth
 ## More free tools (stage 26)
 Run sql/stage14.sql first (it includes the stage 13 niyyah column). All are off unless the member turns them on, except milestone cards (on, /cards turns them off).
 /wird, /fasting, /read, /kind, /quiet, /goalcheck, /circlesummary, /cards, /health. Code in lib/features.js; the shareable card is public/card.html. Set SITE_URL in Vercel when the domain changes.
+
+## About page (stage 27)
+/about ("Everything Nuur is") is a public page built from the Nuur overview doc. It is linked from the header, the mobile menu and the footer on every page.
