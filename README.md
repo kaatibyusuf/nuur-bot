@@ -8,7 +8,7 @@ Nuur is an automated assistant, not a person. Private chats only.
 Free: /prayer /invite
 Premium: /programmes /programme /stopprogramme /habits /addhabit /partner /pair /unpair /join /board /report /ask /circle /joincircle /leavecircle /insights /session /contact
 Mentors (members who are mentors): /inbox /answer /accept /decline /done
-Admin (ADMIN_CHAT_ID only): /addmentor ID topics /removementor ID /mentors /mentorcap ID DAILY MONTHLY /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. /signups [month number] [csv] /paid N /unpaid N /removesignup N. Reply to a forwarded question to answer it.
+Admin (ADMIN_CHAT_ID only): /addmentor ID topics /removementor ID /mentors /mentorcap ID DAILY MONTHLY /newcode [days] [count] /grant ID [days] /revoke ID /members /newchallenge DAYS TITLE /endchallenge /stats /broadcast MESSAGE /broadcaststatus /stopbroadcast. /signups [month number] [csv] /paid N /unpaid N /removesignup N /renewals [month number]. Reply to a forwarded question to answer it.
 
 ## Setup
 1. Telegram: message @BotFather, send /newbot, keep the token.
@@ -207,6 +207,10 @@ Run `sql/stage27.sql` in Supabase first (it also covers stages 24 to 26). Code: 
 
 Run `sql/stage28.sql` in Supabase first (it also covers stages 24 to 27). Code: `lib/bachs.js`, `api/bachs.js`. The reading community form opens a Bachs checkout for the product in `PRODUCTS`, and the signup is marked as paid by the notice from Bachs and again when the person comes back to `/join` (counted once). Premium codes still use Selar.
 
-Vercel variables: `BACHS_API_KEY` (server only; `sk_live_` uses the live product, `sk_sandbox_` the test one), `BACHS_WEBHOOK_SECRET`, and optionally `READING_GROUP_URL` (the WhatsApp invite, shown only after a confirmed payment). In Bachs, open Developer Portal, Webhooks, Add destination: `https://nuurbot.app/api/bachs`, event `checkout.completed`, then copy its signing secret. Sandbox and live have separate keys, webhooks and secrets.
+Vercel variables: `BACHS_API_KEY` (server only; `sk_live_` uses the live product, `sk_sandbox_` the test one), `BACHS_WEBHOOK_SECRET`, and optionally `READING_GROUP_URL` (the WhatsApp invite, shown only after a confirmed payment). In Bachs, open Developer Portal, Webhooks, Add destination: `https://www.nuurbot.app/api/bachs` (with www: the address without it redirects, and Bachs does not follow redirects), event `checkout.completed`, then copy its signing secret. Sandbox and live have separate keys, webhooks and secrets.
 
 Check a key and the product without taking a payment: `$env:BACHS_API_KEY = Read-Host "Bachs key"; node scripts/bachs-check.mjs; Remove-Item Env:BACHS_API_KEY`.
+
+## Stage 29: renewals
+
+No SQL. Code: `lib/renewals.js`. `/renewals` (owner only) compares this month with the one before and lists who paid last month but not this month, with a WhatsApp link for each and a reminder to forward. `/renewals 4` looks at a chosen month. After registration closes, readers who are renewing have `GRACE_DAYS` (3) more through `/join#renew`; after that the list becomes who to remove from the group. The dates come from `ROUNDS` in `public/register.js`. Payments made outside the form count only if the person is on the list and marked with `/paid`.

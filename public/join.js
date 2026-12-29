@@ -8,7 +8,7 @@
     var s = reg(), r = s.round;
     if (sent) return;
     if (!r) { $('title').textContent = 'Registration is closed'; $('lead').textContent = 'The next month has not been announced yet. Please check back soon.'; form.hidden = true; return; }
-    $('title').textContent = s.open ? 'Join ' + r.month.replace(' ', '\u00a0') + ' of the reading community' : 'Join the ' + r.month.replace(' ', '\u00a0') + ' waiting list';
+    $('title').textContent = s.renewUntil ? 'Renew your place in ' + r.month.replace(' ', '\u00a0') : s.open ? 'Join ' + r.month.replace(' ', '\u00a0') + ' of the reading community' : 'Join the ' + r.month.replace(' ', '\u00a0') + ' waiting list';
     $('lead').textContent = s.open ? 'Tell us who you are, then pay. It takes about a minute.' : 'Leave your details. There is nothing to pay today.';
     $('h-email').hidden = !s.open;
     if (!send.disabled) send.textContent = label();

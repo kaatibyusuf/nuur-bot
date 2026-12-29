@@ -1,8 +1,10 @@
 /* Reading community registration. This list is the only thing to change for a new month.
    To open Month 4: fill in its opens and closes (Lagos time) and its price, then push. The price here is only what the page shows.
    What people pay is the price of the product in Bachs, so change both.
+   Readers who are renewing get GRACE_DAYS more after closes, but only through the /join#renew link that /renewals gives you.
    While opens is empty, the join buttons lead to the waiting list. After closes, the next month in the list takes over by itself. */
 (function () {
+  var GRACE_DAYS = 3;
   var ROUNDS = [
     { month: 'Month 3', opens: '2026-12-01T00:00:00+01:00', closes: '2027-01-01T00:00:00+01:00', price: '₦3,000' },
     { month: 'Month 4', opens: '', closes: '', price: '₦3,000' }
@@ -18,16 +20,17 @@
     return m > 0 ? plural(m, 'minute') : 'less than a minute';
   }
   // The last minute people can join, in Lagos (always one hour ahead of UTC), as "Thursday 31 December, 11:59 pm".
-  function last(r, short) {
-    var t = new Date(Date.parse(r.closes) - 60000 + 3600000), h = t.getUTCHours(), m = t.getUTCMinutes();
+  function last(r, short, end) {
+    var t = new Date((end || Date.parse(r.closes)) - 60000 + 3600000), h = t.getUTCHours(), m = t.getUTCMinutes();
     var D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     var day = t.getUTCDate() + ' ' + M[t.getUTCMonth()];
     return short ? day : D[t.getUTCDay()] + ' ' + day + ', ' + (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'am' : 'pm');
   }
   function state() {
-    var now = new Date(), i, r;
+    var now = new Date(), renew = typeof location !== 'undefined' && location.hash === '#renew', i, r, end;
     for (i = 0; i < ROUNDS.length; i++) {
-      r = ROUNDS[i];
+      r = ROUNDS[i]; end = Date.parse(r.closes) + GRACE_DAYS * 86400000;
+      if (renew && r.opens && r.closes && now >= new Date(r.closes) && now < end) return { round: r, open: true, renewUntil: end };
       if (r.closes && now >= new Date(r.closes)) continue;
       return { round: r, open: !!r.opens && now >= new Date(r.opens) };
     }
@@ -44,6 +47,7 @@
     all('[data-reg]').forEach(function (n) {
       n.innerHTML = !r ? 'Registration has closed. You can join when the next month opens.'
         : !s.open ? 'Registration for ' + r.month + ' is not open yet. Join the waiting list and you will hear from us on WhatsApp when it opens.'
+        : s.renewUntil ? 'You can renew for ' + r.month + ' until <b>' + last(r, false, s.renewUntil) + '</b> (Lagos time). <span class="left">' + left(s.renewUntil - new Date()) + ' left</span>'
         : r.closes ? 'Registration for ' + r.month + ' closes on <b>' + last(r) + '</b> (Lagos time). <span class="left">' + left(new Date(r.closes) - new Date()) + ' left</span>'
         : 'Registration for ' + r.month + ' is open.';
     });
