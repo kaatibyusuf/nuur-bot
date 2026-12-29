@@ -1,5 +1,6 @@
 import { promptFor } from './prompts.js';
 import { niyyahLine, niyyahCommand } from './niyyah.js';
+import { FEATURE_COMMANDS, featureCommand, featureState, wirdCallback, wirdAsk, readCallback, fastCallback, goalCheckCallback, milestoneCard, inQuiet, featuresDue, featuresCron } from './features.js';
 import { validTz, localParts, parseTime, addDays, computeStreak, validDate, daysBetween, dayName, days } from './util.js';
 import { adminBroadcast, broadcastCallback, runBroadcasts } from './broadcast.js';
 import { circleInviteStart } from './circlelink.js';
@@ -36,6 +37,15 @@ const HELP = [
   '/whoami - show your chat id',
   '/weekly - turn the Friday weekly review on or off',
   '/niyyah - turn on a short niyyah reminder after each check-in',
+  '/wird - set a small daily wird and mark it done',
+  '/fasting - reminders the evening before Sunnah fasts',
+  '/read - log this month\'s book and a takeaway',
+  '/kind - log a good deed',
+  '/quiet - hours when I will not message you, e.g. /quiet 22:00-05:00',
+  '/goalcheck - a Sunday check on your goals',
+  '/circlesummary - an evening count of your circle\'s check-ins',
+  '/cards - turn milestone cards on or off',
+  '/health - check your reminder settings',
   '/progress - your streak and last 7 days',
   'Premium also has /ask, /session, /circle and /insights. See /premium.',
   '/name - change the name I call you',
@@ -192,6 +202,8 @@ async function savePriority(chat, user, priority, deps) {
   const when = user.remind_prayer ? `after ${user.remind_prayer[0].toUpperCase() + user.remind_prayer.slice(1)} tomorrow` : `at ${user.remind_time} tomorrow`;
   await tg.send(chat, `Saved. Today's priority: ${priority}\nStreak: ${days(s.current)}.${frozen ? '\n\nYesterday was missed, so I used your streak freeze for this month. Your streak is safe.' : ''}\n\nI will remind you ${when}.`);
   if (user.niyyah === true) await tg.send(chat, niyyahLine(priority, date));
+  await wirdAsk(chat, user, date, deps);
+  await milestoneCard(chat, user, s.current, deps);
   if (s.current === 7 && upsellOk(user, date, deps.now)) {
     await tg.send(chat, upsellMessage('streak', user));
     await db.saveUser(chat, { last_upsell: date });
@@ -246,6 +258,7 @@ async function onText(chat, text, deps, replyText) {
       case '/addgoal': return user.onboarded ? beginGoal(chat, deps) : tg.send(chat, 'Finish setup first. Send /start.');
       case '/prompt': return tg.send(chat, 'Today\'s prompt:\n' + promptFor(localParts(user.tz, deps.now).date));
       case '/weekly': { const on = user.weekly === false; await db.saveUser(chat, { weekly: on }); return tg.send(chat, on ? 'Weekly review is on. I will send it on Friday evenings.' : 'Weekly review is off. Send /weekly to turn it on again.'); }
+      case '/health': case '/quiet': case '/fasting': case '/wird': case '/read': case '/kind': case '/goalcheck': case '/circlesummary': case '/cards': return featureCommand(cmd, text, chat, user, deps);
       case '/niyyah': return user.onboarded ? niyyahCommand(chat, user, deps) : tg.send(chat, 'Finish setup first. Send /start.');
       case '/export': return doExport(chat, deps);
       case '/prayer': return user.onboarded ? showPrayer(chat, user, deps) : tg.send(chat, 'Finish setup first. Send /start.');
@@ -279,6 +292,7 @@ async function onText(chat, text, deps, replyText) {
       return finishTime(chat, user, t, deps);
     }
     case 'priority': return savePriority(chat, user, text.replace(/\s+/g, ' ').slice(0, 280), deps);
+    case 'wird_target': case 'takeaway': return featureState(user.state, text, chat, user, deps);
     case 'habit_title': case 'ask': case 'session_note': case 'session_contact': return premiumState(user.state, text, chat, user, deps);
     case 'ask_topic': case 'session_topic': return tg.send(chat, 'Please tap one of the topic buttons above, or send the command again.');
     case 'goal_title': {
@@ -334,6 +348,10 @@ async function onCallback(cq, deps) {
       await db.saveUser(chat, { state: 'priority', ctx: { ...(user.ctx || {}), mood: n } });
       return tg.send(chat, 'What is your one priority today? Type it in one line.');
     }
+    case 'wd': return user.onboarded ? wirdCallback(val, chat, user, deps) : stale();
+    case 'rd': return user.onboarded ? readCallback(val, chat, user, deps) : stale();
+    case 'fs': return user.onboarded ? fastCallback(val, chat, user, deps) : stale();
+    case 'gc': return user.onboarded ? goalCheckCallback(val, chat, deps) : stale();
     case 'ga': return user.onboarded ? beginGoal(chat, deps) : stale();
     case 'gl': {
       if (user.state !== 'goal_deadline' || !(user.ctx && user.ctx.title)) return stale();
@@ -366,7 +384,7 @@ async function onCallback(cq, deps) {
 }
 
 export async function handleUpdate(u, deps) {
-  const d = { now: new Date(), admin: null, premiumUrl: '', trialSalt: '', botLink: 'https://t.me/NuurGrowthBot', ai: null, ...deps };
+  const d = { now: new Date(), admin: null, premiumUrl: '', trialSalt: '', botLink: 'https://t.me/NuurGrowthBot', siteUrl: 'https://nuur-bot.vercel.app', ai: null, ...deps };
   if (u && u.callback_query) return onCallback(u.callback_query, d);
   const m = u && u.message;
   if (m && m.contact && m.chat && m.chat.type === 'private') return trialContact(m.chat.id, m.contact, m.from && m.from.id, d);
@@ -386,13 +404,14 @@ export async function runReminders({ db, tg, now = new Date(), premiumUrl = '', 
   // Members who may need something right now go first, so a spent time budget only ever skips members with nothing to do.
   const needs = (u) => {
     const { date, hm, wd } = localParts(u.tz, now);
-    return dueForReminder(effectiveUser(u, now), now, false) || (u.weekly !== false && wd === 'Fri' && hm >= '18:00' && hm < '21:00' && u.last_review !== date) || bookDue(u, now) || isPremium(u, now);
+    return dueForReminder(effectiveUser(u, now), now, false) || (u.weekly !== false && wd === 'Fri' && hm >= '18:00' && hm < '21:00' && u.last_review !== date) || bookDue(u, now) || featuresDue(u, now) || isPremium(u, now);
   };
   const users = [...rotated.filter(needs), ...rotated.filter((u) => !needs(u))];
   const c = { reminded: 0, reviewed: 0, premium: 0, books: 0, aiLeft: 5 };
 
   async function one(u) {
     const { date, hm, wd } = localParts(u.tz, now);
+    if (inQuiet(u, hm)) return;
     try {
       if (dueForReminder(effectiveUser(u, now), now, false) && !(await db.getCheckin(u.chat_id, date)) && (await db.claim(u.chat_id, 'last_reminded', date))) {
         try {
@@ -429,6 +448,7 @@ export async function runReminders({ db, tg, now = new Date(), premiumUrl = '', 
         } catch (e) { await db.saveUser(u.chat_id, { last_review: u.last_review ?? null }).catch(() => {}); throw e; }
       }
       c.books += await bookCron(u, { db, tg, now });
+      await featuresCron(u, { db, tg, now });
       c.premium += await premiumCron(u, { db, tg, now, premiumUrl });
     } catch (e) {
       if (e.code === 403) await db.saveUser(u.chat_id, { active: false });

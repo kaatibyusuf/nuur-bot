@@ -103,3 +103,7 @@ Every book message carries a "Join the book club" button to https://t.me/+VasQth
 
 ## Niyyah (stage 24)
 /niyyah turns on a short intention reminder after each check-in (off by default, free for everyone). Run sql/stage13.sql first. Lines are in lib/niyyah.js.
+
+## More free tools (stage 26)
+Run sql/stage14.sql first (it includes the stage 13 niyyah column). All are off unless the member turns them on, except milestone cards (on, /cards turns them off).
+/wird, /fasting, /read, /kind, /quiet, /goalcheck, /circlesummary, /cards, /health. Code in lib/features.js; the shareable card is public/card.html. Set SITE_URL in Vercel when the domain changes.

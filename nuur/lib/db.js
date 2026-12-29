@@ -10,7 +10,7 @@ async function rest(path, { method = 'GET', body, prefer } = {}) {
   return t ? JSON.parse(t) : null;
 }
 const eq = (v) => encodeURIComponent(v);
-const CLAIMABLE = new Set(['last_reminded', 'last_review', 'last_notice', 'last_nudge', 'last_report', 'last_capacity_alert', 'last_book', 'last_channel_post']);
+const CLAIMABLE = new Set(['last_reminded', 'last_review', 'last_notice', 'last_nudge', 'last_report', 'last_capacity_alert', 'last_book', 'last_channel_post', 'last_fast', 'last_goalcheck', 'last_circlesum']);
 // Supabase returns at most 1000 rows per request by default and does not say so.
 // Anything that must see every row goes through restAll, which pages with a stable order.
 async function restAll(path, page = 1000) {
