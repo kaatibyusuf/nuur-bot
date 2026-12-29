@@ -200,3 +200,8 @@ footer{position:relative;z-index:1;background:var(--navy);color:#fff;padding:130
 
 .wm{display:block;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* reading community registration note */
+.reg{margin:18px 0 0;font-size:1rem;line-height:1.55;color:inherit}
+.reg .left{display:inline-block;margin-left:4px;background:var(--navy);color:var(--gold);border-radius:999px;padding:2px 14px;font-weight:600;white-space:nowrap}
+.btn.off{background:#E3DCCB;color:#4A5668;border-color:#E3DCCB;box-shadow:none;cursor:default;pointer-events:none}
