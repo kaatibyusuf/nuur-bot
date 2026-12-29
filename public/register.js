@@ -1,8 +1,9 @@
-/* Reading community registration. For a new month, change MONTH and CLOSES here, and the date in the notes on
+/* Reading community registration. For a new month, change MONTH, CLOSES and the short label here, and the date in the notes on
    index.html, reading.html and readers.html. After CLOSES every join button switches itself off. */
 (function () {
   var MONTH = 'Month 3';
   var CLOSES = new Date('2027-01-01T00:00:00+01:00'); // the end of 31 December 2026, Lagos time
+  window.NUUR_REG = { month: MONTH, short: 'Closes 31 December', open: function () { return new Date() < CLOSES; } }; // used on the reader cards
   var links = [].slice.call(document.querySelectorAll('a[href*="selar.com/11p506245t"]'));
   var notes = [].slice.call(document.querySelectorAll('[data-reg]'));
   var original = notes.map(function (n) { return n.innerHTML; });
