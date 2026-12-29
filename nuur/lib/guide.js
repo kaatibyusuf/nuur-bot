@@ -9,6 +9,7 @@ How a day works:
 2. Name one priority for the day and rate your mood. That is your daily report, and it takes about a minute.
 3. Each day you check in adds to your streak.
 
+Send /niyyah to get a short reminder to set your intention after each check-in. Send it again to turn it off.
 Send /prompt to see today's reflection prompt again.
 Change your name, reminder time or timezone with /name, /time and /timezone.`,
 
