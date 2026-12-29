@@ -219,3 +219,10 @@ test('the dashboard page: linked from every page, kept out of search, plain text
   assert.ok(named.length >= 4);
   for (const c of named) assert.ok(logic.includes(`case '${c}'`), c);
 });
+
+test('after paying, the side card shows what the person has instead of the offer', () => {
+  const page = pages['join.html'], code = pub('join.js');
+  assert.match(page, /id="mine" hidden/); assert.match(page, /What you have now/); assert.match(page, /Nothing is charged again by itself/);
+  assert.match(code, /\$\('offer'\)\.hidden = true; \$\('mine'\)\.hidden = false/);
+  assert.doesNotMatch(page, /chat\.whatsapp\.com/, 'the group link never sits in the page');
+});

@@ -51,6 +51,7 @@
     post(b).then(function (r) {
       if (r.status === 422 && r.d.fields) { again(); return errors(r.d.fields); }
       if (r.status !== 200 || !r.d.ok) throw 0;
+      if (r.d.already) mine(s.round.month);
       if (r.d.already) return finish('You already have a place.', 'This number and email are paid for ' + s.round.month + '. If you cannot find the group, check your WhatsApp messages.');
       if (!s.open) return finish('You are on the list.', 'You will hear from us on WhatsApp when ' + s.round.month + ' opens. While you wait, you can keep a daily check-in with Nuur on Telegram. It is free.');
       if (!r.d.pay) { again(); return say('Your details are saved, but the payment page did not open. Please try again in a minute.'); }
@@ -59,11 +60,18 @@
     }).catch(function () { again(); say('We could not save your details. Check your internet and try again.'); });
   });
 
+  // Someone who has paid sees what they have, not what they would get.
+  function mine(month, group) {
+    $('minem').textContent = $('minec').textContent = month;
+    $('mgroup').hidden = !group; $('mgroupt').hidden = !!group; if (group) $('mgroup').href = group;
+    $('offer').hidden = true; $('mine').hidden = false;
+  }
+
   // Back from Bachs. The server asks Bachs whether the payment went through; this page never decides it.
   function thanks(id, tries) {
     post({ action: 'paid', checkout_id: id }).catch(function () { return { d: {} }; }).then(function (r) {
       if (r.d.paid) {
-        $('title').textContent = 'Welcome to the reading community'; $('lead').textContent = '';
+        $('title').textContent = 'Welcome to the reading community'; $('lead').textContent = ''; mine(r.d.month, r.d.group);
         return finish('You are in.', 'Your place in ' + r.d.month + ' is paid. ' + (r.d.group ? 'Join the WhatsApp group now, so that you see the first task.' : 'We will add you to the group on WhatsApp.') + ' You can also keep a daily check-in with Nuur on Telegram.', r.d.group);
       }
       if (tries < 5) return setTimeout(function () { thanks(id, tries + 1); }, 3000);
@@ -74,7 +82,7 @@
   addEventListener('pageshow', function (e) { if (e.persisted) { send.disabled = false; send.textContent = label(); say(''); } });
   var back = /^chk_[A-Za-z0-9]+$/.exec(new URLSearchParams(location.search).get('checkout_id') || '');
   if (back) {
-    sent = true; form.hidden = true; [].forEach.call(document.querySelectorAll('[data-reg]'), function (x) { x.hidden = true; });
+    sent = true; form.hidden = true; $('offer').hidden = true; [].forEach.call(document.querySelectorAll('[data-reg]'), function (x) { x.hidden = true; });
     $('title').textContent = 'Checking your payment'; $('lead').textContent = 'This takes a few seconds.';
     thanks(back[0], 0);
   } else dress();

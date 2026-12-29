@@ -41,3 +41,5 @@
 #forget{margin:24px 0;background:var(--soft);border-radius:30px;padding:28px}
 @media(max-width:900px){.j-grid{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:110px}.j-side{position:static;padding:28px;border-radius:30px}}
 @media(max-width:480px){.goals{grid-template-columns:1fr}#form #send{width:100%;justify-content:center}}
+.j-paid{display:inline-block;margin-top:14px;background:var(--navy);color:#fff;border-radius:999px;padding:4px 18px;font-weight:600}
+.j-have a,.j-have b{display:block;font-weight:700;color:var(--navy)}.j-have span{display:block;font-size:.95rem;margin-top:2px}.j-have [hidden]{display:none}

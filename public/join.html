@@ -50,12 +50,24 @@
     </div>
     <noscript><p class="j-msg">The form needs JavaScript. Please turn it on, or open this page in another browser.</p></noscript>
   </section>
-  <aside class="j-side">
+  <aside class="j-side" id="offer">
     <p class="j-month" data-reg-month>Month 3</p>
     <p class="j-price" data-reg-open><b data-reg-price>₦3,000</b> One payment, through Bachs</p>
     <h2>What you get</h2>
     <ul><li>Your place in the month’s reading group.</li><li>The month’s book and the tracker.</li><li>Daily check-ins, weekly reviews, Jumuʿah with Sūratul-Kahf and the Intellectual Hub.</li></ul>
     <p class="j-rule">The book is not shared. It is for members only.</p>
+  </aside>
+  <aside class="j-side" id="mine" hidden>
+    <p class="j-month" id="minem"></p>
+    <p class="j-paid">Paid</p>
+    <h2>What you have now</h2>
+    <ul class="j-have">
+      <li><a id="mgroup" hidden>The reading group</a><b id="mgroupt">The reading group</b><span>Daily tasks, check-ins, weekly reviews, Jumuʿah with Sūratul-Kahf and the Intellectual Hub.</span></li>
+      <li><b>The month’s book and the tracker</b><span>Shared inside the group.</span></li>
+      <li><a href="/invite">Your reader card</a><span>Add your name and photo, then share it.</span></li>
+      <li><a href="/dashboard">Your Nuur dashboard</a><span>Free with Nuur on Telegram.</span></li>
+    </ul>
+    <p class="j-rule">This payment covers <span id="minec"></span> only. Nothing is charged again by itself. Please keep the book and the group link to yourself.</p>
   </aside>
 </div>
 </main>
