@@ -6,7 +6,7 @@ const pub = (f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf
 const html = pub('index.html');
 const css = pub('site.css');
 const js = pub('site.js');
-const pages = { 'index.html': html, 'faqs.html': pub('faqs.html'), 'features.html': pub('features.html'), 'about.html': pub('about.html') };
+const pages = { 'index.html': html, 'faqs.html': pub('faqs.html'), 'features.html': pub('features.html'), 'about.html': pub('about.html'), 'plans.html': pub('plans.html') };
 
 test('the landing page links to the bot and the book club, uses flat colours and holds no secrets', () => {
   assert.match(html, /href="https:\/\/t\.me\/NuurGrowthBot"/);
@@ -121,4 +121,12 @@ test('one large Nuur logo sits behind every page in both themes, in flat colours
   assert.match(css, /--pat: url\("data:image\/svg\+xml/);
   assert.ok((css.match(/--pat:/g) || []).length >= 3);
   assert.match(css, /body::before \{[^}]*var\(--pat\)[^}]*no-repeat/);
+});
+
+test('the plans page compares free and premium, explains joining, and is linked from every page', () => {
+  const p = pages['plans.html'];
+  for (const s of ['Free to start', '/trial', '/redeem', '/premium', 'Accountability partner', 'Real mentors', 'scope="row"']) assert.ok(p.includes(s), s);
+  assert.doesNotMatch(p, /gradient/i);
+  assert.doesNotMatch(p, /[\u2014]/);
+  for (const [name, t] of Object.entries(pages)) assert.match(t, /href="\/plans"/, name);
 });
