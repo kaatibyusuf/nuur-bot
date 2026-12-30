@@ -102,6 +102,14 @@ export function mem() {
   db.findSignups = async (f, v) => sign.filter((x) => x[f] === v);
   db.markSignups = async (ids, at) => sign.filter((x) => ids.includes(x.id)).map((x) => Object.assign(x, at ? { paid_at: at } : { paid_at: null, pay_ref: null }));
   db.removeSignups = async (ids) => { const out = sign.filter((x) => ids.includes(x.id)); for (const o of out) sign.splice(sign.indexOf(o), 1); return out; };
+  const income = [], steps = []; db.income = income; db.steps = steps; let inid = 1;
+  db.listSaleCodes = async () => [...db.codes.values()].filter((x) => /^sale/.test(x.note || ''));
+  db.listIncome = async () => income.map((x) => ({ ...x }));
+  db.addIncome = async (r) => { income.push({ id: inid++, ...r }); };
+  db.removeIncome = async (id) => { const i = income.findIndex((x) => x.id === id); if (i >= 0) income.splice(i, 1); };
+  db.adminDropoff = async () => ({ started: db.users.size, setup: 0, one: 0, three: 0, seven: 0, active7: 0, kept: [] });
+  db.listSteps = async (from) => steps.filter((x) => x.day >= from);
+  db.bumpStep = async (step) => { const day = db.today || new Date(Date.now() + 3600000).toISOString().slice(0, 10), x = steps.find((k) => k.day === day && k.step === step); if (x) x.n++; else steps.push({ day, step, n: 1, first_at: db.nowIso || new Date().toISOString() }); };
   const seen = new Set();
   db.seen = seen;
   db.claim = async (c, field, value) => { const u = db.users.get(c); if (!u || u[field] === value) return false; u[field] = value; return true; };

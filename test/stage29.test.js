@@ -8,7 +8,11 @@ import { mem2 as mem, bot } from './memdb.js';
 
 const ADMIN = 99, L = (s) => new Date(s + '+01:00');
 const file = readFileSync(new URL('../public/register.js', import.meta.url), 'utf8');
-const four = file.replace("month: 'Month 4', opens: '', closes: ''", "month: 'Month 4', opens: '2027-01-20T08:00:00+01:00', closes: '2027-02-01T00:00:00+01:00'");
+// Fixed dates, so these checks do not change when the real months do.
+const four = file.replace(/var ROUNDS = \[[\s\S]*?\];/, `var ROUNDS = [
+    { month: 'Month 3', opens: '2026-12-01T00:00:00+01:00', closes: '2027-01-01T00:00:00+01:00', price: '' },
+    { month: 'Month 4', opens: '2027-01-20T08:00:00+01:00', closes: '2027-02-01T00:00:00+01:00', price: '' }
+  ];`);
 const ROUNDS = parseRounds(four);
 let id = 1;
 const row = (name, month, paid, extra = {}) => ({ id: id++, name, month, phone: '+23480' + String(name.length * 1000 + name.charCodeAt(0)).padStart(8, '0'), email: name.toLowerCase() + '@x.co', kind: 'pay', created_at: '2026-12-30T09:00:00Z', paid_at: paid ? '2026-12-30T09:00:00Z' : null, ...extra });
@@ -17,8 +21,9 @@ const run = async (d, text = '/renewals', from = ADMIN) => { await handleUpdate(
 const people = () => [row('Amina', 'Month 3', 1), row('Bilal', 'Month 3', 1), row('Chidi', 'Month 3', 1), row('Dayo', 'Month 3', 1), row('Unpaid', 'Month 3', 0), row('Amina', 'Month 4', 1), row('Bilal', 'Month 4', 0), row('Chidi', 'Month 4', 0, { kind: 'wait' }), row('Newcomer', 'Month 4', 1)];
 
 test('the months are read from the live list on the website', async () => {
-  assert.deepEqual(parseRounds(file).map((r) => r.month), ['Month 3', 'Month 4']);
-  assert.equal(parseRounds(file)[0].closes, L('2027-01-01T00:00:00').getTime()); assert.equal(parseRounds(file)[1].opens, null);
+  const live = parseRounds(file);
+  assert.ok(live.length >= 2);
+  live.forEach((r, i) => { assert.ok(!r.closes || r.closes > r.opens, r.month); if (i) assert.ok(!r.opens || r.opens >= live[i - 1].closes, `${r.month} opens before the month above it closes`); });
   assert.equal(ROUNDS[1].grace, 3);
   assert.equal((await loadRounds(async () => ({ ok: true, text: async () => four }))).length, 2);
   const keep = console.error; console.error = () => {};

@@ -36,6 +36,12 @@
     $('next').className = group ? 'btn line' : 'btn';
     $('done').hidden = false; $('done').focus();
   }
+  // Adds one to a daily total, once a visit: no name or number is sent, and the form never waits for it.
+  function step(name) {
+    try { if (sessionStorage.getItem('nuur-' + name)) return; sessionStorage.setItem('nuur-' + name, '1'); } catch (e) { return; }
+    try { fetch('/api/web', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'step', step: name }) }).catch(function () {}); } catch (e) { /* counting is optional */ }
+  }
+  form.addEventListener('input', function () { step('start'); });
   FIELDS.forEach(function (k) { $(k).addEventListener(k === 'agree' ? 'change' : 'input', function () { error(k, ''); }); });
 
   form.addEventListener('submit', function (ev) {
@@ -85,6 +91,6 @@
     sent = true; form.hidden = true; $('offer').hidden = true; [].forEach.call(document.querySelectorAll('[data-reg]'), function (x) { x.hidden = true; });
     $('title').textContent = 'Checking your payment'; $('lead').textContent = 'This takes a few seconds.';
     thanks(back[0], 0);
-  } else dress();
+  } else { dress(); step('open'); }
   setInterval(dress, 15000);
 })();

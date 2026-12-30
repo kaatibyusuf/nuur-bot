@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Nuur</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 512 512"><rect width="512" height="512" rx="115.2" fill="var(--logo-bg,#0E1A2B)"/><g transform="translate(112.63999999999999,128.18506024096382) scale(1.7272289156626508)"><path d="M151.0,100.0 V0" fill="none" stroke="#F0A92A" stroke-width="30" /><path d="M15.0,148.0 V49.0 A34,34 0 0 1 83.0,49.0 V99.0 A34,34 0 0 0 151.0,99.0" fill="none" stroke="#FFF3D1" stroke-width="30" /></g></symbol><symbol id="wm" viewBox="0 0 395 148"><path d="M15,148 V49 A34,34 0 0 1 83,49 V99 A34,34 0 0 0 151,99 V0" fill="none" stroke="currentColor" stroke-width="30"/><path d="M215,0 V99 A34,34 0 0 0 283,99 V0" fill="none" stroke="currentColor" stroke-width="30"/><path d="M347,148 V49 A34,34 0 0 1 381,15 h14" fill="none" stroke="currentColor" stroke-width="30"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="a-top">
+  <a class="brand w" href="/" aria-label="Nuur home" style="--logo-bg:#1B2F4A"><svg class="logo" width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span>Admin</span></a>
+  <nav aria-label="Sections" id="tabs" hidden><a href="#sales">Sales</a><a href="#drop">Drop-offs</a><a href="#plan">Projections</a></nav>
+  <p class="a-when" id="when" hidden><span id="time"></span><button type="button" id="again">Refresh</button><button type="button" id="out">Sign out</button></p>
+</header>
+<main id="main">
+<p class="a-note" id="wait" role="status">Opening the admin page.</p>
+<section class="a-in" id="signin" hidden>
+  <h1>This page is for the owner.</h1>
+  <p id="why" role="alert" hidden></p>
+  <p>Send /admin to Nuur on Telegram and tap the button it gives you. The button works once, for 10 minutes.</p>
+  <p class="a-acts"><a class="btn" href="https://t.me/NuurGrowthBot">Open Nuur</a><a class="btn line" href="#example">See an example</a></p>
+</section>
+
+<div id="page" hidden>
+  <p class="a-flag" id="sample" hidden>This is an example with made-up people and numbers.</p>
+  <p class="a-flag" id="setup" hidden>Part of the database is missing. Run <b>sql/stage31.sql</b> in Supabase, then refresh.</p>
+
+  <section class="a-hero" id="sales" aria-labelledby="total">
+    <div>
+      <p>Collected so far</p>
+      <h1 id="total"></h1>
+      <div class="a-goal" id="goalbar" role="img"><i></i></div>
+      <p id="goaltext"></p>
+    </div>
+    <dl id="facts"></dl>
+  </section>
+
+  <div class="a-two">
+    <section>
+      <h2>The last 30 days</h2>
+      <p class="a-read" id="dayread" aria-live="polite"></p>
+      <div class="a-days" id="days"></div>
+      <p class="a-ends"><span id="d0"></span><span id="d1">Today</span></p>
+      <p class="a-small" id="salesnote"></p>
+    </section>
+    <section>
+      <h2>Latest payments</h2>
+      <ul class="a-list" id="recent"></ul>
+    </section>
+  </div>
+  <section class="a-one">
+    <h2>Month by month</h2>
+    <div class="a-scroll"><table id="months"><thead><tr><th scope="col">Reading month</th><th scope="col">Forms</th><th scope="col">Paid</th><th scope="col">Forms that paid</th><th scope="col">Renewed</th><th scope="col">Waiting list</th><th scope="col">Collected</th></tr></thead><tbody></tbody></table></div>
+    <details class="a-more" id="incomebox">
+      <summary>Add income from before, or from elsewhere</summary>
+      <p>Months sold on Selar are not in the database. Add them here so that the total is right. One line for each month is enough.</p>
+      <form id="income" novalidate>
+        <label>Amount in naira<input id="amount" inputmode="decimal" autocomplete="off" aria-describedby="e-amount"><span class="err" id="e-amount" hidden></span></label>
+        <label>Date<input id="day" type="date" aria-describedby="e-day"><span class="err" id="e-day" hidden></span></label>
+        <label>Where it came from<input id="source" maxlength="80" autocomplete="off" aria-describedby="e-source"><span class="err" id="e-source" hidden></span></label>
+        <button class="btn sm" id="addit">Add income</button>
+      </form>
+      <p class="a-msg" id="imsg" role="status"></p>
+      <ul class="a-list" id="incomes"></ul>
+    </details>
+  </section>
+
+  <section class="a-band" id="drop">
+    <div class="a-wrap">
+      <h2>Where people stop</h2>
+      <div class="a-two in">
+        <div><h3>Joining the reading community</h3><p class="a-small" id="joinnote"></p><ol class="a-fun" id="joinfun"></ol></div>
+        <div><h3>Using Nuur on Telegram</h3><p class="a-small" id="botnote"></p><ol class="a-fun" id="botfun"></ol><p class="a-small" id="kept"></p></div>
+      </div>
+    </div>
+  </section>
+  <div class="a-two">
+    <section>
+      <h2 id="unpaidt"></h2>
+      <p class="a-small" id="unpaidn"></p>
+      <ul class="a-list" id="unpaid"></ul>
+      <button class="btn line sm" type="button" id="unpaidall" hidden></button>
+    </section>
+    <section>
+      <h2 id="renewt">Renewals</h2>
+      <p class="a-small" id="renewn"></p>
+      <ul class="a-list" id="renew"></ul>
+      <button class="btn line sm" type="button" id="renewall" hidden></button>
+    </section>
+  </div>
+
+  <section class="a-plan" id="plan">
+    <h2 id="answer" aria-live="polite"></h2>
+    <p class="a-small" id="basis"></p>
+    <div class="a-calc">
+      <form id="calc" onsubmit="return false">
+        <label for="fresh">New paying readers each month<output id="o-fresh"></output></label><input type="range" id="fresh" min="0" max="500" step="5">
+        <label for="keep">Readers who renew<output id="o-keep"></output></label><input type="range" id="keep" min="0" max="95" step="5">
+        <label for="price">Price for a month<output id="o-price"></output></label><input type="range" id="price" min="1000" max="10000" step="500">
+        <label for="prem">Premium sales each month<output id="o-prem"></output></label><input type="range" id="prem" min="0" max="200" step="1">
+        <button class="btn line sm" type="button" id="reset">Back to today’s numbers</button>
+      </form>
+      <div>
+        <p class="a-read" id="planread" aria-live="polite"></p>
+        <div class="a-days plan" id="chart"></div>
+        <p class="a-ends"><span id="c0"></span><span id="c1"></span></p>
+        <div class="a-scroll"><table id="miles"><thead><tr><th scope="col">Total collected</th><th scope="col">Reached in</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+    <p class="a-need" id="need"></p>
+    <p class="a-small">This is arithmetic from the four numbers you set, before Bachs and Selar fees. It is not a promise.</p>
+  </section>
+</div>
+<noscript><p class="a-note">This page needs JavaScript. You can send /signups, /renewals and /stats to Nuur on Telegram.</p></noscript>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

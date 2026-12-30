@@ -153,26 +153,25 @@ const register = (now, edit = (x) => x) => {
   vm.runInNewContext(edit(pub('register.js')), { window, Date: Clock, setInterval: () => 1, document: { querySelectorAll: (q) => (q === 'a[data-join]' ? [link] : q === '[data-reg]' ? [note] : q === '[data-reg-open]' ? [open] : q === '[data-reg-month]' ? [month] : []) } });
   return { href: link.attrs.href, text: link.textContent, note: note.innerHTML, payShown: !open.hidden, month: month.textContent, open: window.NUUR_REG.open(), short: window.NUUR_REG.short };
 };
-const month4 = (x) => { const y = x.replace("month: 'Month 4', opens: '', closes: ''", "month: 'Month 4', opens: '2027-01-20T08:00:00+01:00', closes: '2027-02-01T00:00:00+01:00'"); assert.notEqual(x, y); return y; };
-
 test('Month 3 is open until the end of 31 December, Lagos time, then the waiting list takes over', () => {
   const a = register('2026-12-31T23:59:30+01:00'), b = register('2027-01-01T00:00:00+01:00');
   assert.deepEqual([a.open, a.href, a.text, a.payShown, a.short], [true, '/join', 'Join the community', true, 'Closes 31 December']);
   assert.match(a.note, /Month 3 closes on <b>Thursday 31 December, 11:59 pm<\/b> \(Lagos time\)\..*left/);
   assert.deepEqual([b.open, b.href, b.text, b.payShown, b.month], [false, '/join', 'Join the waiting list', false, 'Month 4']);
-  assert.match(b.note, /Month 4 is not open yet/);
+  assert.match(b.note, /Month 4 opens on <b>Monday 25 January<\/b>\. Join the waiting list/);
   assert.ok(html.includes('Registration for Month 3 closes on <b>Thursday 31 December, 11:59 pm</b>'), 'the page says the same before the script runs');
   for (const f of ['index.html', 'reading.html', 'readers.html', 'invite.html', 'join.html']) assert.ok(pages[f].includes('src="/register.js"'), f);
 });
 
-test('Month 4 opens, uses the form, and closes from its dates alone', () => {
-  const at = (t) => register(t, month4);
-  assert.equal(at('2027-01-20T07:59:00+01:00').text, 'Join the waiting list');
-  const o = at('2027-01-20T08:00:00+01:00');
-  assert.deepEqual([o.open, o.href, o.text, o.month, o.short], [true, '/join', 'Join the community', 'Month 4', 'Closes 31 January']);
-  assert.match(o.note, /Month 4 closes on <b>Sunday 31 January, 11:59 pm<\/b>/);
-  const c = at('2027-02-01T00:00:00+01:00');
-  assert.deepEqual([c.open, c.href, c.text], [false, undefined, 'Registration closed']);
+test('Month 4 opens on 25 January and closes at the end of 2 February, Lagos time, then the Month 5 waiting list takes over', () => {
+  assert.equal(register('2027-01-24T23:59:00+01:00').text, 'Join the waiting list');
+  const o = register('2027-01-25T00:00:00+01:00');
+  assert.deepEqual([o.open, o.href, o.text, o.month, o.short], [true, '/join', 'Join the community', 'Month 4', 'Closes 2 February']);
+  assert.match(o.note, /Month 4 closes on <b>Tuesday 2 February, 11:59 pm<\/b>/);
+  assert.equal(register('2027-02-02T23:59:00+01:00').open, true);
+  const c = register('2027-02-03T00:00:00+01:00');
+  assert.deepEqual([c.open, c.href, c.text, c.month], [false, '/join', 'Join the waiting list', 'Month 5']);
+  assert.match(c.note, /Month 5 is not open yet/);
 });
 
 test('the join form and privacy page: every field they use exists, and nothing typed is added as HTML', () => {
