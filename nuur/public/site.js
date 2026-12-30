@@ -64,6 +64,11 @@
     root.querySelectorAll('.sl-btn').forEach(function (b) { b.addEventListener('click', function () { go(cur() + parseInt(b.getAttribute('data-dir'), 10)); }); });
     track.addEventListener('scroll', sync, { passive: true });
     track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur() + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(cur() - 1); e.preventDefault(); } });
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    var down = false, sx = 0, sl0 = 0, moved = false;
+    track.addEventListener('mousedown', function (e) { if (e.button !== 0) return; e.preventDefault(); down = true; moved = false; sx = e.pageX; sl0 = track.scrollLeft; });
+    window.addEventListener('mousemove', function (e) { if (!down) return; var dx = e.pageX - sx; if (!moved && Math.abs(dx) > 4) { moved = true; track.classList.add('drag'); } if (moved) track.scrollLeft = sl0 - dx; });
+    window.addEventListener('mouseup', function () { if (!down) return; down = false; if (moved) { track.classList.remove('drag'); go(cur()); } });
     window.addEventListener('resize', fit); fit();
   })();
 })();
