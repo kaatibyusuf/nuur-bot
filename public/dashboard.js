@@ -79,7 +79,7 @@
     }
     if (d.fasts.logged || d.fasts.next) {
       b = section('Fasting');
-      if (d.fasts.next) list(b, [[d.fasts.next.kind.replace(/^an? /, ''), 'Next: ' + nice(d.fasts.next.date) + (/^an? (Mon|Thu)/.test(d.fasts.next.kind) ? '.' : '. Follow your local moon sighting.')]]);
+      if (d.fasts.next) list(b, [[d.fasts.next.kind.replace(/a day of (?=Ṣawm)/, '').replace(/^an? /, ''), 'Next: ' + nice(d.fasts.next.date) + (/^an? (Mon|Thu|day of Ṣawm)/.test(d.fasts.next.kind) ? '.' : '. Follow your local moon sighting.')]]);
       b.appendChild(el('p', n(d.fasts.logged, 'fast') + ' logged.'));
     }
     if (d.habits.length) { b = section('Habits this week'); list(b, d.habits.map(function (h) { return [h.title, h.week + ' of 7 days']; })); }

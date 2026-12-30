@@ -225,3 +225,11 @@ Run `sql/stage31.sql` in Supabase first (it covers stages 24 to 31). Code: `lib/
 - Sales: payments in `signups`, premium codes issued by Selar (counted at `PREMIUM_PRICE`, because Selar's notice has no amount), and `income`, which the owner types in. Amounts that are worked out instead of recorded are pointed out on the page. Fees are not taken off, and payments in other currencies are left out.
 - Drop-offs: `page_steps` holds daily totals for opening the join page and starting the form, with nothing about who. The Telegram steps come from the `admin_dropoff()` function.
 - Projections: plain arithmetic from four sliders. Renewal starts at 60% until two months with at least ten paid readers are on record.
+
+## Stage 32: reminders that arrive
+
+Run `sql/stage32.sql` in Supabase first. Code: `lib/lastcall.js`. Fixes: `/time` now replaces a `/prayer` reminder (the prayer used to win without saying so); a time moved to later the same day still brings a reminder that day; a reminder inside quiet hours arrives when they end; times after 23:15 are sent at 23:15, because the 15-minute cron could miss the end of the day. New: the evening message, once, from 20:30 (or two hours after the reminder), only to members who checked in during the last 3 days and have not done so today. It keeps to quiet hours, pauses and rest days. `/lastcall off` stops it.
+
+## Stage 33: Ṣawm Dāwūd
+
+No SQL. `/dawud` (also `/sunnahfasts dawud`) reminds a member the evening before every other day. `today` and `tomorrow` set which day is a fasting day, `shift` moves the count by one day, `off` stops it. The day it counts from is kept inside `users.fast_types` as `dawud@YYYY-MM-DD`, so the evening reminder, the evening check, the fast log, buddies, `/suhoor` and the dashboard all use it. While it is on, Mondays, Thursdays, the White Days and Shawwal are named only when they fall on a fasting day; Arafah, Tasu'a and Ashura are always mentioned. Ramadan, Eid and the days of tashriq are skipped, and the count goes on through them.

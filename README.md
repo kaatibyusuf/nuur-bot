@@ -57,6 +57,7 @@ One missed day a month is covered by a streak freeze once the streak reaches 3. 
 | --- | --- |
 | `/time`, `/timezone` | When the daily reminder comes |
 | `/prayer` | A reminder 10 minutes after a chosen prayer |
+| `/lastcall on` or `off` | One evening message on a day without a check-in (on for everyone) |
 | `/quiet` | Hours when Nuur stays silent |
 | `/health` | Check the reminder settings |
 
@@ -88,6 +89,7 @@ Nuur also sends, without a command: one nudge for a check-in left unfinished, a 
 | `/adhkar` | Morning and evening adhkar reminders |
 | `/wird` | A small daily wird |
 | `/fasting`, `/sunnahfasts`, `/fastplan` | Reminders the evening before Sunnah fasts, and which ones |
+| `/dawud` | Ṣawm Dāwūd: a reminder every other day. `today`, `tomorrow`, `shift` or `off` |
 | `/ramadan` | The Ramadan companion: iftar duʿa, one-tap fast log, countdown |
 | `/fastlog`, `/qadha` | Log fasts, and track the ones owed |
 | `/fastfriends` | Fasting buddies |
@@ -225,6 +227,7 @@ Run these in the Supabase SQL Editor, in this order, before deploying the code t
 1. `sql/schema.sql`
 2. Every `sql/stageN.sql` file up to `stage23.sql`, in number order
 3. `sql/stage31.sql`, which covers stages 24 to 31
+4. `sql/stage32.sql`
 
 Stages 29 and 30 need no SQL. A number that has no file needs nothing.
 
