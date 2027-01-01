@@ -106,6 +106,20 @@ export function mem() {
   };
   db.deleteApp = async (c) => { for (const [e, id] of [...acc]) if (id === c) acc.delete(e); };
   const wipe = db.deleteAll; db.deleteAll = async (c) => { drop((k) => k.chat_id === c); return wipe(c); };
+  // Stage 35.
+  const posts = [], paidRefs = new Set(); db.posts = posts; let pid = 1;
+  const monthsOf = (c) => { const e = [...acc].filter(([, id]) => id === c).map(([x]) => x); return [...new Set(db.sign.filter((s) => s.paid_at && e.includes(s.email)).map((s) => s.month))]; };
+  db.clubClaim = async (e, c) => { if (!acc.has(e)) acc.set(e, c); return acc.get(e); };
+  db.clubMonths = async (c) => monthsOf(c);
+  db.clubReaders = async (ms) => [...db.users.values()].filter((u) => u.club_board && u.club_alias && monthsOf(u.chat_id).some((m) => ms.includes(m))).map((u) => ({ chat_id: u.chat_id, club_alias: u.club_alias, pages_log: u.pages_log }));
+  db.listPosts = async (c) => posts.filter((p) => p.chat_id === c).map((p) => ({ ...p }));
+  db.listShelf = async (n) => posts.filter((p) => p.status === 'approved' && p.share).slice(0, n).map((p) => ({ ...p }));
+  db.waitingPosts = async () => posts.filter((p) => p.status === 'waiting' && p.share).map((p) => ({ ...p }));
+  db.getPost = async (id) => posts.find((p) => p.id === id) || null;
+  db.savePost = async (r) => { let p = posts.find((x) => x.chat_id === r.chat_id && x.kind === r.kind && x.book_key === r.book_key); if (p) Object.assign(p, r); else posts.push(p = { id: pid++, ...r }); return { ...p }; };
+  db.patchPost = async (id, patch, where) => { const p = posts.find((x) => x.id === id && Object.entries(where).every(([k, v]) => x[k] === v)); if (!p) return null; Object.assign(p, patch); return { ...p }; };
+  db.deletePost = async (c, id) => { const i = posts.findIndex((p) => p.id === id && p.chat_id === c); if (i >= 0) posts.splice(i, 1); };
+  db.premiumPaid = async (ref, c, a, cur, days, nowIso) => { const u = db.users.get(c); if (!u || paidRefs.has(ref)) return null; paidRefs.add(ref); const from = Math.max(Date.parse(nowIso), u.plan_until ? Date.parse(u.plan_until) : 0); return (u.plan_until = new Date(from + days * 86400000).toISOString()); };
   const sign = []; db.sign = sign; let sgid = 1;
   db.addSignup = async (row) => { if (sign.some((x) => x.phone === row.phone && x.month === row.month)) return null; const x = { id: sgid++, created_at: row.agreed_at, paid_at: null, ...row }; sign.push(x); return { ...x }; };
   db.updateSignup = async (phone, month, p) => { const x = sign.find((k) => k.phone === phone && k.month === month && !k.paid_at); if (!x) return null; Object.assign(x, p); return { ...x }; };

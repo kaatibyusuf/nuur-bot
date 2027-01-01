@@ -238,3 +238,14 @@ No SQL. `/dawud` (also `/sunnahfasts dawud`) reminds a member the evening before
 ## Stage 34: the server for the phone app
 
 Run `sql/stage34.sql` in Supabase first. Code: `lib/app.js`, address `/api/app`. Settings in Vercel: `RESEND_API_KEY`, and `APP_EMAIL_FROM` if the sender is not `Nuur <hello@nuurbot.app>`. `/app` in the bot gives a sign-in code; it is left out of `/help` until the app is public.
+
+
+## Stage 35: the reading community in the app, and Premium through Bachs
+
+Run `sql/stage35.sql` in Supabase first. Code: `lib/community.js`, `lib/bachs.js`, `lib/premium.js`, `public/readers.js`.
+
+- Who is in: the app account and the paid signup meet through an email address checked with a 6-digit code. A place lasts until renewals for the next month have closed, as in `/renewals`. The book of each month is in `BOOKS` in `lib/community.js`.
+- Notes and reviews are private until the writer turns on sharing and the owner taps Approve in Telegram. `/posts` lists what is waiting. Approved ones show in the app and at `/readers`.
+- The leaderboard counts days read this month, then the streak. It never shows pages, and people choose to be on it.
+- Premium: make a one-time product in Bachs and put its id in Vercel as `BACHS_PREMIUM_PRODUCT` (the product must belong to the same mode, sandbox or live, as `BACHS_API_KEY`). `/premium` then shows a pay button, and the same webhook adds 30 days. Without it, codes work as before.
+- Two versions of the app: the Google Play one never opens a payment page or links to one, because Google does not allow other payment systems in Nigeria yet. The one built with `--dart-define=STORE=direct` opens Bachs.
