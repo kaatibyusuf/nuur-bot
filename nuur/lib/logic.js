@@ -8,6 +8,7 @@ import { showGuide } from './guide.js';
 import { showBooks, bookChoose, bookDue, bookCron, bookChannelPost } from './books.js';
 import { withFreezes, maybeFreeze, freezeReady, COMEBACK_GAPS, comebackMessage, effectiveUser, showPrayer, prayerLocation, prayerChoose, parseRef, parseCircleRef, inviteCommand, creditInviter, weeklyNote } from './extras.js';
 import { mentorReply, mentorCommand, mentorAdmin, runMentorChecks } from './mentors.js';
+import { weeklySnapshot } from './snapshot.js';
 import { withStart, unfinishedDue, nudgeUnfinished, afterCheckinPrompts } from './nudges.js';
 import { trialContact, upsellOk, upsellMessage, isPremium, premiumCommand, premiumState, premiumCallback, adminCommand, notifyPartner, programmeLine, premiumCron } from './premium.js';
 
@@ -468,7 +469,9 @@ export async function runReminders({ db, tg, now = new Date(), premiumUrl = '', 
   let channelPosts = 0;
   try { channelPosts = await bookChannelPost({ db, tg, now, channel: bookChannel, admin }); } catch (e) { console.error('book channel failed', e.message); }
   let mentors = 0;
+  let snapshot = 0;
+  try { snapshot = await weeklySnapshot({ db, tg, now, admin }); } catch (e) { console.error('snapshot failed', e.message); }
   try { mentors = await runMentorChecks({ db, tg, now, admin }); } catch (e) { console.error('mentor checks failed', e.message); }
   try { if (db.purgeSeen) await db.purgeSeen(new Date(now.getTime() - 2 * 86400000).toISOString()); } catch { /* housekeeping only */ }
-  return { reminded: c.reminded, nudged: c.nudged, reviewed: c.reviewed, premium: c.premium, books: c.books, channelPosts, mentors, skipped: users.length - handled };
+  return { reminded: c.reminded, nudged: c.nudged, reviewed: c.reviewed, premium: c.premium, books: c.books, channelPosts, mentors, snapshot, skipped: users.length - handled };
 }

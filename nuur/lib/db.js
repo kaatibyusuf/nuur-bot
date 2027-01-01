@@ -10,7 +10,7 @@ async function rest(path, { method = 'GET', body, prefer } = {}) {
   return t ? JSON.parse(t) : null;
 }
 const eq = (v) => encodeURIComponent(v);
-const CLAIMABLE = new Set(['last_reminded', 'last_review', 'last_notice', 'last_nudge', 'last_report', 'last_capacity_alert', 'last_book', 'last_channel_post', 'last_fast', 'last_goalcheck', 'last_circlesum']);
+const CLAIMABLE = new Set(['last_reminded', 'last_review', 'last_notice', 'last_nudge', 'last_report', 'last_capacity_alert', 'last_book', 'last_channel_post', 'last_fast', 'last_goalcheck', 'last_circlesum', 'last_snapshot']);
 // Supabase returns at most 1000 rows per request by default and does not say so.
 // Anything that must see every row goes through restAll, which pages with a stable order.
 async function restAll(path, page = 1000) {
@@ -131,5 +131,6 @@ export const db = {
   async getCircleByToken(token) { const r = await rest(`/circles?token=eq.${eq(token)}&select=*`); return r[0] || null; },
   listCircleMembers(id) { return rest(`/users?circle_id=eq.${eq(id)}&select=chat_id,name,tz,freezes&order=chat_id.asc&limit=10`); },
   async getCodeByRef(ref) { const r = await rest(`/codes?ref=eq.${eq(ref)}&select=*`); return r[0] || null; },
+  checkinRows(from, to) { return restAll(`/checkins?day=gte.${eq(from)}&day=lte.${eq(to)}&select=chat_id,day&order=chat_id.asc,day.asc`); },
   listCheckinsBetween(chat, from, to) { return rest(`/checkins?chat_id=eq.${eq(chat)}&day=gte.${eq(from)}&day=lte.${eq(to)}&select=*&order=day.asc`); }
 };

@@ -225,7 +225,7 @@ test('premium gate, codes, redeem and stacking', async () => {
   await handleUpdate(msg(60, '/habits'), d);
   assert.match(last(tg).t, /premium feature/);
   await handleUpdate(msg(60, '/premium'), d);
-  assert.match(last(tg).t, /Nuur Premium \(monthly\)/);
+  assert.match(last(tg).t, /Nuur Premium: ₦5,000 a month/);
   assert.match(last(tg).t, /store\.example/);
   await handleUpdate(msg(ADMIN, '/newcode 30 2'), d);
   const codes = last(tg).t.split('\n').slice(1);

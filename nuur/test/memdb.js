@@ -56,6 +56,7 @@ function baseMem() {
     async getGoal(c, id) { const g = goals.find((x) => x.id === id && x.chat_id === c); return g ? { ...g } : null; },
     async setGoalDone(c, id, at) { const g = goals.find((x) => x.id === id && x.chat_id === c); if (g) { g.status = 'done'; g.done_at = at; } },
     async deleteGoal(c, id) { const i = goals.findIndex((x) => x.id === id && x.chat_id === c); if (i >= 0) goals.splice(i, 1); },
+    async checkinRows(from, to) { return checkins.filter((x) => x.day >= from && x.day <= to).map((x) => ({ chat_id: x.chat_id, day: x.day })); },
     async listCheckinsBetween(c, from, to) { return checkins.filter((x) => x.chat_id === c && x.day >= from && x.day <= to).sort((a, z) => a.day.localeCompare(z.day)); },
     async listActiveUsers() { return [...users.values()].filter((u) => u.active && u.onboarded).map((u) => ({ ...u })); }
   };

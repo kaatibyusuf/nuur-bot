@@ -116,3 +116,9 @@ Run sql/stage14.sql first (it includes the stage 13 niyyah column). All are off 
 - Unfinished check-in: if a member starts a check-in (yesterday question, mood or priority) and does not type their priority, Nuur sends one nudge between 1 and 6 hours later, with a "Finish my check-in" button. State lives in the user's `ctx` (`started`, `nudged`), so no new SQL is needed. Logic is in `lib/nudges.js`.
 - Third check-in: members who are not premium and have never used a trial are offered the free 7-day trial (`/trial`).
 - Fifth check-in: the member gets their personal invite link.
+
+## Weekly owner snapshot and price
+
+- Every Monday between 08:00 and 12:00 Lagos time, the admin (`ADMIN_CHAT_ID`) receives a snapshot: finished check-ins, members who checked in, members with 3 or more check-ins (each compared with the week before), new members, invite joins, premium, trials and codes. Logic is in `lib/snapshot.js`. Run `sql/stage15.sql` once first (adds `users.last_snapshot`); without it the snapshot is skipped and nothing else breaks.
+- Milestone cards (7, 30, 100, 365 days) now include the member's invite link.
+- Premium price shown in `/premium` and on the plans page: 5,000 Naira a month, first 7 days free.

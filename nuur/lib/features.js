@@ -185,7 +185,7 @@ export function cardUrl(base, n, name) {
 export async function milestoneCard(chat, user, streak, d) {
   if (user.cards === false || !MILESTONES.includes(streak)) return;
   const base = d.siteUrl || 'https://nuur-bot.vercel.app';
-  await d.tg.send(chat, `${days(streak)} in a row. Well done${user.name ? ', ' + user.name : ''}.\n\nHere is your card. Open it, save the image and share it if you like:\n${cardUrl(base, streak, user.name)}\n\nSend /cards to turn these off.`);
+  await d.tg.send(chat, `${days(streak)} in a row. Well done${user.name ? ', ' + user.name : ''}.\n\nHere is your card. Open it, save the image and share it if you like:\n${cardUrl(base, streak, user.name)}\n\nKnow someone who should start? Your invite link:\n${(d.botLink || 'https://t.me/NuurGrowthBot')}?start=ref_${chat}\n\nSend /cards to turn these off.`);
 }
 
 /* ---------- cron ---------- */
