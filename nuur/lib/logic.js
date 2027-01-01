@@ -8,6 +8,7 @@ import { showGuide } from './guide.js';
 import { showBooks, bookChoose, bookDue, bookCron, bookChannelPost } from './books.js';
 import { withFreezes, maybeFreeze, freezeReady, COMEBACK_GAPS, comebackMessage, effectiveUser, showPrayer, prayerLocation, prayerChoose, parseRef, parseCircleRef, inviteCommand, creditInviter, weeklyNote } from './extras.js';
 import { mentorReply, mentorCommand, mentorAdmin, runMentorChecks } from './mentors.js';
+import { withStart, unfinishedDue, nudgeUnfinished, afterCheckinPrompts } from './nudges.js';
 import { trialContact, upsellOk, upsellMessage, isPremium, premiumCommand, premiumState, premiumCallback, adminCommand, notifyPartner, programmeLine, premiumCron } from './premium.js';
 
 export { runBroadcasts };
@@ -122,10 +123,10 @@ async function startCheckin(chat, user, { db, tg, now }) {
   }
   const prev = await db.getPrevCheckin(chat, date);
   if (prev) {
-    await db.saveUser(chat, { state: 'yd', ctx: { prev_priority: prev.priority } });
+    await db.saveUser(chat, { state: 'yd', ctx: withStart({ prev_priority: prev.priority }, now) });
     return tg.send(chat, `Did you do yesterday's priority?\n"${prev.priority}"`, [[['Yes', 'yd:yes'], ['Partly', 'yd:partly'], ['No', 'yd:no']]]);
   }
-  await db.saveUser(chat, { state: 'mood', ctx: {} });
+  await db.saveUser(chat, { state: 'mood', ctx: withStart({}, now) });
   return askMood(tg, chat);
 }
 
@@ -204,6 +205,7 @@ async function savePriority(chat, user, priority, deps) {
   if (user.niyyah === true) await tg.send(chat, niyyahLine(priority, date));
   await wirdAsk(chat, user, date, deps);
   await milestoneCard(chat, user, s.current, deps);
+  await afterCheckinPrompts(chat, user, list.length, deps).catch(() => {});
   if (s.current === 7 && upsellOk(user, date, deps.now)) {
     await tg.send(chat, upsellMessage('streak', user));
     await db.saveUser(chat, { last_upsell: date });
@@ -339,7 +341,7 @@ async function onCallback(cq, deps) {
     case 'rt': { if (user.state !== 'time') return stale(); const t = parseTime(val); if (!t) return stale(); return finishTime(chat, user, t, deps); }
     case 'yd': {
       if (user.state !== 'yd' || !['yes', 'partly', 'no'].includes(val)) return stale();
-      await db.saveUser(chat, { state: 'mood', ctx: { prev_done: val } });
+      await db.saveUser(chat, { state: 'mood', ctx: { prev_done: val, started: (user.ctx || {}).started } });
       return askMood(tg, chat);
     }
     case 'mood': {
@@ -404,10 +406,10 @@ export async function runReminders({ db, tg, now = new Date(), premiumUrl = '', 
   // Members who may need something right now go first, so a spent time budget only ever skips members with nothing to do.
   const needs = (u) => {
     const { date, hm, wd } = localParts(u.tz, now);
-    return dueForReminder(effectiveUser(u, now), now, false) || (u.weekly !== false && wd === 'Fri' && hm >= '18:00' && hm < '21:00' && u.last_review !== date) || bookDue(u, now) || featuresDue(u, now) || isPremium(u, now);
+    return dueForReminder(effectiveUser(u, now), now, false) || (u.weekly !== false && wd === 'Fri' && hm >= '18:00' && hm < '21:00' && u.last_review !== date) || unfinishedDue(u, now) || bookDue(u, now) || featuresDue(u, now) || isPremium(u, now);
   };
   const users = [...rotated.filter(needs), ...rotated.filter((u) => !needs(u))];
-  const c = { reminded: 0, reviewed: 0, premium: 0, books: 0, aiLeft: 5 };
+  const c = { reminded: 0, reviewed: 0, premium: 0, books: 0, nudged: 0, aiLeft: 5 };
 
   async function one(u) {
     const { date, hm, wd } = localParts(u.tz, now);
@@ -447,6 +449,7 @@ export async function runReminders({ db, tg, now = new Date(), premiumUrl = '', 
           }
         } catch (e) { await db.saveUser(u.chat_id, { last_review: u.last_review ?? null }).catch(() => {}); throw e; }
       }
+      c.nudged += await nudgeUnfinished(u, { db, tg, now });
       c.books += await bookCron(u, { db, tg, now });
       await featuresCron(u, { db, tg, now });
       c.premium += await premiumCron(u, { db, tg, now, premiumUrl });
@@ -467,5 +470,5 @@ export async function runReminders({ db, tg, now = new Date(), premiumUrl = '', 
   let mentors = 0;
   try { mentors = await runMentorChecks({ db, tg, now, admin }); } catch (e) { console.error('mentor checks failed', e.message); }
   try { if (db.purgeSeen) await db.purgeSeen(new Date(now.getTime() - 2 * 86400000).toISOString()); } catch { /* housekeeping only */ }
-  return { reminded: c.reminded, reviewed: c.reviewed, premium: c.premium, books: c.books, channelPosts, mentors, skipped: users.length - handled };
+  return { reminded: c.reminded, nudged: c.nudged, reviewed: c.reviewed, premium: c.premium, books: c.books, channelPosts, mentors, skipped: users.length - handled };
 }
