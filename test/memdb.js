@@ -90,6 +90,21 @@ export function mem() {
   db.deleteWebKey = async (hash) => drop((k) => k.hash === hash);
   db.deleteWebKeys = async (c) => drop((k) => k.chat_id === c);
   db.purgeWebKeys = async (nowIso) => drop((k) => k.expires_at < nowIso);
+  // The phone app.
+  const acc = new Map(), codes2 = []; db.acc = acc; db.appCodes = codes2; let an = 0;
+  db.appEmail = async (c) => { for (const [e, id] of acc) if (id === c) return e; return null; };
+  db.appAccount = async (e) => { if (!acc.has(e)) acc.set(e, -9e15 + ++an); return acc.get(e); };
+  db.appCodeCounts = async (e, ip, hour, day) => ({ email: codes2.filter((x) => x.email === e && x.created_at >= hour).length, ip: codes2.filter((x) => x.ip === ip && x.created_at >= hour).length, day: codes2.filter((x) => x.created_at >= day).length });
+  db.addAppCode = async (r) => { codes2.push({ tries: 0, used: false, ...r }); };
+  db.takeAppCode = async (e, hash, nowIso) => { const c = codes2.filter((x) => x.email === e).at(-1); if (!c || c.used || c.tries >= 5 || c.expires_at <= nowIso) return false; c.tries++; c.used = c.hash === hash; return c.used; };
+  db.linkAppAccount = async (f, t) => {
+    for (const c of db.checkins.filter((x) => x.chat_id === f)) if (!db.checkins.some((x) => x.chat_id === t && x.day === c.day)) c.chat_id = t;
+    for (const g of db.goals) if (g.chat_id === f) g.chat_id = t;
+    const a = db.users.get(f), b = db.users.get(t); b.pages_log = { ...(a.pages_log || {}), ...(b.pages_log || {}) };
+    for (const [e, id] of acc) if (id === f) acc.set(e, t);
+    await db.deleteAll(f);
+  };
+  db.deleteApp = async (c) => { for (const [e, id] of [...acc]) if (id === c) acc.delete(e); };
   const wipe = db.deleteAll; db.deleteAll = async (c) => { drop((k) => k.chat_id === c); return wipe(c); };
   const sign = []; db.sign = sign; let sgid = 1;
   db.addSignup = async (row) => { if (sign.some((x) => x.phone === row.phone && x.month === row.month)) return null; const x = { id: sgid++, created_at: row.agreed_at, paid_at: null, ...row }; sign.push(x); return { ...x }; };

@@ -233,3 +233,8 @@ Run `sql/stage32.sql` in Supabase first. Code: `lib/lastcall.js`. Fixes: `/time`
 ## Stage 33: Ṣawm Dāwūd
 
 No SQL. `/dawud` (also `/sunnahfasts dawud`) reminds a member the evening before every other day. `today` and `tomorrow` set which day is a fasting day, `shift` moves the count by one day, `off` stops it. The day it counts from is kept inside `users.fast_types` as `dawud@YYYY-MM-DD`, so the evening reminder, the evening check, the fast log, buddies, `/suhoor` and the dashboard all use it. While it is on, Mondays, Thursdays, the White Days and Shawwal are named only when they fall on a fasting day; Arafah, Tasu'a and Ashura are always mentioned. Ramadan, Eid and the days of tashriq are skipped, and the count goes on through them.
+
+
+## Stage 34: the server for the phone app
+
+Run `sql/stage34.sql` in Supabase first. Code: `lib/app.js`, address `/api/app`. Settings in Vercel: `RESEND_API_KEY`, and `APP_EMAIL_FROM` if the sender is not `Nuur <hello@nuurbot.app>`. `/app` in the bot gives a sign-in code; it is left out of `/help` until the app is public.
