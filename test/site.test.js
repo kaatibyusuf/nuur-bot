@@ -11,7 +11,7 @@ const css = pub('site.css');
 const js = pub('site.js');
 // Two page families share the site: the bot pages use site.css, the home and reading pages use home.css.
 const botPages = ['faqs.html', 'features.html', 'about.html', 'plans.html'];
-const homePages = ['index.html', 'reading.html', 'readers.html', 'invite.html', 'dashboard.html', 'join.html', 'privacy.html'];
+const homePages = ['index.html', 'reading.html', 'readers.html', 'invite.html', 'dashboard.html', 'join.html', 'privacy.html', 'rules.html'];
 const pages = Object.fromEntries([...botPages, ...homePages].map((f) => [f, pub(f)]));
 // Members' own words are kept exactly as written, so their dashes stay; everything else is ours.
 const ours = (t) => t.replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<li class="rdr"[\s\S]*?<\/details>/g, '');

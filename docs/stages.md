@@ -249,3 +249,12 @@ Run `sql/stage35.sql` in Supabase first. Code: `lib/community.js`, `lib/bachs.js
 - The leaderboard counts days read this month, then the streak. It never shows pages, and people choose to be on it.
 - Premium: make a one-time product in Bachs and put its id in Vercel as `BACHS_PREMIUM_PRODUCT` (the product must belong to the same mode, sandbox or live, as `BACHS_API_KEY`). `/premium` then shows a pay button, and the same webhook adds 30 days. Without it, codes work as before.
 - Two versions of the app: the Google Play one never opens a payment page or links to one, because Google does not allow other payment systems in Nigeria yet. The one built with `--dart-define=STORE=direct` opens Bachs.
+
+
+## Stage 36: ready for Google Play
+
+Run `sql/stage36.sql` in Supabase first.
+
+- Review account: put `REVIEW_EMAIL` and `REVIEW_CODE` (six digits) in Vercel. Signing in to the app with that address always takes that code, and no email is sent. It is an ordinary account that is shown the reading community without paying. Remove both settings to close it.
+- Members can hide a reader (`club_hide`), besides reporting. The rules for sharing are at `/rules`.
+- `/removeaccount EMAIL` (owner only) deletes an account for someone who asked through the form on the privacy page and no longer has the app.

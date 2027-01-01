@@ -93,6 +93,7 @@ export function mem() {
   // The phone app.
   const acc = new Map(), codes2 = []; db.acc = acc; db.appCodes = codes2; let an = 0;
   db.appEmail = async (c) => { for (const [e, id] of acc) if (id === c) return e; return null; };
+  db.findAppAccount = async (e) => (acc.has(e) ? acc.get(e) : null);
   db.appAccount = async (e) => { if (!acc.has(e)) acc.set(e, -9e15 + ++an); return acc.get(e); };
   db.appCodeCounts = async (e, ip, hour, day) => ({ email: codes2.filter((x) => x.email === e && x.created_at >= hour).length, ip: codes2.filter((x) => x.ip === ip && x.created_at >= hour).length, day: codes2.filter((x) => x.created_at >= day).length });
   db.addAppCode = async (r) => { codes2.push({ tries: 0, used: false, ...r }); };

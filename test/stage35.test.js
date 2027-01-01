@@ -64,7 +64,7 @@ test('a note is private, then shared only after the writer agrees and the owner 
   const again = await call(d, { action: 'club_post', kind: 'note', book: 'how to read a book!', body: LONG + ' Twice.', share: true }, key); assert.equal(again.body.mine.length, 1, 'one note for each book'); assert.equal(again.body.mine[0].status, 'waiting');
   const id = again.body.mine[0].id; assert.ok(d.db.posts[0].agreed_at); assert.equal((await shelf()).length, 0);
   await handleUpdate(tap(7, `cp:a${id}`), d); assert.equal((await shelf()).length, 0, 'only the owner can approve');
-  await handleUpdate(tap(99, `cp:a${id}`), d); const seen = await shelf(); assert.equal(seen.length, 1); assert.deepEqual(Object.keys(seen[0]).sort(), ['body', 'book', 'id', 'kind', 'link', 'name']);
+  await handleUpdate(tap(99, `cp:a${id}`), d); const seen = await shelf(); assert.equal(seen.length, 1); assert.deepEqual(Object.keys(seen[0]).sort(), ['body', 'book', 'by', 'id', 'kind', 'link', 'name']);
   await call(d, { action: 'club_share', id, share: false }, two); assert.equal((await shelf()).length, 1, 'not somebody else’s to change'); await call(d, { action: 'club_remove', id }, two); assert.equal(d.db.posts.length, 1);
   await call(d, { action: 'club_share', id, share: false }, key); assert.equal((await shelf()).length, 0); assert.ok(d.db.posts[0].withdrawn_at);
   await handleUpdate(tap(99, `cp:a${id}`), d); assert.equal((await shelf()).length, 0, 'an old Approve button cannot bring it back'); assert.match(d.tg.out.at(-1).t, /taken that back/);
