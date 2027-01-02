@@ -25,7 +25,7 @@ test('an edit changes the priority and the mood, and nothing else', async () => 
   await act('checkin', { priority: 'Read', mood: 2, prev: 'partly' });
   await db.saveCheckin(id, TODAY, { ...(await db.getCheckin(id, TODAY)), closeout: 'done' });
   const r = await act('checkin_edit', { priority: ' Read  20 pages ', mood: 5, date: TODAY });
-  assert.equal(r.code, 200); assert.deepEqual(r.body.today, { priority: 'Read 20 pages', mood: 5 });
+  assert.equal(r.code, 200); assert.deepEqual(r.body.today, { priority: 'Read 20 pages', mood: 5, result: 'done' });
   assert.equal(r.body.streak.current, 2); assert.equal(r.body.recent.filter((x) => x.day === TODAY).length, 1);
   const row = await db.getCheckin(id, TODAY);
   assert.equal(row.prev_done, 'partly'); assert.equal(row.closeout, 'done');

@@ -30,7 +30,7 @@ test('a new person signs up with email, gives a name, and checks in', async () =
   const p = await act(d, key, 'profile', { name: ' Amina\n', tz: 'Africa/Lagos' });
   assert.equal(p.body.name, 'Amina'); assert.equal(p.body.telegram, false); assert.equal(p.body.email, 'amina@example.com'); assert.equal(p.body.today, null);
   const c = await act(d, key, 'checkin', { priority: 'Read  10 pages', mood: 4 });
-  assert.deepEqual(c.body.today, { priority: 'Read 10 pages', mood: 4 }); assert.equal(c.body.streak.current, 1);
+  assert.deepEqual(c.body.today, { priority: 'Read 10 pages', mood: 4, result: null }); assert.equal(c.body.streak.current, 1);
   assert.equal((await call(d, { method: 'GET', key })).body.streak.today, true);
   assert.equal(d.tg.out.length, 0, 'nothing is sent to Telegram');
 });
